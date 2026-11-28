@@ -57,6 +57,12 @@ One JSON per `/{exam}/{subject}/topics/{slug}` route:
 The preview references are resolved back into the bank at build time, so the topic page reuses the
 same question card component as a paper page.
 
+## Link targets — `src/data/link-routes.json`
+
+Every internal URL found in the generated HTML that was not already in the sitemap inventory. The
+subject, topic, syllabus and static catch-all routes consume this list so no link in the built site
+points at a missing page.
+
 ## Verbatim secondary pages — `src/data/secondary/`
 
 176 JSON files hold the exact main-content HTML of every news article, category, school, platform

@@ -65,5 +65,6 @@ sitemap integration produces `sitemap-index.xml` from the built pages.
 ## Tests
 
 `tests/library.test.ts` covers board copy, labels, rich-text sentinels, slugs and chip rules.
-`tests/data.test.ts` validates bank integrity, topic coverage, sitting variants and the fact that
-all 4,083 source routes have a generated page. `npm test` runs both in about 13 seconds.
+`tests/data.test.ts` validates bank integrity, topic coverage, sitting variants, all 4,083 source
+routes, and that every discovered internal link target has a generated page. `npm test` runs both in
+about 22 seconds.

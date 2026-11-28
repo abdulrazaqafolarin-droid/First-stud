@@ -5,11 +5,19 @@
  * articles are editorial, so the full body is not part of the exam archive.
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
 import { NEWS, NEWS_ROUTES } from '@data/generated/news';
 import { loadSecondary } from '@lib/secondary';
 
 export function getStaticPaths() {
-  return NEWS_ROUTES.filter((route) => route !== '/news').map((route) => ({
+  const links = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'link-routes.json'), 'utf8'),
+  ) as string[];
+  const extra = links.filter(
+    (route) => route.startsWith('/news/') && !route.endsWith('.xml') && !NEWS_ROUTES.includes(route),
+  );
+  return [...new Set([...NEWS_ROUTES, ...extra])].filter((route) => route !== '/news').map((route) => ({
     params: { slug: route.replace(/^\/news\/?/, '').replace(/\/$/, '') },
     props: { route },
   }));

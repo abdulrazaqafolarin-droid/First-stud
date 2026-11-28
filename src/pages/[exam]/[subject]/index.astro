@@ -9,6 +9,8 @@
  * a "Past Questions" column containing the intro, the most-examined topics,
  * the year cards, the PDF table, and the FAQ.
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ProgrammeTabs from '@components/programme/ProgrammeTabs.astro';
 import ProgrammeSearch from '@components/programme/ProgrammeSearch.astro';
@@ -45,7 +47,11 @@ export function getStaticPaths() {
     'cbt',
     'focus',
   ]);
-  return ROUTES.filter((route) => /^\/[a-z-]+\/[a-z-]+$/.test(route))
+  const links = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'link-routes.json'), 'utf8'),
+  ) as string[];
+  return [...new Set([...ROUTES, ...links])]
+    .filter((route) => /^\/[a-z-]+\/[a-z-]+$/.test(route))
     .filter((route) => EXAM_IDS.includes(route.split('/')[1]))
     .filter((route) => !NON_SUBJECTS.has(route.split('/')[2]))
     .map((route) => {

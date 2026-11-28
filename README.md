@@ -5,12 +5,13 @@ past-question paper, every topic page, and the whole public question archive.
 
 ```bash
 npm install
-npm run build     # 4,206 static pages
-npm test          # 19 tests
+npm run build     # 6,343 static pages
+npm test          # 21 tests
 npm run check     # 0 TypeScript errors
 ```
 
-The output is in `dist/`. Every one of the 4,083 routes in the source sitemap has a generated page.
+The output is in `dist/`. Every one of the 4,083 routes in the source sitemap has a generated page,
+plus every internal link target discovered in the built site — there are zero broken internal links.
 
 ## What is in it
 
@@ -79,6 +80,7 @@ node scripts/scrape-topics.mjs --host-ip 104.21.19.98
 node scripts/scrape-ijmb-sittings.mjs
 node scripts/scrape-secondary.mjs
 node scripts/build-pdf-index.mjs
+npm run build && node scripts/audit-links.mjs && npm run build
 ```
 
 `--host-ip` pins DNS to a Cloudflare edge; the local resolver at `192.168.17.165` is unreliable.

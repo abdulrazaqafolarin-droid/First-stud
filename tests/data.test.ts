@@ -110,6 +110,18 @@ describe('route inventory', () => {
     expect(article.content).not.toContain('<script');
   });
 
+  it('every internal link target discovered in the built site exists', () => {
+    const links = JSON.parse(
+      fs.readFileSync(path.join(root, 'src/data/link-routes.json'), 'utf8'),
+    ) as string[];
+    const missing = links.filter((route) => {
+      if (route.endsWith('.xml') || route.endsWith('.pdf')) return false;
+      const dist = path.join(root, 'dist', route.replace(/^\//, ''));
+      return !fs.existsSync(path.join(dist, 'index.html')) && !fs.existsSync(`${dist}.html`);
+    });
+    expect(missing).toEqual([]);
+  });
+
   it('generated paper index covers every sitemap paper', () => {
     let count = 0;
     for (const years of Object.values(PAPERS)) {

@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ProgrammeTabs from '@components/programme/ProgrammeTabs.astro';
 import { SYLLABUS_ROUTES } from '@data/generated/syllabus';
@@ -8,10 +10,14 @@ import { programmeTabs } from '@lib/programme';
 import { mostExaminedTopics } from '@lib/catalog';
 
 export function getStaticPaths() {
-  const exams = ['jamb', 'waec', 'neco', 'jupeb', 'ijmb'];
+  const exams = ['jamb', 'waec', 'neco', 'jupeb', 'ijmb', 'waec-gce', 'neco-gce'];
+  const links = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'link-routes.json'), 'utf8'),
+  ) as string[];
+  const routes = [...new Set([...SYLLABUS_ROUTES, ...links])];
   const out = [];
   for (const exam of exams) {
-    for (const route of SYLLABUS_ROUTES) {
+    for (const route of routes) {
       if (!route.startsWith(`/${exam}/syllabus/`)) continue;
       out.push({ params: { exam, subject: route.split('/').pop() }, props: { route } });
     }

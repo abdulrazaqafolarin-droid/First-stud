@@ -11,6 +11,8 @@ import ProgrammeTabs from '@components/programme/ProgrammeTabs.astro';
 import ProgrammeSearch from '@components/programme/ProgrammeSearch.astro';
 import QuestionCard from '@components/questions/QuestionCard.astro';
 import Icon from '@components/ui/Icon.astro';
+import fs from 'node:fs';
+import path from 'node:path';
 import { ROUTES } from '@data/generated/routes';
 import { EXAMS, type ExamId } from '@data/exams';
 import { programmeTabs } from '@lib/programme';
@@ -22,7 +24,11 @@ import { PAPERS } from '@data/generated/papers';
 import type { Question, PaperQuestions } from '@data/bank/types';
 
 export function getStaticPaths() {
-  return ROUTES.filter((route) => route.split('/').filter(Boolean)[2] === 'topics').map((route) => {
+  const links = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'link-routes.json'), 'utf8'),
+  ) as string[];
+  return [...new Set([...ROUTES, ...links])]
+    .filter((route) => route.split('/').filter(Boolean)[2] === 'topics').map((route) => {
     const [, exam, subject, , slug] = route.split('/');
     return { params: { exam, subject, slug }, props: { route } };
   });
