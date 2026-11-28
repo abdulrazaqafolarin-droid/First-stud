@@ -1,0 +1,169 @@
+---
+/**
+ * Base document shell: head/SEO, theme + track bootstrap, site chrome.
+ * Every page in the clone wraps its content in this layout.
+ */
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import { SITE } from '@data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** Canonical path (defaults to the current URL). */
+  path?: string;
+  /** A-Level / O-Level nav surface for this page. */
+  track?: 'all' | 'alevel' | 'olevel';
+  /** Set true on noindex utility pages (login, register, dashboard). */
+  noindex?: boolean;
+  /** Whether to append " · StudentFirst" to the supplied title. */
+  titleSuffix?: boolean;
+  /** Rendered inside <body> before the header (page-specific chrome). */
+  bodyClass?: string;
+  /** Load the KaTeX stylesheet — only pages that render maths need it. */
+  katex?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = SITE.ogImage,
+  path,
+  track = 'all',
+  noindex = false,
+  bodyClass = '',
+  katex = false,
+  titleSuffix = true,
+} = Astro.props;
+
+const canonicalPath = path ?? Astro.url.pathname;
+const fullTitle = title
+  ? titleSuffix
+    ? `${title} · ${SITE.name}`
+    : title
+  : `${SITE.name} – ${SITE.tagline}`;
+const canonical = new URL(canonicalPath, SITE.url).href;
+
+// The track (all / A-Level / O-Level) is a client preference stored in
+// localStorage; the inline bootstrap below applies it before first paint, so
+// the server-rendered attribute is only the default for this page.
+const activeTrack = track;
+---
+
+<!doctype html>
+<html lang="en" data-track={activeTrack}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title set:html={fullTitle} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#3317ac" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content={SITE.locale} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} news`} href="/news/rss.xml" />
+
+    <link rel="preconnect" href="https://media.studentfirst.ng" crossorigin />
+
+    {
+      katex && (
+        <>
+          <link rel="stylesheet" href="/katex/katex.min.css" />
+          <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href="/katex/fonts/KaTeX_Main-Regular.woff2"
+            crossorigin
+          />
+        </>
+      )
+    }
+
+    <style is:inline>
+      /* Applied before first paint so the theme never flashes. */
+      html {
+        background-color: var(--background);
+        color: var(--foreground);
+      }
+      html:not(.dark) {
+        background-color: oklch(100% 0 0);
+        color: oklch(28% 0.012 277);
+      }
+    </style>
+
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('sf-theme');
+          var dark =
+            stored === 'dark' ||
+            (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+
+          var track = localStorage.getItem('sf-track');
+          if (track === 'alevel' || track === 'olevel' || track === 'all') {
+            document.documentElement.dataset.track = track;
+          } else {
+            document.documentElement.dataset.track =
+              document.documentElement.dataset.track || 'all';
+          }
+        } catch (e) {
+          /* private mode — defaults are fine */
+        }
+      })();
+    </script>
+  </head>
+
+  <body class={bodyClass}>
+    <div class="flex min-h-dvh flex-col">
+      <Header />
+      <main id="main-content" class="flex-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <script>
+      // Global theme toggle (used by the settings chip + footer preference link).
+      window.addEventListener('sf:toggle-theme', () => {
+        const next = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', next);
+        try {
+          localStorage.setItem('sf-theme', next ? 'dark' : 'light');
+        } catch {
+          /* ignore */
+        }
+      });
+
+      // Track switch: A-Level / O-Level surfaces.
+      window.addEventListener('sf:set-track', (e) => {
+        const track = (e as CustomEvent<string>).detail;
+        if (track !== 'alevel' && track !== 'olevel' && track !== 'all') return;
+        document.documentElement.dataset.track = track;
+        try {
+          localStorage.setItem('sf-track', track);
+        } catch {
+          /* ignore */
+        }
+      });
+    </script>
+  </body>
+</html>

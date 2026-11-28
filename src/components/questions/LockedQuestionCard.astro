@@ -1,0 +1,42 @@
+---
+/**
+ * Locked question card — the compact `<li>` the source site shows inside the
+ * faded `.pq-locked-outline` block.
+ *
+ * Unlike the preview card this is deliberately low-fidelity: stem text is
+ * flattened to prose (images dropped, paragraphs joined), options are a plain
+ * two-column list, and there is no per-question chrome.
+ */
+import type { Question } from '@data/bank/types';
+import { renderRich, flattenInline } from '@lib/rich';
+
+interface Props {
+  question: Question;
+}
+
+const { question: q } = Astro.props;
+
+const stem = flattenInline(q.h) || flattenInline(q.is);
+const stemHtml = renderRich(stem);
+---
+
+<li class="border-border bg-background border p-4 text-sm">
+  <p class="text-foreground">
+    <span class="text-muted-foreground mr-1.5 font-mono tabular-nums">{q.n}.</span><span
+      set:html={stemHtml}
+    ></span>
+  </p>
+  {
+    q.ch.length > 0 && (
+      <ul class="text-muted-foreground mt-2 grid list-none gap-1 p-0 sm:grid-cols-2">
+        {q.ch.map((choice) => (
+          <li>
+            <span class="mr-1 font-medium">{choice.l}.</span><span
+              set:html={renderRich(choice.h)}
+            ></span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</li>

@@ -1,0 +1,85 @@
+# StudentFirst clone
+
+A complete static reconstruction of [studentfirst.ng](https://studentfirst.ng): every route, every
+past-question paper, every topic page, and the whole public question archive.
+
+```bash
+npm install
+npm run build     # 4,206 static pages
+npm test          # 19 tests
+npm run check     # 0 TypeScript errors
+```
+
+The output is in `dist/`. Every one of the 4,083 routes in the source sitemap has a generated page.
+
+## What is in it
+
+| Surface | Pages | Source |
+| --- | ---: | --- |
+| Past-question papers | 1,820 | sitemap + island/static scrape |
+| Topic notes and practice | 1,936 | topic-page scrape |
+| Subject archives | 90 | subject pages + stubs |
+| News, articles, schools | 114 | RSS + news sitemap |
+| Syllabus hub and subjects | 138 | syllabus sitemap |
+| Exam hubs, CBT, study packs, legal, questions | rest | route inventory |
+
+Question bank: **57,914 questions / 209,267 choices** across **1,850 paper routes** (the extra 30
+routes are IJMB part-three A/B sittings that the sitemap omits but the subject cards link to).
+Notes: **4.0 MB** of SSR lesson HTML across 1,936 topics.
+
+## Fidelity notes
+
+- Design tokens (Tailwind 4.3.3 oklch palette, Geist font, radius 0) were extracted verbatim from
+  the live `/_astro/home.*.css` and ship in `src/styles/global.css`.
+- Every title, description, heading and label follows the source's *per-board* templates. These
+  are not uniform: JAMB omits section names in titles, NECO omits "and Answers", the two GCE
+  variants have their own suffixes, and IJMB uses Roman numerals on paper pages but Arabic numerals
+  on subject cards.
+- Papers show the first three questions in full and the remainder as the source's faded locked
+  outline. This is the source's own public behaviour, not a clone limitation. Locked questions have
+  stems only; answers and solutions require a StudentFirst account and are not available
+  anonymously.
+- IJMB part-three pages with two sittings ship both question sets in one static document and select
+  the right one from `?sitting=a|b` on load; without a query the source's "Keep practising" chooser
+  is shown.
+- PDF links point at `media.studentfirst.ng` and are gated by the same email dialog as the source.
+  The dialog stores no data and opens the PDF on submit.
+
+## Layout
+
+```
+src/
+  components/     header, footer, question cards, FAQ, tabs, PDF gate, ...
+  data/
+    bank/           question bank (JSON) + manifest + types
+    topics/         1,936 scraped topic JSON files
+    generated/      routes, papers, topics, news, syllabus (from scripts/build_data.py)
+    ijmb-rows.json  exact year-card rows scraped from IJMB subject pages
+    pdf-index.json  PDF inventory from the source PDF index pages
+  layouts/        BaseLayout (head/SEO/theme/chrome)
+  lib/            board copy, catalogue, paper/topic loaders, rich text, slugs, programme tabs
+  pages/          Astro routes (see ARCHITECTURE.md)
+scripts/          scrapers and data builders
+research/         raw source captures (gitignored)
+tests/            Vitest suites
+```
+
+## Regenerating data
+
+The repository ships all generated data, so a build needs no network access. To refresh from the
+live site:
+
+```bash
+python scripts/build_data.py
+node scripts/scrape-papers.mjs --resume
+node scripts/scrape-static-locked.mjs
+node scripts/build-questions.mjs
+node scripts/scrape-topics.mjs --host-ip 104.21.19.98
+node scripts/scrape-ijmb-sittings.mjs
+node scripts/build-pdf-index.mjs
+```
+
+`--host-ip` pins DNS to a Cloudflare edge; the local resolver at `192.168.17.165` is unreliable.
+`research/` is deliberately gitignored — it holds ~100 MB of raw HTML.
+
+See [DATA.md](DATA.md) for the schemas and [ARCHITECTURE.md](ARCHITECTURE.md) for the route map.

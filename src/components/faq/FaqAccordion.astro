@@ -1,0 +1,149 @@
+---
+/**
+ * Subject FAQ accordion.
+ *
+ * The source renders this as a hydrated Base UI accordion. The SSR shell is
+ * identical; here the six panels are plain DOM toggled by a tiny script, so
+ * the markup stays readable with JavaScript disabled.
+ */
+interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FaqItem[];
+  heading: string;
+  programmeName: string;
+  simulatorHref: string;
+  syllabusHref: string;
+  pdfHref: string | null;
+}
+
+const { items, heading, programmeName, simulatorHref, syllabusHref, pdfHref } = Astro.props;
+---
+
+<section class="mt-14 sm:mt-16 lg:mt-20" aria-labelledby="pq-subject-faq" data-faq>
+  <div class="mb-5 sm:mb-6">
+    <p class="text-primary text-[11px] font-semibold tracking-[0.08em] uppercase">FAQ</p>
+    <h2 id="pq-subject-faq" class="text-foreground mt-1.5 text-base font-semibold tracking-tight sm:text-lg">
+      {heading}
+    </h2>
+  </div>
+  <div class="@container">
+    <div
+      data-orientation="vertical"
+      data-slot="accordion"
+      class="w-full flex-col grid grid-cols-1 items-start gap-3 overflow-visible rounded-none border-0 bg-transparent shadow-none @xl:grid-cols-2 @xl:gap-4"
+    >
+      {
+        items.map((item, index) => (
+          <div
+            data-orientation="vertical"
+            data-slot="accordion-item"
+            data-closed
+            class="not-last:border-b border-primary/20 bg-background overflow-hidden rounded-2xl border data-open:bg-primary/[0.04] data-open:border-primary/30"
+          >
+            <h3 data-orientation="vertical" class="flex">
+              <button
+                type="button"
+                data-faq-trigger
+                aria-expanded="false"
+                aria-controls={`faq-panel-${index}`}
+                id={`faq-trigger-${index}`}
+                data-slot="accordion-trigger"
+                class="group/accordion-trigger relative flex flex-1 items-start justify-between gap-6 border border-transparent p-4 text-start transition-all outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4 px-3.5 py-3.5 text-[0.9rem] font-semibold tracking-tight sm:px-4 sm:py-4 hover:no-underline hover:text-primary **:data-[slot=accordion-trigger-icon]:text-primary/70"
+              >
+                <span class="flex min-w-0 items-start gap-2.5 sm:gap-3">
+                  <span class="text-primary/55 font-mono text-[11px] font-medium tracking-tight tabular-nums sm:pt-0.5">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="min-w-0 text-pretty">{item.question}</span>
+                </span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-chevron-down pointer-events-none size-4 shrink-0 transition-transform duration-200 ease-out group-aria-expanded/accordion-trigger:rotate-180"
+                  aria-hidden="true"
+                  data-slot="accordion-trigger-icon"
+                ><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div
+              id={`faq-panel-${index}`}
+              role="region"
+              aria-labelledby={`faq-trigger-${index}`}
+              hidden
+              data-faq-panel
+              class="text-muted-foreground grid grid-rows-[0fr] px-3.5 pb-0 text-sm leading-relaxed transition-all data-open:grid-rows-[1fr] data-open:pb-4 sm:px-4"
+            >
+              <div class="min-h-0 overflow-hidden">
+                <p>{item.answer}</p>
+                {
+                  item.id === 'cbt' && (
+                    <p class="mt-2">
+                      <a href={simulatorHref} class="text-primary font-medium underline-offset-2 hover:underline">
+                        Try the {programmeName} simulator →
+                      </a>
+                    </p>
+                  )
+                }
+                {
+                  item.id === 'syllabus' && (
+                    <p class="mt-2">
+                      <a href={syllabusHref} class="text-primary font-medium underline-offset-2 hover:underline">
+                        Open the {programmeName} syllabus →
+                      </a>
+                    </p>
+                  )
+                }
+                {
+                  item.id === 'pdf' && pdfHref && (
+                    <p class="mt-2">
+                      <a href={pdfHref} class="text-primary font-medium underline-offset-2 hover:underline">
+                        See all {programmeName} PDFs →
+                      </a>
+                    </p>
+                  )
+                }
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]')) {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest<HTMLElement>('[data-slot="accordion-item"]');
+      const panel = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
+      if (!item || !panel) return;
+      const open = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!open));
+      if (open) {
+        item.setAttribute('data-closed', '');
+        item.removeAttribute('data-open');
+        panel.setAttribute('data-closed', '');
+        panel.removeAttribute('data-open');
+        panel.hidden = true;
+      } else {
+        item.setAttribute('data-open', '');
+        item.removeAttribute('data-closed');
+        panel.setAttribute('data-open', '');
+        panel.removeAttribute('data-closed');
+        panel.hidden = false;
+      }
+    });
+  }
+</script>

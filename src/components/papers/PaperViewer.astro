@@ -1,0 +1,109 @@
+---
+/**
+ * The paper viewer body shared by normal paper pages and the IJMB sitting
+ * chooser (which pre-renders both sittings and swaps them from the query).
+ */
+import QuestionCard from '@components/questions/QuestionCard.astro';
+import LockedSection from '@components/questions/LockedSection.astro';
+import Icon from '@components/ui/Icon.astro';
+import type { Question, PaperQuestions } from '@data/bank/types';
+
+interface Props {
+  paper: PaperQuestions | undefined;
+  examSlug: string;
+  previewCount: number;
+  preview: Question[];
+  total: number;
+  loginHref: string;
+  examined: { code: string; title: string; questions: number }[];
+}
+
+const { paper, examSlug, previewCount, preview, total, loginHref, examined } = Astro.props;
+---
+
+{
+  paper ? (
+    <>
+      <div class="flex w-full max-w-4xl flex-col gap-6 text-left">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <a
+            href={`/${examSlug}`}
+            class="text-muted-foreground w-fit shrink-0 text-sm underline-offset-2 hover:underline"
+          >
+            ← Change paper
+          </a>
+          <div class="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+            <div class="sm:hidden">
+              <button
+                type="button"
+                class="border-slate-500 dark:border-white/25 bg-white dark:bg-card hover:bg-slate-950/5 dark:hover:bg-white/5 hover:text-foreground inline-flex h-8 shrink-0 items-center justify-center gap-1 border px-3 text-sm font-medium whitespace-nowrap transition-all"
+                aria-label="Calculator"
+                aria-expanded="false"
+                data-calculator-toggle
+              >
+                <Icon name="calculator" class="size-4" />
+                <span class="hidden min-[400px]:inline">Calculator</span>
+              </button>
+            </div>
+            <div class="hidden items-center gap-2 sm:flex">
+              <button
+                type="button"
+                class="border-slate-500 dark:border-white/25 bg-white dark:bg-card hover:bg-slate-950/5 dark:hover:bg-white/5 hover:text-foreground inline-flex h-8 shrink-0 items-center justify-center gap-1 border px-3 text-sm font-medium whitespace-nowrap transition-all"
+                aria-label="Calculator"
+                aria-expanded="false"
+                data-calculator-toggle
+              >
+                <Icon name="calculator" class="size-4" />
+                <span class="hidden min-[400px]:inline">Calculator</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p
+          class="border-border bg-muted/40 w-full px-3 py-2.5 text-left sm:px-4 text-[13px] leading-relaxed"
+          role="status"
+        >
+          Preview shows the first <span>{previewCount}</span> questions.{' '}
+          <a
+            href={loginHref}
+            rel="nofollow"
+            class="text-primary-700 font-medium underline-offset-2 hover:underline"
+          >
+            Sign in
+          </a>{' '}
+          to study all <span>{total}</span>.
+        </p>
+
+        <div class="select-none print:hidden [-webkit-touch-callout:none] [&_input]:select-text [&_textarea]:select-text">
+          <div>
+            <div class="flex w-full min-w-0 flex-col gap-8 sm:gap-10">
+              {preview.map((q, i) => (
+                <QuestionCard question={q} paper={paper} index={i} mostExamined={examined} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <p class="hidden text-sm print:block">
+          Printing is disabled for this content. Visit https://studentfirst.ng to study it online.
+        </p>
+      </div>
+
+      <LockedSection paper={paper} previewCount={previewCount} />
+    </>
+  ) : (
+    <div class="flex w-full max-w-4xl flex-col gap-4 text-left">
+      <p
+        class="border-border bg-muted/40 w-full px-3 py-2.5 text-left sm:px-4 text-[13px] leading-relaxed"
+        role="status"
+      >
+        This paper has no published questions yet.{' '}
+        <a href={`/${examSlug}`} class="text-primary-700 font-medium underline-offset-2 hover:underline">
+          Browse another paper
+        </a>
+        .
+      </p>
+    </div>
+  )
+}

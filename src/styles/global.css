@@ -1,0 +1,374 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   StudentFirst design tokens
+   Extracted verbatim from https://studentfirst.ng/_astro/home.BcZXo89X.css
+   Tailwind CSS v4.3.3 · Geist Variable · oklch semantic palette
+   ========================================================================== */
+
+@font-face {
+  font-family: "Geist Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/_astro/geist-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304,
+    U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --default-font-family: "Geist Variable", Geist, ui-sans-serif, sans-serif,
+    system-ui;
+  --default-mono-font-family: var(--font-mono);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* Brand primary ramp (verbatim from the source stylesheet). */
+  --color-primary-50: #ebe8f7;
+  --color-primary-100: #c0b7e5;
+  --color-primary-400: #5c45bd;
+  --color-primary-500: #3317ac;
+  --color-primary-800: #1c0d5f;
+
+  --radius: 0;
+  --default-transition-duration: 0.15s;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-relaxed: 1.625;
+
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+
+  --blur-sm: 8px;
+  --blur-xl: 24px;
+
+  --animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ---------------------------------------------------------------- LIGHT --- */
+:root {
+  --primary-text: var(--primary);
+  --sf-panel: #fff;
+
+  --background: oklch(100% 0 0);
+  --foreground: oklch(28% 0.012 277);
+
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(28% 0.012 277);
+
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(28% 0.012 277);
+
+  --primary: oklch(37.4% 0.2113 277.064);
+  --primary-foreground: oklch(100% 0 0);
+  --primary-accent: oklch(28% 0.0794 277.027);
+
+  --secondary: oklch(96.52% 0.0122 276.099);
+  --secondary-foreground: oklch(28% 0.0794 277.027);
+  --secondary-accent: oklch(28% 0.0794 277.027);
+
+  --muted: oklch(97.11% 0.0081 278.638);
+  --muted-foreground: oklch(49.9% 0.0207 278.681);
+
+  --accent: oklch(95.42% 0.0204 276.957);
+  --accent-foreground: oklch(28% 0.0794 277.027);
+
+  --info: var(--color-sky-300);
+  --info-foreground: var(--color-sky-950);
+  --success: var(--color-green-300);
+  --success-foreground: var(--color-green-950);
+  --warning: var(--color-amber-300);
+  --warning-foreground: var(--color-amber-950);
+  --error: oklch(55.02% 0.22 27.0301);
+  --error-foreground: oklch(97.77% 0.0041 301.426);
+
+  --border: oklch(91.02% 0.0097 273.348);
+  --input: oklch(91.02% 0.0097 273.348);
+  --outline: oklch(37.4% 0.2113 277.064);
+  --ring: oklch(37.4% 0.2113 277.064);
+
+  --sidebar-background: oklch(98.55% 0.0054 274.967);
+  --sidebar-foreground: oklch(28% 0.012 277);
+  --sidebar-primary: oklch(37.4% 0.2113 277.064);
+  --sidebar-primary-foreground: oklch(100% 0 0);
+  --sidebar-accent: oklch(95.42% 0.0204 276.957);
+  --sidebar-accent-foreground: oklch(28% 0.0794 277.027);
+  --sidebar-border: oklch(91.02% 0.0097 273.348);
+  --sidebar-outline: oklch(37.4% 0.2113 277.064);
+}
+
+/* ----------------------------------------------------------------- DARK --- */
+.dark {
+  --background: oklch(23.5% 0.004 70);
+  --foreground: oklch(87% 0.004 80);
+
+  --card: oklch(27.5% 0.004 70);
+  --card-foreground: oklch(87% 0.004 80);
+
+  --popover: oklch(28.5% 0.004 70);
+  --popover-foreground: oklch(87% 0.004 80);
+
+  --primary: oklch(46% 0.13 277);
+  --primary-foreground: oklch(90% 0.006 277);
+  --primary-accent: oklch(70% 0.1 277);
+
+  --secondary: oklch(30% 0.004 70);
+  --secondary-foreground: oklch(87% 0.004 80);
+  --secondary-accent: oklch(97.06% 0.0096 273.357);
+
+  --muted: oklch(29% 0.004 70);
+  --muted-foreground: oklch(68% 0.005 80);
+
+  --accent: oklch(31% 0.006 70);
+  --accent-foreground: oklch(87% 0.004 80);
+
+  --error: oklch(62% 0.16 25);
+  --error-foreground: oklch(97.77% 0.0041 301.426);
+
+  --border: oklch(100% 0 0 / 0.09);
+  --input: oklch(100% 0 0 / 0.13);
+  --outline: oklch(65% 0.12 277);
+  --ring: oklch(65% 0.12 277);
+
+  --sidebar-background: oklch(25% 0.004 70);
+  --sidebar-foreground: oklch(87% 0.004 80);
+  --sidebar-primary: oklch(50% 0.14 277);
+  --sidebar-primary-foreground: oklch(90% 0.006 277);
+  --sidebar-accent: oklch(31% 0.006 70);
+  --sidebar-accent-foreground: oklch(87% 0.004 80);
+  --sidebar-border: oklch(100% 0 0 / 0.1);
+  --sidebar-outline: oklch(60% 0.15 277);
+
+  --primary-text: oklch(78% 0.09 277);
+  --sf-panel: var(--popover);
+}
+
+/* Track switching: A-Level / O-Level navigation surfaces. */
+html[data-track="all"] [data-nav-modes]:not([data-nav-modes~="all"]),
+html[data-track="alevel"] [data-nav-modes]:not([data-nav-modes~="alevel"]),
+html[data-track="olevel"] [data-nav-modes]:not([data-nav-modes~="olevel"]) {
+  display: none;
+}
+
+/* ============================ BASE ======================================== */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--default-font-family);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ============================ COMPONENTS ================================== */
+@utility sf-cbt-banner {
+  background-color: var(--muted);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklch, var(--muted) 28%, var(--background));
+  }
+}
+
+@utility scrollbar-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 9999px;
+  }
+}
+
+/* ---------------------------------------------------------- question body --- */
+/*
+ * `.prose-sf` wraps a question stem or option body. The source site relies on
+ * Tailwind Typography being absent and styles the few block elements it emits
+ * (paragraphs, lists, tables, figures) inline; these rules cover the rest.
+ */
+.prose-sf {
+  overflow-wrap: anywhere;
+}
+.prose-sf > * {
+  margin: 0;
+}
+.prose-sf > * + * {
+  margin-top: 0.75rem;
+}
+.prose-sf p {
+  margin: 0;
+}
+.prose-sf p + p {
+  margin-top: 0.75rem;
+}
+.prose-sf img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+.prose-sf figure {
+  margin: 0;
+}
+.prose-sf figcaption {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  margin-top: 0.375rem;
+}
+.prose-sf ul,
+.prose-sf ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: revert;
+}
+.prose-sf li + li {
+  margin-top: 0.25rem;
+}
+.prose-sf table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.prose-sf th,
+.prose-sf td {
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-sf th {
+  background-color: var(--muted);
+  font-weight: 600;
+}
+.prose-sf blockquote {
+  margin: 0;
+  border-left: 2px solid var(--border);
+  padding-left: 0.75rem;
+  color: var(--muted-foreground);
+}
+.prose-sf code {
+  font-family: var(--font-mono);
+  font-size: 0.8125em;
+}
+.prose-sf hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.prose-sf .katex-display {
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Placeholder for a question image the media CDN no longer serves. */
+.sf-img-missing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px dashed var(--border);
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+/* The faded preview of the locked questions — the gradient/blur overlays in
+   LockedSection.astro do the fading; this only carries the shared variable. */
+.pq-locked-outline {
+  --pq-blur-top: 14rem;
+}
+
+/* Fade-in-up used on page enter for cards and sections. */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--background) 60%, transparent),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up,
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}

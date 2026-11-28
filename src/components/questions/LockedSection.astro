@@ -1,0 +1,101 @@
+---
+/**
+ * The locked half of a paper page.
+ *
+ * Reproduced from the source's SSR output:
+ *
+ *   <section aria-labelledby="pq-locked-heading">
+ *     <h2>37 more questions in this paper</h2>
+ *     <p>Sign in free to answer them and see every worked solution.</p>
+ *     <div data-pq-locked-wrap>
+ *       <div class="pq-locked-outline" aria-hidden="true">  ← clipped at 28rem
+ *         <ol>…questions 4–8  (the LockedQuestionCards island)</ol>
+ *         <ol>…questions 9–N  (static outline)</ol>
+ *       </div>
+ *       <div backdrop-blur overlay>
+ *       <div gradient overlay + CTA>
+ *     </div>
+ *   </section>
+ *
+ * The question numbers are real: `totalQuestionCount` is the paper's published
+ * length, so the count in the heading matches the source site exactly.
+ */
+import type { PaperQuestions, Question } from '@data/bank/types';
+import LockedQuestionCard from './LockedQuestionCard.astro';
+import Icon from '@components/ui/Icon.astro';
+
+interface Props {
+  paper: PaperQuestions;
+  /** Questions shown in full above this section (the preview). */
+  previewCount: number;
+}
+
+const { paper, previewCount } = Astro.props;
+
+const remaining = Math.max(0, paper.totalQuestionCount - previewCount);
+const questions: Question[] = paper.questions.slice(previewCount);
+
+// The island renders the first five locked items; the outline renders the rest.
+const islandQuestions = questions.filter((q) => q.src === 'locked');
+const outlineQuestions = questions.filter((q) => q.src === 'locked-outline');
+
+const returnTo = paper.route;
+const signInHref = `/login?returnTo=${encodeURIComponent(returnTo)}&message=sign_in_to_continue`;
+const signInUnlockHref = `/login?returnTo=${encodeURIComponent(returnTo)}&message=${encodeURIComponent(
+  'Sign in to unlock the full paper.',
+)}`;
+---
+
+<section class="mt-8 w-full max-w-4xl" aria-labelledby="pq-locked-heading">
+  <h2 id="pq-locked-heading" class="text-foreground text-base font-semibold tracking-tight">
+    {remaining} more questions in this paper
+  </h2>
+  <p class="text-muted-foreground mt-1 text-sm">
+    Sign in free to answer them and see every worked solution.
+  </p>
+
+  <div class="relative mt-4" data-pq-locked-wrap>
+    <div class="pq-locked-outline max-h-[28rem] overflow-hidden select-none" aria-hidden="true">
+      {
+        islandQuestions.length > 0 && (
+          <ol class="m-0 flex list-none flex-col gap-4 p-0">
+            {islandQuestions.map((q) => (
+              <LockedQuestionCard question={q} />
+            ))}
+          </ol>
+        )
+      }
+      {
+        outlineQuestions.length > 0 && (
+          <ol class="m-0 mt-4 flex list-none flex-col gap-4 p-0">
+            {outlineQuestions.map((q) => (
+              <LockedQuestionCard question={q} />
+            ))}
+          </ol>
+        )
+      }
+    </div>
+
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 top-[var(--pq-blur-top,14rem)] backdrop-blur-[4px] [mask-image:linear-gradient(to_bottom,transparent,black_2rem)]"
+    >
+    </div>
+
+    <div
+      class="from-background/0 via-background/80 to-background absolute inset-x-0 bottom-0 flex h-56 flex-col items-center justify-end bg-gradient-to-b pb-4"
+    >
+      <a
+        href={signInUnlockHref}
+        rel="nofollow"
+        class="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-12 items-center justify-center gap-2 px-6 text-sm font-semibold transition-colors"
+      >
+        <Icon name="lock" class="size-4" />
+        Sign in to study all {remaining} questions
+      </a>
+    </div>
+  </div>
+
+  <!-- The CTA above is the primary path; this keeps the link reachable for
+       keyboard users who never see the overlay. -->
+  <a href={signInHref} rel="nofollow" class="sr-only">Sign in to continue</a>
+</section>

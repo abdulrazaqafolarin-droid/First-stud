@@ -1,0 +1,127 @@
+---
+/**
+ * Email gate shown before a past-question PDF download.
+ *
+ * The link itself points at the CDN PDF, so the download still works without
+ * JavaScript. With JavaScript the click is intercepted, the paper name is
+ * filled into the dialog, and submitting the form opens the PDF.
+ */
+---
+
+<dialog
+  id="pq-pdf-email-gate"
+  aria-labelledby="pq-pdf-email-title"
+  class="bg-background text-foreground m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl border p-0 shadow-xl backdrop:bg-black/50"
+>
+  <form method="dialog" class="flex flex-col gap-4 p-5 sm:p-6" novalidate data-pdf-gate-form>
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h2 id="pq-pdf-email-title" class="text-lg font-semibold tracking-tight">Get your free PDF</h2>
+        <p class="text-muted-foreground mt-1 text-sm text-pretty">
+          <span data-gate-paper class="text-foreground font-medium"></span>
+          Enter your email to download it. We'll also email you the link so you can find it again.
+        </p>
+      </div>
+      <button
+        type="button"
+        data-gate-close
+        class="text-muted-foreground hover:text-foreground hover:bg-muted -mt-1 -mr-1 rounded-md p-1.5"
+        aria-label="Close"
+      >
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <label class="flex flex-col gap-1.5 text-sm font-medium">
+      Email address
+      <input
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="you@example.com"
+        class="border-input bg-background focus-visible:ring-primary/40 h-11 rounded-lg border px-3 text-base font-normal outline-none focus-visible:ring-2"
+      />
+    </label>
+    <p data-gate-suggest hidden class="-mt-2 text-sm">
+      Did you mean <button type="button" class="text-primary font-medium underline underline-offset-2"></button>?
+    </p>
+    <label class="text-muted-foreground flex items-start gap-2.5 text-sm">
+      <input type="checkbox" name="marketing" class="accent-primary mt-0.5 size-4 shrink-0" />
+      <span>Also send me exam dates and new past questions. Unsubscribe any time.</span>
+    </label>
+    <p data-gate-error hidden role="alert" class="text-destructive -mt-1 text-sm"></p>
+    <button
+      type="submit"
+      class="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-11 items-center justify-center rounded-lg px-4 font-medium disabled:opacity-60"
+    >Download PDF</button>
+    <p class="text-muted-foreground text-xs">
+      We use your email to send you this PDF and, only if you tick the box, exam updates. See our
+      <a href="/privacy" class="underline underline-offset-2">Privacy Policy</a>.
+    </p>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('pq-pdf-email-gate') as HTMLDialogElement | null;
+  const form = dialog?.querySelector<HTMLFormElement>('[data-pdf-gate-form]');
+  const paperLabel = dialog?.querySelector<HTMLElement>('[data-gate-paper]');
+  const error = dialog?.querySelector<HTMLElement>('[data-gate-error]');
+  const suggest = dialog?.querySelector<HTMLElement>('[data-gate-suggest]');
+  const suggestButton = suggest?.querySelector('button');
+  let pendingHref = '';
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-pq-pdf]')) {
+    link.addEventListener('click', (event) => {
+      if (!dialog) return;
+      event.preventDefault();
+      pendingHref = link.href;
+      const programme = link.dataset.programme ?? '';
+      const subject = link.dataset.subjectName ?? link.dataset.subject ?? '';
+      const year = link.dataset.year ?? '';
+      const paper = link.dataset.paper ?? '';
+      if (paperLabel) paperLabel.textContent = `${programme} ${subject} ${year} ${paper} PDF`;
+      if (error) error.hidden = true;
+      dialog.showModal();
+    });
+  }
+
+  dialog?.querySelector('[data-gate-close]')?.addEventListener('click', () => dialog.close());
+
+  const corrections: Record<string, string> = {
+    gmial: 'gmail.com',
+    gmai: 'gmail.com',
+    gmail: 'gmail.com',
+    yahooo: 'yahoo.com',
+    hotmial: 'hotmail.com',
+    outlok: 'outlook.com',
+  };
+  const emailInput = form?.querySelector<HTMLInputElement>('input[name="email"]');
+  emailInput?.addEventListener('input', () => {
+    if (!suggest || !suggestButton || !emailInput) return;
+    const match = emailInput.value.trim().match(/@([^.\s]+)\./);
+    const domain = match?.[1]?.toLowerCase();
+    const fixed = domain && corrections[domain];
+    if (fixed && emailInput.value.includes('@')) {
+      suggestButton.textContent = emailInput.value.replace(/@[^.\s]+\./, `@${fixed}.`);
+      suggest.hidden = false;
+    } else {
+      suggest.hidden = true;
+    }
+  });
+  suggestButton?.addEventListener('click', () => {
+    if (!emailInput || !suggestButton || !suggest) return;
+    emailInput.value = suggestButton.textContent ?? '';
+    suggest.hidden = true;
+    emailInput.focus();
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    if (pendingHref) window.open(pendingHref, '_blank', 'noopener,noreferrer');
+    dialog?.close();
+  });
+</script>

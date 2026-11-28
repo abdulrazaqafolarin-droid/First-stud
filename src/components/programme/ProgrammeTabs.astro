@@ -1,0 +1,130 @@
+---
+/**
+ * Programme section tabs — the `<aside>` on every exam and paper page.
+ *
+ * Reproduced from the source's `ProgrammeTabsNav`: a horizontally scrolling
+ * tab strip on mobile and a sticky vertical list from `md` up, both driven by
+ * the same nine tabs, plus a "See all" grid toggle.
+ */
+import Icon from '@components/ui/Icon.astro';
+import type { ProgrammeTab } from '@lib/programme';
+
+interface Props {
+  programmeLabel: string;
+  tabs: ProgrammeTab[];
+  /** Extra tab appended after the standard set (e.g. the active paper). */
+  extra?: ProgrammeTab[];
+}
+
+const { programmeLabel, tabs, extra = [] } = Astro.props;
+const all = [...tabs, ...extra];
+
+const activeId = all.find((t) => t.active)?.id;
+---
+
+<nav aria-label={`${programmeLabel} sections`}>
+  <!-- Mobile: horizontal scrolling tab strip -->
+  <div class="flex items-stretch border-b border-border md:hidden">
+    <div class="-ml-3 min-w-0 flex-1">
+      <div class="relative min-w-0">
+        <div class="flex overflow-x-auto scrollbar-none gap-0">
+          {
+            all.map((tab) => (
+              <a
+                href={tab.href}
+                aria-current={tab.active ? 'page' : undefined}
+                class:list={[
+                  'relative inline-flex h-11 shrink-0 items-center gap-2 px-3 text-sm font-medium whitespace-nowrap transition-colors',
+                  'after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors',
+                  tab.active
+                    ? 'text-primary after:bg-primary'
+                    : 'text-muted-foreground after:bg-transparent hover:text-foreground',
+                ]}
+              >
+                <Icon name={tab.icon} class="size-4 shrink-0" />
+                {tab.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="text-muted-foreground hover:text-foreground -mr-3 inline-flex h-11 w-11 shrink-0 items-center justify-center transition-colors"
+      aria-label="See all sections"
+      aria-expanded="false"
+      data-programme-grid-toggle
+    >
+      <Icon name="layout-grid" class="size-4" />
+    </button>
+  </div>
+
+  <!-- Collapsed grid shown when "See all" is pressed on mobile -->
+  <div class="hidden border-b border-border py-2 md:hidden" data-programme-grid hidden>
+    <div class="grid grid-cols-2 gap-1">
+      {
+        all.map((tab) => (
+          <a
+            href={tab.href}
+            aria-current={tab.active ? 'page' : undefined}
+            class:list={[
+              'inline-flex items-center gap-2 border px-3 py-2 text-sm font-medium transition-colors',
+              tab.active
+                ? 'border-border bg-primary/5 text-primary dark:border-primary/30 dark:bg-primary/[0.18]'
+                : 'border-transparent text-foreground hover:bg-muted',
+            ]}
+          >
+            <Icon name={tab.icon} class="size-4 shrink-0 opacity-80" />
+            {tab.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Desktop: sticky vertical list -->
+  <div class="hidden flex-col gap-2 md:sticky md:top-24 md:flex">
+    {
+      all.map((tab) => (
+        <a
+          href={tab.href}
+          aria-current={tab.active ? 'page' : undefined}
+          class:list={[
+            'inline-flex shrink-0 items-center gap-2.5 border px-3 py-2.5 text-sm font-medium transition-colors md:w-full',
+            tab.active
+              ? 'border-border bg-primary/5 text-primary dark:border-primary/30 dark:bg-primary/[0.18]'
+              : 'border-transparent text-foreground hover:bg-muted',
+          ]}
+        >
+          <Icon name={tab.icon} class="size-4 shrink-0 opacity-80" />
+          {tab.label}
+        </a>
+      ))
+    }
+    <button
+      type="button"
+      class="text-muted-foreground hover:text-foreground hover:bg-muted inline-flex shrink-0 items-center gap-2.5 border border-transparent px-3 py-2.5 text-sm font-medium transition-colors md:w-full"
+      aria-expanded="false"
+      data-programme-grid-toggle
+    >
+      <Icon name="layout-grid" class="size-4 shrink-0 opacity-80" />
+      See all
+    </button>
+  </div>
+</nav>
+
+<script>
+  // "See all" reveals the compact grid on small screens.
+  document.querySelectorAll<HTMLElement>('[data-programme-grid-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const grid = document.querySelector<HTMLElement>('[data-programme-grid]');
+      if (!grid) return;
+      const open = grid.hasAttribute('hidden');
+      grid.toggleAttribute('hidden', !open);
+      document
+        .querySelectorAll<HTMLElement>('[data-programme-grid-toggle]')
+        .forEach((b) => b.setAttribute('aria-expanded', String(open)));
+    });
+  });
+</script>

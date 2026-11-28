@@ -1,0 +1,360 @@
+---
+/**
+ * Subject page — `/{exam}/{subject}`.
+ *
+ * 125 static pages, one for every subject listed on the source site —
+ * including stubs such as `/neco-gce/biology` that exist but have no papers.
+ *
+ * Layout: page header (eyebrow · h1) → aside with the programme tabs →
+ * a "Past Questions" column containing the intro, the most-examined topics,
+ * the year cards, the PDF table, and the FAQ.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProgrammeTabs from '@components/programme/ProgrammeTabs.astro';
+import ProgrammeSearch from '@components/programme/ProgrammeSearch.astro';
+import FaqAccordion from '@components/faq/FaqAccordion.astro';
+import SubjectPdfTable from '@components/pdf/SubjectPdfTable.astro';
+import PdfGate from '@components/pdf/PdfGate.astro';
+import Icon from '@components/ui/Icon.astro';
+import { ROUTES } from '@data/generated/routes';
+import { EXAMS, type ExamId } from '@data/exams';
+import { programmeTabs } from '@lib/programme';
+import {
+  boardCopy,
+  subjectDescription,
+  subjectIntro,
+  subjectTitle,
+  subjectTitleSuffix,
+} from '@lib/board';
+import { mostExaminedTopics, subjectName as lookupName } from '@lib/catalog';
+import { subjectMeta, subjectYears } from '@lib/subject';
+
+export function getStaticPaths() {
+  const EXAM_IDS = ['jamb', 'waec', 'neco', 'jupeb', 'ijmb', 'waec-gce', 'neco-gce'];
+  const NON_SUBJECTS = new Set([
+    'news',
+    'notes',
+    'questions',
+    'simulator',
+    'syllabus',
+    'wordlab',
+    'search',
+    'courses',
+    'study-pack',
+    'past-questions-pdf',
+    'cbt',
+    'focus',
+  ]);
+  return ROUTES.filter((route) => /^\/[a-z-]+\/[a-z-]+$/.test(route))
+    .filter((route) => EXAM_IDS.includes(route.split('/')[1]))
+    .filter((route) => !NON_SUBJECTS.has(route.split('/')[2]))
+    .map((route) => {
+      const [, exam, subject] = route.split('/');
+      return { params: { exam, subject }, props: { route } };
+    });
+}
+
+interface Props {
+  route: string;
+}
+
+const { route } = Astro.props;
+const [examSlug, subjectSlug] = route.split('/').filter(Boolean);
+const exam = EXAMS[examSlug as ExamId];
+const copy = boardCopy(examSlug);
+const subjectName = lookupName(examSlug, subjectSlug);
+const meta = subjectMeta(examSlug, subjectSlug);
+const groups = subjectYears(examSlug, subjectSlug);
+const tabs = programmeTabs(examSlug, { active: 'past-question' });
+
+const title = subjectTitle(examSlug, subjectName, meta);
+const description = subjectDescription(examSlug, subjectName, meta);
+const intro = subjectIntro(examSlug, subjectName, meta);
+const topics = mostExaminedTopics(examSlug, subjectSlug, 6);
+const maxTopic = topics[0]?.questions ?? 1;
+
+const faqHeading = `${copy.eyebrow} ${subjectName} past questions: common questions`;
+const coverageRange = meta.from === meta.to ? `${meta.from}` : `${meta.from}–${meta.to}`;
+const faqItems = [
+  {
+    id: 'free',
+    question: `Are ${copy.eyebrow} ${subjectName} past questions free?`,
+    answer:
+      'Yes. Open any paper free, with no download. Create a free account to see the answers and study the full paper.',
+  },
+  {
+    id: 'answers',
+    question: `Do ${copy.eyebrow} ${subjectName} past questions come with answers?`,
+    answer:
+      'Yes. Every question is solved: objective questions show the correct option, and theory questions include a worked answer.',
+  },
+  {
+    id: 'pdf',
+    question: `Can I download ${copy.eyebrow} ${subjectName} past questions as a PDF?`,
+    answer:
+      copy.pdf && meta.hasPdf
+        ? 'Yes, for selected years: free PDFs with the answer key at the end of objective papers. Every other year is online, with a step-by-step solution to each question.'
+        : 'Practise online on StudentFirst, where your answers are checked as you go, or study offline in the CBT app for Windows and Mac or the mobile app.',
+  },
+  {
+    id: 'coverage',
+    question: `Which ${copy.eyebrow} ${subjectName} years are on StudentFirst?`,
+    answer: `${copy.eyebrow} ${subjectName} from ${coverageRange}: ${meta.papers} papers and ${meta.questions} questions. New papers are added after each exam.`,
+  },
+  {
+    id: 'cbt',
+    question: `Can I practise ${copy.eyebrow} ${subjectName} like the real exam?`,
+    answer: `Yes. The ${copy.eyebrow} CBT simulator builds a timed mock from real past questions, including ${subjectName}, then marks it and shows every answer.`,
+  },
+  {
+    id: 'syllabus',
+    question: `Where is the ${copy.eyebrow} ${subjectName} syllabus?`,
+    answer: `The full ${copy.eyebrow} ${subjectName} syllabus is on StudentFirst, with topics and objectives tied to these past questions.`,
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={route}
+  track={exam?.track ?? 'all'}
+  titleSuffix={subjectTitleSuffix(examSlug)}
+>
+  <div
+    class="mx-auto w-full px-5 sm:px-8 lg:px-12 max-w-7xl xl:max-w-[1536px] 2xl:max-w-[1600px] pb-14 pt-8 sm:pb-16 sm:pt-10"
+  >
+    <div
+      class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6"
+    >
+      <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-col gap-1">
+            <p
+              class="text-muted-foreground text-[11px] font-semibold tracking-[0.08em] uppercase sm:text-xs"
+              aria-hidden="true"
+            >
+              {copy.eyebrow} · Past Questions
+            </p>
+            <h1
+              class="text-xl leading-tight font-bold tracking-tight text-balance sm:text-2xl lg:text-[1.75rem]"
+            >
+              <span class="sr-only">{copy.plain} </span>{subjectName}<span class="sr-only"> Past Questions{copy.answers ? ' and Answers' : ''}</span>
+            </h1>
+          </div>
+        </div>
+        <a
+          href={`/${examSlug}/search`}
+          class="border-border text-foreground hover:border-primary/25 hover:bg-primary/5 inline-flex size-10 shrink-0 items-center justify-center rounded-md border transition-colors md:hidden"
+          aria-label={`Search ${copy.plain}`}
+        >
+          <Icon name="search" class="size-5" />
+        </a>
+      </div>
+    </div>
+
+    <div class="flex min-h-0 flex-1 flex-col gap-6 md:flex-row md:gap-8">
+      <aside class="md:w-56 md:shrink-0 lg:w-64">
+        <ProgrammeTabs programmeLabel={copy.eyebrow} tabs={tabs} />
+      </aside>
+
+      <div
+        class="border-border flex min-h-0 min-w-0 flex-1 flex-col sm:border sm:bg-[#ffffff] dark:sm:bg-card"
+      >
+        <header
+          class="border-border flex shrink-0 flex-col gap-3 border-b py-4 sm:flex-row sm:items-center sm:justify-between md:px-5 md:py-5"
+        >
+          <h2 class="shrink-0 text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl">
+            Past Questions
+          </h2>
+          <div class="hidden min-w-0 flex-1 md:block md:max-w-72 lg:max-w-80">
+            <ProgrammeSearch exam={examSlug} label={copy.eyebrow} />
+          </div>
+        </header>
+
+        <div
+          class="flex min-h-0 flex-1 flex-col py-4 md:px-5 md:py-6 text-[13px] leading-snug [&_.text-sm]:text-[13px] [&_.text-sm]:leading-snug"
+        >
+          {
+            meta.papers === 0 ? (
+              <div>
+                <nav aria-label="Related pages" class="mb-5">
+                  <a
+                    href={`/${examSlug}`}
+                    class="text-muted-foreground hover:text-foreground text-sm whitespace-nowrap transition-colors"
+                  >
+                    ← All<span class="sr-only"> {copy.plain}</span> subjects
+                  </a>
+                </nav>
+                <p class="text-muted-foreground">
+                  We don’t have {copy.plain} {subjectName} past questions yet.{' '}
+                  <a
+                    href={`/${examSlug}`}
+                    class="text-foreground underline decoration-border underline-offset-2 hover:decoration-foreground"
+                  >Choose another subject</a>.
+                </p>
+              </div>
+            ) : (
+              <div class="@container flex flex-col gap-10 sm:gap-12 lg:gap-14">
+                <nav aria-label="Related pages">
+                  <a
+                    href={`/${examSlug}`}
+                    class="text-muted-foreground hover:text-foreground text-sm whitespace-nowrap transition-colors"
+                  >
+                    ← All<span class="sr-only"> {copy.plain}</span> subjects
+                  </a>
+                </nav>
+
+                {intro && (
+                  <p class="text-muted-foreground -mt-4 max-w-3xl text-sm text-pretty sm:-mt-6 sm:text-base">
+                    {intro}
+                  </p>
+                )}
+
+                {
+                  topics.length > 0 && (
+                    <section
+                      aria-labelledby="most-examined-heading"
+                      class="@container border-border bg-card border"
+                    >
+                      <header class="bg-primary px-4 py-3.5 text-primary-foreground sm:px-5">
+                        <h2 id="most-examined-heading" class="text-base font-bold tracking-tight">
+                          Most examined topics
+                        </h2>
+                        <p class="mt-0.5 text-xs text-primary-foreground/75">
+                          In {copy.plain} {subjectName} past questions
+                        </p>
+                      </header>
+                      <ol
+                        class="m-0 grid list-none grid-cols-1 gap-px bg-border p-0 @3xl:grid-cols-2"
+                      >
+                        {
+                          topics.map((topic, index) => (
+                            <li class="bg-card min-w-0">
+                              <a
+                                href={`/${examSlug}/${subjectSlug}/topics/${topic.slug}`}
+                                class="group grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3.5 transition-colors hover:bg-primary/[0.04] @xs:grid-cols-[2.25rem_minmax(0,1fr)_auto_2rem] sm:px-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+                              >
+                                <span
+                                  class:list={[
+                                    'text-base leading-none font-semibold tabular-nums',
+                                    index === 0 ? 'text-primary' : 'text-primary/45',
+                                  ]}
+                                >{String(index + 1).padStart(2, '0')}</span>
+                                <span class="min-w-0">
+                                  <span class="block text-sm font-semibold text-pretty transition-colors group-hover:text-primary">
+                                    {topic.title}
+                                  </span>
+                                  <span aria-hidden="true" class="mt-2 block h-1 w-full bg-primary/[0.07]">
+                                    <span
+                                      class:list={[
+                                        'block h-full',
+                                        index === 0 ? 'bg-primary/60' : 'bg-primary/35',
+                                      ]}
+                                      style={`width:${Math.round((topic.questions / maxTopic) * 100)}%`}
+                                    />
+                                  </span>
+                                </span>
+                                <span class="flex min-w-[3.25rem] flex-col items-end text-right leading-tight">
+                                  <span class="text-foreground text-sm font-semibold tabular-nums">
+                                    {topic.questions}
+                                  </span>
+                                  <span class="text-muted-foreground text-[11px]">questions</span>
+                                </span>
+                                <span
+                                  aria-hidden="true"
+                                  class="text-primary/60 group-hover:bg-primary/10 group-hover:text-primary hidden size-8 items-center justify-center transition-colors @xs:flex"
+                                >
+                                  <Icon name="arrow-right" class="size-4" />
+                                </span>
+                              </a>
+                            </li>
+                          ))
+                        }
+                      </ol>
+                    </section>
+                  )
+                }
+
+                <p class="hidden text-sm print:block">
+                  Printing is disabled for this content. Visit https://studentfirst.ng to study it
+                  online.
+                </p>
+
+                <section aria-labelledby="pq-years-heading">
+                  <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+                    <h2 id="pq-years-heading" class="text-foreground text-base font-semibold tracking-tight">
+                      Papers by year
+                    </h2>
+                    <a
+                      href={groups[0]?.rows[0]?.href ?? `/${examSlug}`}
+                      class="bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-primary/40 inline-flex shrink-0 items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                      Start {groups[0]?.year ?? ''}<span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                  <ul
+                    class="m-0 grid list-none grid-cols-1 gap-3 p-0 @xs:grid-cols-2 @xl:gap-4 @3xl:grid-cols-3 @5xl:grid-cols-4 @5xl:gap-5"
+                  >
+                    {
+                      groups.map((group) => (
+                        <li class="border-border bg-background hover:border-primary/30 flex min-w-0 flex-col border transition-colors">
+                          <div class="border-border bg-primary/[0.04] flex items-center justify-between gap-2 border-b px-3 py-2.5">
+                            <span class="text-foreground text-lg leading-none font-bold tracking-tight tabular-nums">
+                              {group.year}
+                            </span>
+                            <span class="text-muted-foreground whitespace-nowrap text-[10px] leading-snug xs:text-[11px] sm:text-xs">
+                              {group.papers} paper{group.papers === 1 ? '' : 's'}
+                            </span>
+                          </div>
+                          <div class="flex flex-1 flex-col">
+                            {
+                              group.rows.map((row) => (
+                                <a
+                                  href={row.href}
+                                  class="group border-border hover:bg-primary/5 focus-visible:bg-primary/5 flex min-w-0 items-center justify-between gap-2 border-b px-3 py-3 transition-colors last:border-b-0 focus-visible:outline-none"
+                                >
+                                  <span class="min-w-0">
+                                    <span class="text-foreground group-hover:text-primary-900 block truncate text-[13px] font-medium sm:text-sm">
+                                      {row.label}
+                                    </span>
+                                    <span class="text-muted-foreground block whitespace-nowrap tabular-nums text-[10px] leading-snug xs:text-[11px] sm:text-xs">
+                                      {row.questions} question{row.questions === 1 ? '' : 's'}
+                                    </span>
+                                  </span>
+                                  <span
+                                    aria-hidden="true"
+                                    class="border-border text-muted-foreground group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground flex size-7 shrink-0 items-center justify-center border text-sm transition-colors"
+                                  >→</span>
+                                </a>
+                              ))
+                            }
+                          </div>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </section>
+
+                {copy.pdf && meta.hasPdf && (
+                  <SubjectPdfTable exam={examSlug} subject={subjectSlug} subjectName={subjectName} />
+                )}
+
+                <FaqAccordion
+                  items={faqItems}
+                  heading={faqHeading}
+                  programmeName={copy.eyebrow}
+                  simulatorHref={`/${examSlug}/simulator`}
+                  syllabusHref={`/${examSlug}/syllabus`}
+                  pdfHref={copy.pdf && meta.hasPdf ? `/${examSlug}/past-questions-pdf` : null}
+                />
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {copy.pdf && meta.hasPdf && <PdfGate />}
+</BaseLayout>

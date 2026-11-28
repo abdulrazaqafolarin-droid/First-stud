@@ -1,0 +1,289 @@
+---
+/**
+ * Preview question card — the `PastQuestionViewer` article, reproduced from the
+ * source site's SSR output (research/ref holds the extracted markup).
+ *
+ * Renders one question with its topic chips, stem, options and the
+ * "Sign in for solution" action. All maths is KaTeX-rendered at build time.
+ */
+import type { Question, PaperQuestions } from '@data/bank/types';
+import { renderRich, toPlainText } from '@lib/rich';
+import { subjectChip, paperCodeLabel, chipVisibility } from '@data/registry';
+import { topicSlug } from '@lib/slug';
+import { EXAMS, type ExamId } from '@data/exams';
+import { EXAM_TO_PROGRAMME } from '@data/registry';
+
+interface Props {
+  question: Question;
+  paper: PaperQuestions;
+  /** Index of the card within the preview set. */
+  index?: number;
+  /**
+   * Subject-wide topic frequency. When the card's topic is in this list the
+   * source renders the indigo "Most examined · … Practise →" footer strip.
+   */
+  mostExamined?: { code: string; title: string; questions: number }[];
+}
+
+const { question: q, paper, index = 0, mostExamined = [] } = Astro.props;
+
+const examId = paper.exam as ExamId;
+const exam = EXAMS[examId];
+const programmeCode = EXAM_TO_PROGRAMME[paper.exam] ?? paper.exam.toUpperCase();
+
+const visibility = chipVisibility(programmeCode, q.sc);
+const subjectLabel = subjectChip(programmeCode, paper.subjectCode, paper.subjectName);
+const paperLabel = paperCodeLabel(paper.paperCode);
+
+const topicName = q.tp[0];
+const topicCode = topicSlug(q.tc[0], topicName);
+
+const stemHtml = renderRich(q.h);
+const plainStem = toPlainText(q.h);
+
+// Topic chips are driven by the first topic, exactly as the source does.
+const topicHref = topicName ? `/${paper.exam}/${paper.subject}/topics/${topicCode}` : null;
+
+const returnTo = `${paper.route}?q=${q.n}`;
+const loginHref = `/login?returnTo=${encodeURIComponent(returnTo)}&message=${encodeURIComponent(
+  'Sign in to view solutions.',
+)}`;
+
+const askHref = `/questions/ask?ref=${encodeURIComponent(`${paper.route}#q-${q.n}`)}`;
+
+const stemParagraphs = stemHtml ? stemHtml.split(/(?<=<\/p>)/) : [];
+const singleParagraph =
+  stemParagraphs.length === 1 && stemParagraphs[0].startsWith('<p>') && !stemHtml.includes('<img')
+    ? stemParagraphs[0].replace(/^<p>/, '').replace(/<\/p>$/, '')
+    : null;
+
+// "Most examined" footer: only when this card's topic is among the subject's
+// six most-repeated topics (the source's `mostExamined` list).
+const examined = q.tc[0]
+  ? mostExamined.find((t) => t.code === q.tc[0])
+  : undefined;
+const examinedHref = examined
+  ? `/${paper.exam}/${paper.subject}/topics/${examined.code}`
+  : null;
+---
+
+<article
+  id={`question-${q.n}`}
+  data-question-card
+  data-index={index}
+  class:list={[
+    '@container border-border bg-card w-full min-w-0 max-w-full scroll-mt-24 overflow-x-auto rounded-lg border text-left shadow-sm',
+    '[scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent]',
+    '[&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:bg-transparent',
+    '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border',
+    '[content-visibility:auto] [contain-intrinsic-size:auto_28rem]',
+  ]}
+>
+  <header class="px-2.5 sm:px-4 md:px-5 border-border border-b py-2.5 sm:py-3">
+    <div
+      class="flex w-full min-w-0 flex-nowrap items-center justify-start gap-1.5 overflow-hidden select-none @xs:gap-2 @lg:gap-3 @2xl:gap-4 text-[10px] leading-snug xs:text-[11px] sm:text-xs"
+    >
+      <span
+        class:list={[
+          'items-center rounded-full px-2 py-1 font-medium @xs:px-2.5 @lg:px-3 shrink-0 bg-orange-100',
+          'inline-flex',
+        ]}>{subjectLabel}</span
+      >
+      <span
+        class="inline-flex items-center rounded-full px-2 py-1 font-medium @xs:px-2.5 @lg:px-3 shrink-0 bg-purple-100"
+        >{paper.year}</span
+      >
+      {
+        visibility.showPaperCode && (
+          <span
+            class:list={[
+              'items-center rounded-full px-2 py-1 font-medium @xs:px-2.5 @lg:px-3 bg-blue-100',
+              visibility.paperCodeAlwaysVisible ? 'inline-flex' : 'hidden @lg:inline-flex',
+            ]}
+          >
+            {paperLabel}
+          </span>
+        )
+      }
+      {
+        visibility.showSection && (
+          <span
+            class:list={[
+              'items-center rounded-full px-2 py-1 font-medium @xs:px-2.5 @lg:px-3 bg-green-100',
+              visibility.sectionAlwaysVisible ? 'inline-flex' : 'hidden @lg:inline-flex',
+            ]}
+            title={`Section ${q.sc}`}
+          >
+            {q.sc}
+          </span>
+        )
+      }
+      {
+        topicName && topicHref && (
+          <a
+            href={topicHref}
+            title={`All past questions on ${topicName}`}
+            class="min-w-0 max-w-[12.5rem] shrink truncate rounded-full bg-indigo-100 px-2 py-1 font-medium @xs:px-2.5 @lg:max-w-xs @lg:px-3 @2xl:max-w-sm hover:underline underline-offset-2"
+          >
+            {topicName}
+          </a>
+        )
+      }
+    </div>
+  </header>
+
+  <div class="px-2.5 sm:px-4 md:px-5 py-3 sm:py-4 md:py-5">
+    <div class="relative w-full text-left">
+      <div class="flex w-full max-w-full justify-start gap-x-0.5 items-baseline">
+        <p class="shrink-0 font-semibold tabular-nums text-[13px] leading-relaxed">{q.n}.</p>
+        <div class="min-w-0 flex-1 space-y-3 md:space-y-4 text-[13px] leading-relaxed">
+          <div class="flex min-w-0 max-w-full flex-col gap-2 text-left text-[13px] leading-relaxed">
+            {
+              singleParagraph ? (
+                <p class="text-[13px] min-w-0 max-w-full leading-relaxed" set:html={singleParagraph} />
+              ) : (
+                <div
+                  class="prose-sf text-[13px] min-w-0 max-w-full leading-relaxed"
+                  set:html={stemHtml}
+                />
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {
+      q.ch.length > 0 && (
+        <div class="mt-3 flex flex-col gap-2 pb-2 sm:mt-4" data-pq-options="true">
+          {q.ch.map((choice) => (
+            <button
+              type="button"
+              class="pq-option flex w-full items-center gap-2.5 rounded-lg border border-dashed px-3 py-2.5 text-left sm:px-4 sm:py-3 text-[13px] leading-relaxed [&_p]:m-0 [&_.katex-display]:my-0 border-border bg-card hover:border-primary/40 hover:bg-primary/[0.03] transition-colors"
+              data-option={choice.l}
+              aria-pressed="false"
+            >
+              <span class="flex min-w-0 flex-1 items-start gap-2.5">
+                <span class="shrink-0 font-semibold">{choice.l}.</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex min-w-0 max-w-full flex-col gap-2 text-left text-[13px] leading-relaxed">
+                    <span
+                      class="text-[13px] min-w-0 max-w-full leading-relaxed"
+                      set:html={renderRich(choice.h)}
+                    />
+                  </span>
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="flex w-full items-center py-4" data-exclude-from-image="true">
+      <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
+        <a
+          href={loginHref}
+          rel="nofollow"
+          class="border-primary text-primary-700 hover:bg-primary/5 inline-flex rounded-none border px-3 py-2 font-medium sm:px-5 sm:py-2 text-[13px] leading-relaxed"
+        >
+          Sign in for solution
+        </a>
+        <div class="flex items-center gap-1.5">
+          <a
+            href={askHref}
+            title="Ask other students about this question"
+            aria-label="Ask about this question"
+            class="text-muted-foreground hover:text-primary hover:bg-muted inline-flex shrink-0 items-center justify-center size-8 rounded-md transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-4"
+              aria-hidden="true"
+            >
+              <path d="M8 9h8"></path>
+              <path d="M8 13h6"></path>
+              <path
+                d="M14 18h-1l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4.5"
+              ></path>
+              <path d="M19 22v.01"></path>
+              <path
+                d="M19 19a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"
+              ></path>
+            </svg>
+          </a>
+          <button
+            type="button"
+            title="Share this question"
+            aria-label="Share this question"
+            data-share-question={paper.route}
+            data-share-number={q.n}
+            class="text-muted-foreground hover:text-primary hover:bg-muted inline-flex shrink-0 items-center justify-center size-8 rounded-md transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-4"
+              aria-hidden="true"
+            >
+              <path
+                d="M13 4v4c-6.575 1.028 -9.02 6.788 -10 12c-.037 .206 5.384 -5.962 10 -6v4l8 -7l-8 -7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {
+    examined && examinedHref && (
+      <a
+        href={examinedHref}
+        aria-label={`Most examined topic: ${examined.title}. ${examined.questions} past questions. Practise all.`}
+        class="px-2.5 sm:px-4 md:px-5 group border-border flex min-w-0 items-center gap-1.5 border-t bg-indigo-50/70 py-2 text-[11px] leading-5 whitespace-nowrap transition-colors hover:bg-indigo-100/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary @xs:gap-2 @xs:text-xs @lg:py-2.5 @lg:text-[13px] dark:bg-indigo-950/30 dark:hover:bg-indigo-950/50"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          stroke="none"
+          class="size-3.5 shrink-0 text-orange-500 @lg:size-4 dark:text-orange-400"
+          aria-hidden="true"
+        >
+          <path d="M10 2c0 -.88 1.056 -1.331 1.692 -.722c1.958 1.876 3.096 5.995 1.75 9.12l-.08 .174l.012 .003c.625 .133 1.203 -.43 2.303 -2.173l.14 -.224a1 1 0 0 1 1.582 -.153c1.334 1.435 2.601 4.377 2.601 6.27c0 4.265 -3.591 7.705 -8 7.705s-8 -3.44 -8 -7.706c0 -2.252 1.022 -4.716 2.632 -6.301l.605 -.589c.241 -.236 .434 -.43 .618 -.624c1.43 -1.512 2.145 -2.924 2.145 -4.78"></path>
+        </svg>
+        <span class="text-primary shrink-0 font-semibold">Most examined</span>
+        <span aria-hidden="true" class="text-muted-foreground shrink-0">·</span>
+        <span class="text-foreground min-w-0 flex-1 truncate" title={examined.title}>
+          {examined.title}
+        </span>
+        <span class="text-muted-foreground hidden shrink-0 tabular-nums @xs:inline">
+          {examined.questions}
+          <span class="@lg:hidden"> Qs</span>
+          <span class="hidden @lg:inline"> questions</span>
+        </span>
+        <span class="text-primary shrink-0 font-semibold group-hover:underline underline-offset-2">
+          Practise<span aria-hidden="true"> →</span>
+        </span>
+      </a>
+    )
+  }
+</article>

@@ -1,0 +1,202 @@
+---
+/**
+ * Programme search — the button in the paper column header that opens a
+ * command palette over every paper in the current exam board.
+ *
+ * The source renders the button server-side and hydrates the dialog on idle.
+ * Here the whole thing is one island: the button markup is identical, the
+ * dialog is built from a compact index injected as JSON.
+ */
+import Icon from '@components/ui/Icon.astro';
+import { PAPERS } from '@data/generated/papers';
+import { paperCodeLabel } from '@data/registry';
+import { EXAMS, type ExamId } from '@data/exams';
+
+interface Props {
+  exam: string;
+  label: string;
+}
+
+const { exam, label } = Astro.props;
+
+interface Entry {
+  /** Searchable haystack. */
+  q: string;
+  /** Display title. */
+  t: string;
+  /** Right-hand meta ("2018 · Objective"). */
+  m: string;
+  href: string;
+}
+
+const examMeta = EXAMS[exam as ExamId];
+const subjects = PAPERS[exam] ?? {};
+const subjectNames = new Map(
+  (examMeta?.subjects ?? []).map((s) => [s.slug, s.name] as const),
+);
+
+const entries: Entry[] = [];
+for (const [subject, years] of Object.entries(subjects)) {
+  const name = subjectNames.get(subject) ?? subject.replace(/-/g, ' ');
+  for (const [year, sections] of Object.entries(years)) {
+    for (const section of sections) {
+      const sectionText = paperCodeLabel(section);
+      entries.push({
+        q: `${name} ${year} ${sectionText}`.toLowerCase(),
+        t: name,
+        m: `${year} · ${sectionText}`,
+        href: `/${exam}/${subject}/${year}/${section}`,
+      });
+    }
+  }
+}
+entries.sort((a, b) => a.t.localeCompare(b.t) || a.m.localeCompare(b.m));
+
+const index = entries.map((e) => ({ q: e.q, t: e.t, m: e.m, href: e.href }));
+---
+
+<div class="block" data-programme-search data-label={label}>
+  <span class="sr-only">Search {label}</span>
+  <button
+    type="button"
+    class="flex h-10 w-full items-center gap-2 text-start text-muted-foreground rounded-md border border-slate-500 dark:border-white/25 bg-white dark:bg-card px-4 text-[13px] font-normal shadow-none hover:bg-slate-950/5 dark:hover:bg-white/5 focus:border-slate-500 focus:shadow-none focus:ring-0 focus:outline-none focus-visible:border-slate-500 focus-visible:shadow-none focus-visible:ring-0 focus-visible:outline-none"
+    data-search-open
+  >
+    <Icon name="search" class="size-4 shrink-0" />
+    <span class="truncate">Search {label}…</span>
+  </button>
+
+  <div
+    class="fixed inset-0 z-50 hidden items-start justify-center bg-black/40 px-4 pt-[10vh] backdrop-blur-sm"
+    data-search-dialog
+    hidden
+  >
+    <div
+      class="bg-popover text-popover-foreground border-border w-full max-w-xl border shadow-lg"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Search ${label}`}
+    >
+      <div class="border-border flex items-center gap-2 border-b px-3">
+        <Icon name="search" class="text-muted-foreground size-4 shrink-0" />
+        <input
+          type="search"
+          class="placeholder:text-muted-foreground h-12 w-full bg-transparent text-sm outline-none"
+          placeholder={`Search ${label}…`}
+          autocomplete="off"
+          data-search-input
+        />
+        <button
+          type="button"
+          class="text-muted-foreground hover:text-foreground shrink-0 text-xs"
+          data-search-close
+        >
+          Esc
+        </button>
+      </div>
+      <ul class="max-h-[60vh] overflow-y-auto p-1" data-search-results></ul>
+      <p class="border-border text-muted-foreground border-t px-3 py-2 text-xs" data-search-empty hidden>
+        No papers match that search.
+      </p>
+    </div>
+  </div>
+
+  <script type="application/json" data-search-index set:html={JSON.stringify(index)} />
+</div>
+
+<script>
+  interface Entry {
+    q: string;
+    t: string;
+    m: string;
+    href: string;
+  }
+
+  function init(scope: HTMLElement) {
+    const dialog = scope.querySelector<HTMLElement>('[data-search-dialog]');
+    const input = scope.querySelector<HTMLInputElement>('[data-search-input]');
+    const list = scope.querySelector<HTMLElement>('[data-search-results]');
+    const empty = scope.querySelector<HTMLElement>('[data-search-empty]');
+    const indexEl = scope.querySelector<HTMLElement>('[data-search-index]');
+    if (!dialog || !input || !list || !indexEl) return;
+
+    let entries: Entry[] = [];
+    try {
+      entries = JSON.parse(indexEl.textContent ?? '[]');
+    } catch {
+      entries = [];
+    }
+
+    let active = 0;
+    let shown: Entry[] = [];
+
+    function render() {
+      const needle = input!.value.trim().toLowerCase();
+      shown = needle
+        ? entries.filter((e) => e.q.includes(needle)).slice(0, 40)
+        : entries.slice(0, 40);
+      active = Math.min(active, Math.max(0, shown.length - 1));
+      list!.innerHTML = shown
+        .map(
+          (e, i) =>
+            `<li><a href="${e.href}" class="flex items-center justify-between gap-3 px-3 py-2 text-sm ${
+              i === active ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60'
+            }"><span class="truncate">${e.t}</span><span class="text-muted-foreground shrink-0 text-xs tabular-nums">${e.m}</span></a></li>`,
+        )
+        .join('');
+      if (empty) empty.hidden = shown.length > 0;
+    }
+
+    function open() {
+      dialog!.hidden = false;
+      dialog!.classList.remove('hidden');
+      dialog!.classList.add('flex');
+      input!.value = '';
+      active = 0;
+      render();
+      input!.focus();
+    }
+
+    function close() {
+      dialog!.hidden = true;
+      dialog!.classList.add('hidden');
+      dialog!.classList.remove('flex');
+    }
+
+    scope.querySelector('[data-search-open]')?.addEventListener('click', open);
+    scope.querySelector('[data-search-close]')?.addEventListener('click', close);
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+
+    input.addEventListener('input', () => {
+      active = 0;
+      render();
+    });
+
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        close();
+        return;
+      }
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        active = Math.min(active + 1, shown.length - 1);
+        render();
+        return;
+      }
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        active = Math.max(active - 1, 0);
+        render();
+        return;
+      }
+      if (event.key === 'Enter' && shown[active]) {
+        event.preventDefault();
+        location.href = shown[active].href;
+      }
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-programme-search]').forEach(init);
+</script>

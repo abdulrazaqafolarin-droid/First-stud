@@ -1,0 +1,403 @@
+---
+/**
+ * Exam hub — `/{exam}` for the seven boards with a paper archive.
+ *
+ * The page is the board's front door: a study-pack pitch, a paper finder,
+ * the full subject grid, a WordLab promo, an "About the exam" block and an
+ * FAQ. Markup follows the source's `/jamb` page.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProgrammeTabs from '@components/programme/ProgrammeTabs.astro';
+import ProgrammeSearch from '@components/programme/ProgrammeSearch.astro';
+import Icon from '@components/ui/Icon.astro';
+import { BOARDS, board, boardStats, subjectEntries, programmeLabelFor } from '@lib/catalog';
+import { programmeTabs } from '@lib/programme';
+import { EXAMS, type ExamId } from '@data/exams';
+import { PAPERS } from '@data/generated/papers';
+import { SITE } from '@data/site';
+
+export function getStaticPaths() {
+  return BOARDS.map((b) => ({ params: { exam: b.id }, props: { exam: b.id } }));
+}
+
+interface Props {
+  exam: string;
+}
+
+const { exam } = Astro.props;
+
+const meta = board(exam);
+const stats = boardStats(exam);
+const subjects = subjectEntries(exam);
+const programme = programmeLabelFor(exam);
+const tabs = programmeTabs(exam, { active: 'past-question' });
+
+const examEntry = EXAMS[exam as ExamId];
+const packSubjects =
+  examEntry?.packSubjects ??
+  subjects.slice(0, 12).map((s) => ({ name: s.name, slug: s.slug, topics: 0 }));
+
+const years = [...new Set(subjects.flatMap((s) => Object.keys(PAPERS[exam]?.[s.slug] ?? {})))]
+  .map(Number)
+  .filter(Number.isFinite)
+  .sort((a, b) => b - a);
+
+const sections = [
+  ...new Set(
+    Object.values(PAPERS[exam] ?? {}).flatMap((yearsMap) =>
+      Object.values(yearsMap).flatMap((s) => s),
+    ),
+  ),
+].sort();
+
+const title = `${meta.label} Past Questions and Answers`;
+const description = `${meta.label} past questions and answers: ${stats.papers.toLocaleString('en-US')} papers and ${stats.questions.toLocaleString('en-US')} solved questions across ${stats.subjects} subjects (${stats.from}–${stats.to}). Practise free on StudentFirst.`;
+
+const paperIndex: Record<string, Record<string, string[]>> = PAPERS[exam] ?? {};
+
+const faqs = [
+  {
+    q: `Are ${meta.label} past questions free?`,
+    a: `Yes. Every preview question on StudentFirst is free, and signing in free unlocks the full paper, worked answers and explanations.`,
+  },
+  {
+    q: 'Do they come with answers?',
+    a: 'Every objective question has a correct option and a step-by-step explanation written for the Nigerian syllabus.',
+  },
+  {
+    q: `Can I download ${meta.label} past questions as a PDF?`,
+    a: `Yes — the PDF archive collects the 2015 papers with answer keys for printing and offline study.`,
+  },
+  {
+    q: 'Which years are covered?',
+    a: `The archive runs from ${stats.from} to ${stats.to}, with ${stats.papers.toLocaleString('en-US')} papers in total.`,
+  },
+  {
+    q: 'Can I practise like the real exam?',
+    a: 'Yes. The CBT simulator runs timed, mixed-board papers with the same tools as the real computer-based test.',
+  },
+  {
+    q: `Where can I find the ${meta.label} syllabus?`,
+    a: `The syllabus tab lists every topic for every subject, with the past questions that test it.`,
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={`/${exam}`} track={meta.track}>
+  <div
+    class="mx-auto w-full px-5 sm:px-8 lg:px-12 max-w-7xl xl:max-w-[1536px] 2xl:max-w-[1600px] pb-14 pt-8 sm:pb-16 sm:pt-10"
+  >
+    <div class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+      <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-col gap-1">
+            <p class="text-muted-foreground text-[11px] font-semibold tracking-[0.08em] uppercase sm:text-xs">
+              {programme} · Past Questions
+            </p>
+            <h1 class="text-xl leading-tight font-bold tracking-tight text-balance sm:text-2xl lg:text-[1.75rem]">
+              {meta.label} Past Questions
+            </h1>
+            <p class="text-muted-foreground mt-1 max-w-2xl text-sm text-pretty">{meta.tagline}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex min-h-0 flex-1 flex-col gap-6 md:flex-row md:gap-8">
+      <aside class="md:w-56 md:shrink-0 lg:w-64">
+        <ProgrammeTabs programmeLabel={programme} tabs={tabs} />
+      </aside>
+
+      <div class="border-border flex min-h-0 min-w-0 flex-1 flex-col sm:border sm:bg-[#ffffff] dark:sm:bg-card">
+        <header class="border-border flex shrink-0 flex-col gap-3 border-b py-4 sm:flex-row sm:items-center sm:justify-between md:px-5 md:py-5">
+          <h2 class="shrink-0 text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl">
+            Past Questions
+          </h2>
+          <div class="hidden min-w-0 flex-1 md:block md:max-w-72 lg:max-w-80">
+            <ProgrammeSearch exam={exam} label={programme} />
+          </div>
+        </header>
+
+        <div class="flex min-h-0 flex-1 flex-col gap-6 px-4 py-4 text-[13px] leading-snug sm:px-5 md:py-6 [&_.text-sm]:text-[13px] [&_.text-sm]:leading-snug">
+          <!-- WhatsApp channel -->
+          <a
+            href={SITE.whatsappChannel}
+            class="border-primary/20 bg-primary/[0.04] hover:bg-primary/[0.08] group flex items-center gap-3 rounded-xl border p-3 transition-colors sm:p-4"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span class="bg-primary-500 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-white">
+              <Icon name="message-circle-question" class="size-4" />
+            </span>
+            <span class="min-w-0 flex-1 truncate leading-snug">
+              <span class="text-primary-800 font-medium">Join our WhatsApp channel</span>
+              <span class="text-primary-600/80 text-xs before:content-['_·_']">
+                Exam tips, past questions & updates
+              </span>
+            </span>
+            <span class="text-primary-600 hidden shrink-0 items-center gap-1 font-medium sm:inline-flex">
+              Join <Icon name="arrow-right" class="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </a>
+
+          <!-- Study Pack pitch -->
+          <a
+            href={`/study-packs/${exam}-2027`}
+            class="border-primary/25 bg-primary/[0.04] hover:bg-primary/[0.08] group -mt-2 mb-2 flex flex-col gap-3 rounded-xl border p-4 transition-colors sm:-mt-3 sm:flex-row sm:items-center sm:gap-5 sm:px-5"
+          >
+            <div class="min-w-0 flex-1">
+              <p class="flex items-center gap-x-2 overflow-hidden whitespace-nowrap">
+                <span class="bg-primary text-primary-foreground rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase">
+                  New
+                </span>
+                <span class="text-primary font-mono text-[11px] font-semibold tracking-wide uppercase">
+                  {meta.label} 2027 Study Pack
+                </span>
+                <span class="text-muted-foreground text-[11px]">· 108 days</span>
+              </p>
+              <p class="text-foreground mt-1 text-sm font-semibold">
+                {meta.label} 2027 Study Pack · 108 days to {meta.label}
+              </p>
+              <p class="text-muted-foreground mt-0.5 text-[12px] leading-relaxed">
+                Topic 1 of every subject free on launch. Videos, notes, WhatsApp study group.
+              </p>
+            </div>
+            <div class="flex shrink-0 items-baseline gap-2">
+              <span class="text-primary text-sm font-semibold">Coming soon · ₦2,500</span>
+              <span class="text-muted-foreground text-xs line-through">₦3,000</span>
+            </div>
+          </a>
+
+          <!-- Paper finder -->
+          <form
+            class="border-border bg-muted/30 grid gap-3 border p-4 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
+            data-paper-finder
+            data-exam={exam}
+          >
+            <label class="flex flex-col gap-1">
+              <span class="text-muted-foreground text-[11px] font-semibold tracking-[0.08em] uppercase">Subject</span>
+              <select name="subject" class="border-input bg-background h-9 w-full border px-2 text-[13px]" data-finder-subject>
+                <option value="">Any subject</option>
+                {subjects.map((s) => <option value={s.slug}>{s.name}</option>)}
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-muted-foreground text-[11px] font-semibold tracking-[0.08em] uppercase">Year</span>
+              <select name="year" class="border-input bg-background h-9 w-full border px-2 text-[13px]" data-finder-year>
+                <option value="">Any year</option>
+                {years.map((y) => <option value={String(y)}>{y}</option>)}
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-muted-foreground text-[11px] font-semibold tracking-[0.08em] uppercase">Type</span>
+              <select name="type" class="border-input bg-background h-9 w-full border px-2 text-[13px]">
+                <option value="past">Past questions</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-muted-foreground text-[11px] font-semibold tracking-[0.08em] uppercase">Section</span>
+              <select name="section" class="border-input bg-background h-9 w-full border px-2 text-[13px]" data-finder-section>
+                <option value="">Any section</option>
+                {sections.map((s) => <option value={s}>{s.replace(/_/g, ' ')}</option>)}
+              </select>
+            </label>
+            <div class="flex items-end">
+              <button
+                type="submit"
+                class="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-9 w-full items-center justify-center px-4 text-sm font-semibold"
+              >
+                Get Questions
+              </button>
+            </div>
+          </form>
+
+          <!-- PDF archive -->
+          <a
+            href={`/${exam}/past-questions-pdf`}
+            class="border-border hover:bg-muted flex items-center gap-3 border p-4 transition-colors"
+          >
+            <Icon name="download" class="text-primary size-5 shrink-0" />
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold">Download {meta.label} past questions PDF</span>
+              <span class="text-muted-foreground mt-0.5 block text-[12px]">
+                Free 2015 papers with answer keys. Print and study offline.
+              </span>
+            </span>
+            <span class="text-primary shrink-0 text-sm font-medium">Get PDFs</span>
+          </a>
+
+          <!-- Study Pack subjects -->
+          {examEntry && examEntry.packSubjects.length > 0 && (
+            <section>
+              <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold tracking-tight">
+                    Subjects in the {meta.label} Study Pack
+                  </h2>
+                  <p class="text-muted-foreground mt-0.5 text-[12px]">
+                    Every subject, topic by topic from the syllabus, with past questions after each topic.
+                  </p>
+                </div>
+                <a href={`/study-packs/${exam}-2027`} class="text-primary text-sm font-medium hover:underline">
+                  All {examEntry.packSubjects.length} subjects
+                </a>
+              </div>
+              <ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+                {examEntry.packSubjects.map((s) => (
+                  <li>
+                    <div class="border-border flex h-full flex-col gap-1 border p-3">
+                      <span class="text-sm font-medium">{s.name}</span>
+                      <span class="text-muted-foreground text-[11px]">{s.topics} topics</span>
+                      <span class="text-muted-foreground mt-1 text-[11px]">Coming soon</span>
+                      <span class="text-primary text-[11px] font-medium">Topic 1 free on launch</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <!-- Browse by subject -->
+          <section>
+            <h2 class="text-base font-semibold tracking-tight">Browse {meta.label} past questions by subject</h2>
+            <p class="text-muted-foreground mt-0.5 text-[12px]">
+              Free with answers: {stats.papers.toLocaleString('en-US')} papers and{' '}
+              {stats.questions.toLocaleString('en-US')} solved questions across {stats.subjects} subjects
+              ({stats.from}–{stats.to}).
+            </p>
+            <ul class="m-0 mt-3 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+              {subjects.map((s) => (
+                <li>
+                  <a href={`/${exam}/${s.slug}`} class="border-border hover:border-primary/30 hover:bg-muted/40 flex h-full flex-col gap-1 border p-3 transition-colors">
+                    <span class="text-sm font-medium">{s.name}</span>
+                    <span class="text-muted-foreground text-[11px] tabular-nums">
+                      {s.from}–{s.to} · {s.years} {s.years === 1 ? 'year' : 'years'}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <!-- WordLab -->
+          <a href={`/${exam}/wordlab`} class="border-border hover:bg-muted flex flex-col gap-1 border p-4 transition-colors">
+            <span class="text-sm font-semibold">WordLab</span>
+            <span class="text-muted-foreground text-[12px]">
+              Spell it right. Say it right. Score higher in English.
+            </span>
+            <span class="text-muted-foreground mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
+              <span>Word lists</span><span>Pronunciation</span><span>Quizzes & games</span>
+            </span>
+            <span class="text-primary mt-1 text-[12px] font-medium">Explore WordLab →</span>
+          </a>
+
+          <!-- About -->
+          <section>
+            <h2 class="text-base font-semibold tracking-tight">About {meta.label}</h2>
+            <div class="text-muted-foreground mt-2 flex flex-col gap-2 text-[13px] leading-relaxed">
+              {meta.about.split('\n\n').map((para) => <p>{para}</p>)}
+            </div>
+          </section>
+
+          <!-- FAQ -->
+          <section>
+            <h2 class="text-base font-semibold tracking-tight">FAQ</h2>
+            <p class="text-muted-foreground mt-0.5 text-[12px]">{meta.label} past questions: common questions</p>
+            <ol class="m-0 mt-3 flex list-none flex-col gap-2 p-0">
+              {faqs.map((faq, i) => (
+                <li>
+                  <details class="border-border group border">
+                    <summary class="hover:bg-muted/40 flex cursor-pointer list-none items-center gap-3 px-3 py-2.5 text-sm font-medium">
+                      <span class="text-muted-foreground font-mono text-xs tabular-nums">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span class="min-w-0 flex-1">{faq.q}</span>
+                      <Icon name="chevron-down" class="text-muted-foreground size-4 shrink-0 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <p class="text-muted-foreground border-border border-t px-3 py-2.5 text-[13px] leading-relaxed">
+                      {faq.a}
+                    </p>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Paper finder: choose a subject/year/section and jump to that paper.
+  type Index = Record<string, Record<string, string[]>>;
+
+  document.querySelectorAll<HTMLFormElement>('[data-paper-finder]').forEach((form) => {
+    const exam = form.dataset.exam ?? '';
+    const subject = form.querySelector<HTMLSelectElement>('[data-finder-subject]');
+    const year = form.querySelector<HTMLSelectElement>('[data-finder-year]');
+    const section = form.querySelector<HTMLSelectElement>('[data-finder-section]');
+    if (!subject || !year || !section) return;
+
+    let index: Index = {};
+    try {
+      index = JSON.parse(document.getElementById('paper-index')?.textContent ?? '{}');
+    } catch {
+      index = {};
+    }
+
+    const yearsFor = (slug: string): string[] =>
+      Object.keys(index[slug] ?? {}).sort((a, b) => Number(b) - Number(a));
+
+    const sectionsFor = (slug: string, y: string): string[] => index[slug]?.[y] ?? [];
+
+    const allYears = (): string[] =>
+      [...new Set(Object.values(index).flatMap((years) => Object.keys(years)))].sort(
+        (a, b) => Number(b) - Number(a),
+      );
+
+    function syncYears() {
+      const slug = subject!.value;
+      const current = year!.value;
+      const list = slug ? yearsFor(slug) : allYears();
+      year!.innerHTML =
+        '<option value="">Any year</option>' +
+        list.map((y) => '<option value="' + y + '">' + y + '</option>').join('');
+      if (list.includes(current)) year!.value = current;
+      syncSections();
+    }
+
+    function syncSections() {
+      const slug = subject!.value;
+      const y = year!.value;
+      const list = slug && y ? sectionsFor(slug, y) : [];
+      const current = section!.value;
+      section!.innerHTML =
+        '<option value="">Any section</option>' +
+        list.map((s) => '<option value="' + s + '">' + s.replace(/_/g, ' ') + '</option>').join('');
+      if (list.includes(current)) section!.value = current;
+    }
+
+    subject.addEventListener('change', syncYears);
+    year.addEventListener('change', syncSections);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const slug = subject!.value;
+      const y = year!.value;
+      const sec = section!.value;
+      if (!slug) {
+        location.href = '/' + exam;
+        return;
+      }
+      if (!y) {
+        location.href = '/' + exam + '/' + slug;
+        return;
+      }
+      const fallback = sectionsFor(slug, y)[0] ?? 'objective';
+      location.href = '/' + exam + '/' + slug + '/' + y + '/' + (sec || fallback);
+    });
+  });
+</script>
+
+<script type="application/json" id="paper-index" set:html={JSON.stringify(paperIndex)} />

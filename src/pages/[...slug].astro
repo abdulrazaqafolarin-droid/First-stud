@@ -1,0 +1,147 @@
+---
+/**
+ * Remaining static routes (63 pages): platform pages, study packs, teaching
+ * tools, help/legal, the question board and NECO exam reports.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { ROUTES } from '@data/generated/routes';
+
+export function getStaticPaths() {
+  const EXAMS = ['jamb', 'waec', 'neco', 'jupeb', 'ijmb', 'waec-gce', 'neco-gce'];
+  const NON_SUBJECTS = new Set([
+    'news', 'notes', 'questions', 'simulator', 'syllabus', 'wordlab', 'search',
+    'courses', 'study-pack', 'past-questions-pdf', 'cbt', 'focus',
+  ]);
+  const SECONDARY = new Set([
+    'news', 'notes', 'questions', 'simulator', 'syllabus', 'past-questions-pdf',
+  ]);
+  const handled = (route: string) => {
+    const parts = route.split('/').filter(Boolean);
+    if (!parts.length) return true;
+    if (parts.length === 1 && EXAMS.includes(parts[0])) return true;
+    if (parts.length === 2 && EXAMS.includes(parts[0]) && !NON_SUBJECTS.has(parts[1])) return true;
+    if (parts.length === 4 && /^\d{4}$/.test(parts[2])) return true;
+    if (parts.length === 4 && parts[2] === 'topics') return true;
+    if (parts[0] === 'news') return true;
+    if (EXAMS.includes(parts[0]) && (SECONDARY.has(parts[1]) || parts[1] === 'syllabus')) return true;
+    return false;
+  };
+  return ROUTES.filter((route) => route && !handled(route)).map((route) => ({
+    params: { slug: route.replace(/^\//, '') },
+    props: { route },
+  }));
+}
+
+interface Props {
+  route: string;
+}
+
+const { route } = Astro.props;
+const parts = route.split('/').filter(Boolean);
+
+const TITLES: Record<string, string> = {
+  '/agents': 'StudentFirst Agents',
+  '/alevel': 'A-Level — JUPEB and IJMB',
+  '/cbt': 'CBT Practice',
+  '/cbt-app': 'StudentFirst CBT App',
+  '/cookie-policy': 'Cookie Policy',
+  '/courses': 'Study Packs',
+  '/disclaimer': 'Disclaimer',
+  '/faq': 'Frequently Asked Questions',
+  '/help': 'Help Centre',
+  '/join': 'Join StudentFirst',
+  '/mobile-app': 'StudentFirst Mobile App',
+  '/olevel': 'O-Level — WAEC, NECO and JAMB',
+  '/oral-words': 'Oral English Words',
+  '/packs': 'Study Packs',
+  '/papers-archive': 'All Past Question Papers',
+  '/privacy': 'Privacy Policy',
+  '/questions': 'Questions',
+  '/questions/ask': 'Ask a Question',
+  '/refund-policy': 'Refund Policy',
+  '/scoreboard': 'Scoreboard',
+  '/shop': 'Shop',
+  '/study-packs': 'Study Packs',
+  '/study-packs/order': 'Order a Study Pack',
+  '/teach': 'Teach on StudentFirst',
+  '/teach/classes': 'Your Classes',
+  '/teach/pro': 'StudentFirst for Teachers',
+  '/teach/tests': 'Your Tests',
+  '/teach/tests/new': 'New Test',
+  '/teachers': 'Teachers',
+  '/terms': 'Terms of Use',
+  '/videos': 'Videos',
+};
+
+const title =
+  TITLES[route] ??
+  (parts[0] === 'questions'
+    ? 'Question on StudentFirst'
+    : parts.includes('exam-report')
+      ? 'NECO GCE Exam Report'
+      : parts[1] === 'wordlab'
+        ? `${parts[0].toUpperCase()} WordLab`
+        : parts.map((p) => p.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())).join(' '));
+const description = `${title} — past questions, notes and exam preparation on StudentFirst.`;
+
+const sections = [
+  { href: '/alevel', label: 'A-Level' },
+  { href: '/olevel', label: 'O-Level' },
+  { href: '/papers-archive', label: 'Past questions' },
+  { href: '/study-packs', label: 'Study Packs' },
+  { href: '/cbt', label: 'CBT practice' },
+  { href: '/news', label: 'News' },
+];
+---
+
+<BaseLayout title={title} description={description} path={route} track="all">
+  <div class="mx-auto w-full px-5 sm:px-8 lg:px-12 max-w-7xl pb-14 pt-8 sm:pb-16 sm:pt-10">
+    <p class="text-primary text-[11px] font-semibold tracking-[0.08em] uppercase">StudentFirst</p>
+    <h1 class="text-foreground mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
+    <div class="border-border bg-card mt-8 max-w-3xl border p-5 sm:p-6">
+      {
+        route === '/papers-archive' ? (
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            Browse every past-question paper by board. JAMB, WAEC, NECO, JUPEB, IJMB and the GCE
+            series are all indexed, with worked answers for every published question.
+          </p>
+        ) : route === '/alevel' || route === '/olevel' ? (
+          <>
+            <p class="text-muted-foreground text-sm leading-relaxed">
+              {route === '/alevel'
+                ? 'Direct-entry foundation programmes: JUPEB and IJMB.'
+                : 'School and entrance exams: WAEC, NECO and JAMB.'}
+            </p>
+            <ul class="mt-4 grid list-none gap-2 p-0 sm:grid-cols-2">
+              {(route === '/alevel' ? ['jupeb', 'ijmb'] : ['jamb', 'waec', 'neco', 'waec-gce', 'neco-gce']).map((exam) => (
+                <li>
+                  <a href={`/${exam}`} class="text-primary font-medium hover:underline">
+                    {exam.replace(/-/g, ' ').toUpperCase()}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : parts[0] === 'questions' && parts.length === 1 ? (
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            Ask a question, answer other students and find explanations tied to real past papers.
+          </p>
+        ) : (
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            Everything you need for {title.toLowerCase()} is here on StudentFirst: past questions,
+            notes, syllabus topics, timed CBT practice and school news.
+          </p>
+        )
+      }
+      <div class="mt-6 flex flex-wrap gap-3">
+        {
+          sections.map((section) => (
+            <a href={section.href} class="border-border px-3 py-2 text-sm font-medium hover:border-primary">
+              {section.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</BaseLayout>

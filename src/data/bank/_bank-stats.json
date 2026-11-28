@@ -1,0 +1,38 @@
+{
+  "routes": 1850,
+  "questions": 57914,
+  "choices": 209267,
+  "withImages": 415,
+  "emptyStems": 2451,
+  "byExam": {
+    "ijmb": {
+      "routes": 352,
+      "questions": 3330
+    },
+    "jamb": {
+      "routes": 390,
+      "questions": 20319
+    },
+    "jupeb": {
+      "routes": 207,
+      "questions": 5583
+    },
+    "neco": {
+      "routes": 259,
+      "questions": 8879
+    },
+    "neco-gce": {
+      "routes": 10,
+      "questions": 327
+    },
+    "waec": {
+      "routes": 621,
+      "questions": 18948
+    },
+    "waec-gce": {
+      "routes": 11,
+      "questions": 528
+    }
+  },
+  "generatedAt": "2026-11-28T10:28:31.565Z"
+}

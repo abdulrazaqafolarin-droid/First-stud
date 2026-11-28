@@ -1,0 +1,34 @@
+---
+import ExamSectionShell from '@components/exam/ExamSectionShell.astro';
+import { BOARDS } from '@lib/catalog';
+import { NEWS } from '@data/generated/news';
+import { boardCopy } from '@lib/board';
+
+export function getStaticPaths() {
+  return BOARDS.map((board) => ({ params: { exam: board.id } }));
+}
+
+const { exam } = Astro.params;
+const copy = boardCopy(exam);
+const title = `${copy.plain} News`;
+const description = `Exam news, dates and study guides for ${copy.plain}.`;
+const articles = NEWS.filter((item) =>
+  item.title.toLowerCase().includes(exam.replace('-gce', '').toLowerCase()),
+);
+---
+
+<ExamSectionShell exam={exam} section="news" title={title} description={description}>
+  <ul class="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
+    {
+      (articles.length ? articles : NEWS.slice(0, 12)).map((article) => (
+        <li class="border-border bg-card border p-4">
+          <p class="text-primary text-[11px] font-semibold tracking-wide uppercase">{article.category}</p>
+          <a href={article.href} class="text-foreground mt-1 block font-semibold leading-snug hover:underline">
+            {article.title}
+          </a>
+          <p class="text-muted-foreground mt-2 text-sm">{article.excerpt}</p>
+        </li>
+      ))
+    }
+  </ul>
+</ExamSectionShell>

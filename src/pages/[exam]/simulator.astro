@@ -1,0 +1,35 @@
+---
+import ExamSectionShell from '@components/exam/ExamSectionShell.astro';
+import { BOARDS } from '@lib/catalog';
+import { boardCopy } from '@lib/board';
+import { subjectEntries } from '@lib/catalog';
+
+export function getStaticPaths() {
+  return BOARDS.map((board) => ({ params: { exam: board.id } }));
+}
+
+const { exam } = Astro.params;
+const copy = boardCopy(exam);
+const title = `${copy.plain} CBT Simulator`;
+const description = `Timed practice with real ${copy.plain} past questions.`;
+const subjects = subjectEntries(exam);
+---
+
+<ExamSectionShell exam={exam} section="simulator" title={title} description={description}>
+  <p class="text-muted-foreground max-w-3xl text-sm text-pretty">
+    Build a timed mock from real past questions. Pick a subject, then work through a paper under
+    exam conditions. Answers and explanations are shown after each attempt.
+  </p>
+  <ul class="mt-6 grid list-none gap-3 p-0 @xs:grid-cols-2 sm:grid-cols-3">
+    {
+      subjects.map((subject) => (
+        <li class="border-border bg-background border p-3">
+          <a href={`/${exam}/${subject.slug}`} class="text-primary font-medium hover:underline">
+            {subject.name}
+          </a>
+          <p class="text-muted-foreground mt-1 text-xs">{subject.papers} papers · {subject.years} years</p>
+        </li>
+      ))
+    }
+  </ul>
+</ExamSectionShell>

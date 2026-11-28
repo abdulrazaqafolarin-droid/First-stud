@@ -1,0 +1,511 @@
+---
+/**
+ * Home page — `https://studentfirst.ng/`.
+ *
+ * Section order and copy are transcribed from the live page:
+ *
+ *   1. Hero            — headline, track rails (A-Level / O-Level / JAMB + CBT)
+ *   2. Latest news     — lead story + numbered rail
+ *   3. Study Packs     — five exam cards with countdown and price
+ *   4. For teachers    — split panel with demo player
+ *   5. Audiobook       — The Lekki Headmaster, 12 chapters
+ *   6. Popular papers  — four board blocks, each eight subjects
+ *   7. CBT app         — screenshot gallery + install copy
+ *   8. Social feed     — exam news + social links
+ *   9. Pins            — O level / A level / combo pricing
+ *  10. Agents          — reseller panel
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Icon from '@components/ui/Icon.astro';
+import SocialIcon from '@components/ui/SocialIcon.astro';
+import { NEWS } from '@data/generated/news';
+import { EXAMS, type ExamId } from '@data/exams';
+import { SOCIALS } from '@data/site';
+
+const latest = NEWS.slice(0, 6);
+const [lead, ...rest] = latest;
+
+const tracks = [
+  {
+    label: 'A-Level',
+    href: '/alevel',
+    tiles: [
+      { href: '/jupeb', title: 'JUPEB', years: '2014-2026', desc: 'Joint Universities Preliminary Examinations Board', logo: '/_astro/jupeb.QaDkYjYS.png' },
+      { href: '/ijmb', title: 'IJMB', years: '2010-2026', desc: 'Interim Joint Matriculation Board', logo: '/_astro/ijmb.QaDkYjYS.png' },
+    ],
+  },
+  {
+    label: 'O-Level',
+    href: '/olevel',
+    tiles: [
+      { href: '/waec', title: 'WAEC / GCE', years: '1978-2026', desc: 'WAEC SSCE and private candidate (GCE) past questions', logo: '/_astro/waec.DMWGyLx8.png' },
+      { href: '/neco', title: 'NECO / GCE', years: '1978-2026', desc: 'NECO internal and external (GCE) past questions', logo: '/_astro/neco.YvtFwLAY.png' },
+    ],
+  },
+  {
+    label: 'JAMB',
+    href: '/jamb',
+    tiles: [
+      { href: '/jamb', title: 'JAMB', years: '1978-2026', desc: 'Joint Admissions and Matriculation Board', logo: '/_astro/jamb.B_tFL83B.png' },
+      { href: '/cbt', title: 'CBT', years: '', desc: 'Mixed-board timed practice', logo: '' },
+    ],
+  },
+];
+
+const packs = [
+  { href: '/study-packs/jamb-2027', name: 'JAMB Study Pack', days: 108, was: '₦3,000', now: '₦2,500' },
+  { href: '/study-packs/waec-2027', name: 'WAEC Study Pack', days: 165, was: '₦3,000', now: '₦2,500' },
+  { href: '/study-packs/neco-2027', name: 'NECO Study Pack', days: 125, was: '₦3,000', now: '₦2,500' },
+  { href: '/study-packs/jupeb-2027', name: 'JUPEB Study Pack', days: 247, was: '₦5,000', now: '₦4,000' },
+  { href: '/study-packs/ijmb-2027', name: 'IJMB Study Pack', days: 199, was: '₦5,000', now: '₦4,000' },
+];
+
+const popular: { exam: ExamId; badge: string; blurb: string; subjects: string[] }[] = [
+  { exam: 'jamb', badge: 'UTME', blurb: 'JAMB', subjects: ['english', 'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'government', 'literature'] },
+  { exam: 'waec', badge: 'WASSCE and GCE', blurb: 'WAEC', subjects: ['english', 'biology', 'physics', 'economics', 'civic-education', 'further-mathematics', 'agriculture'] },
+  { exam: 'neco', badge: 'SSCE and GCE', blurb: 'NECO', subjects: ['english', 'mathematics', 'physics', 'chemistry', 'biology', 'civic-education', 'literature', 'agriculture'] },
+  { exam: 'jupeb', badge: 'Foundation programme', blurb: 'JUPEB', subjects: ['chemistry', 'physics', 'biology', 'mathematics', 'economics', 'government', 'accounting', 'business-studies'] },
+  { exam: 'ijmb', badge: 'A-level programme', blurb: 'IJMB', subjects: ['biology', 'chemistry', 'physics', 'mathematics', 'economics', 'government', 'crs', 'business-studies'] },
+];
+
+const pins = [
+  { name: 'O level', copy: 'JAMB, WAEC and NECO', href: '/shop' },
+  { name: 'A level', copy: 'JUPEB and IJMB', href: '/shop' },
+  { name: 'Combo', copy: 'Most complete', href: '/shop', featured: true },
+];
+---
+
+<BaseLayout path="/">
+  <!-- 1 ───────────────────────────────────────────────────────────────── hero -->
+  <section class="bg-muted/40 border-border border-b">
+    <div
+      class="mx-auto grid w-[min(100%-3rem,80rem)] items-center gap-8 py-12 sm:w-[min(100%-4rem,80rem)] sm:py-14 lg:w-[min(100%-6rem,90rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-12 lg:py-16"
+    >
+      <div class="flex max-w-[36rem] flex-col">
+        <p class="text-muted-foreground mb-3 text-[11px] font-medium tracking-[0.14em] uppercase">
+          StudentFirst
+        </p>
+        <h1
+          class="mb-3 text-3xl leading-[1.15] font-normal tracking-tight text-pretty sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12] lg:whitespace-pre-line"
+        >
+          Past questions and prep
+          <br class="hidden lg:block" />with news for every
+          <br class="hidden lg:block" />Nigerian exam track.
+        </h1>
+        <p class="text-muted-foreground mb-4 max-w-[28rem] text-base font-normal text-pretty">
+          No student will be left behind!
+        </p>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href="/cbt"
+            class="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-12 w-full items-center justify-center gap-1.5 px-6 text-sm font-semibold whitespace-nowrap transition-all sm:w-auto"
+          >
+            Start practicing
+          </a>
+          <a
+            href="/news"
+            class="border-input bg-background hover:bg-muted inline-flex h-12 w-full items-center justify-center gap-1.5 border px-6 text-sm font-semibold whitespace-nowrap transition-all sm:w-auto"
+          >
+            School news
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4 sm:gap-6">
+        {
+          tracks.map((track) => (
+            <div class="flex min-w-0 flex-col gap-2">
+              <a
+                href={track.href}
+                class="text-muted-foreground hover:text-foreground text-[12px] tracking-widest uppercase"
+              >
+                {track.label}
+              </a>
+              <div class="grid min-w-0 gap-2 sm:grid-cols-2">
+                {track.tiles.map((tile) => (
+                  <a
+                    href={tile.href}
+                    class="sf-hero-tile border-border bg-background hover:border-primary/30 relative flex min-h-[4.5rem] items-center gap-3 overflow-hidden border px-3.5 py-3.5 transition-colors"
+                  >
+                    <span class="border-border bg-muted/60 inline-flex size-11 shrink-0 items-center justify-center border sm:size-12">
+                      {tile.logo ? (
+                        <img src={tile.logo} alt="" width="28" height="28" class="size-7 object-contain" loading="lazy" />
+                      ) : (
+                        <Icon name="device-desktop-analytics" class="text-primary size-5" />
+                      )}
+                    </span>
+                    <span class="flex min-w-0 flex-col gap-1.5">
+                      <span class="flex min-w-0 items-center gap-2">
+                        <span class="text-sm leading-none font-semibold tracking-tight">{tile.title}</span>
+                        {tile.years && (
+                          <span class="border-border text-muted-foreground shrink-0 border px-1.5 py-0.5 text-[10px] leading-none font-medium tracking-wide tabular-nums">
+                            {tile.years}
+                          </span>
+                        )}
+                      </span>
+                      <span class="text-muted-foreground truncate text-[12px] leading-snug">{tile.desc}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────────────────── latest news -->
+  <section class="border-border border-b">
+    <div class="mx-auto w-[min(100%-3rem,80rem)] py-10 sm:w-[min(100%-4rem,80rem)] sm:py-12">
+      <div class="mb-5 flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">Latest news</h2>
+          <p class="text-muted-foreground mt-1 text-sm">Updated 27 Nov 2026</p>
+        </div>
+        <a href="/news" class="text-primary text-sm font-medium hover:underline">All news →</a>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        {
+          lead && (
+            <a href={lead.href} class="group border-border bg-background flex flex-col border">
+              <div class="bg-muted aspect-[16/9] w-full overflow-hidden">
+                {lead.image && (
+                  <img
+                    src={lead.image}
+                    alt=""
+                    width="800"
+                    height="450"
+                    class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                )}
+              </div>
+              <div class="flex flex-col gap-2 p-4 sm:p-5">
+                <p class="text-muted-foreground text-[11px] font-semibold tracking-[0.08em] uppercase">
+                  {lead.category} <span class="mx-1">/</span>
+                  <time datetime={lead.pubDate}>{new Date(lead.pubDate).toLocaleDateString('en-NG', { day: '2-digit', month: 'short', year: 'numeric' })}</time>
+                </p>
+                <h3 class="text-lg leading-snug font-semibold tracking-tight group-hover:underline">
+                  {lead.title}
+                </h3>
+                <p class="text-muted-foreground line-clamp-3 text-sm leading-relaxed">{lead.excerpt}</p>
+              </div>
+            </a>
+          )
+        }
+
+        <ol class="m-0 flex list-none flex-col gap-3 p-0">
+          {
+            rest.map((item, i) => (
+              <li class="border-border border-b pb-3 last:border-0 last:pb-0">
+                <a href={item.href} class="group flex gap-3">
+                  <span class="text-muted-foreground shrink-0 font-mono text-xs tabular-nums">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-sm leading-snug font-medium group-hover:underline">
+                      {item.title}
+                    </span>
+                    <span class="text-muted-foreground mt-1 block text-[11px]">
+                      {item.category} <span class="mx-1">/</span>
+                      {new Date(item.pubDate).toLocaleDateString('en-NG', { day: '2-digit', month: 'short', year: 'numeric' })}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 ────────────────────────────────────────────────────────── study packs -->
+  <section class="border-border border-b">
+    <div class="mx-auto w-[min(100%-3rem,80rem)] py-10 sm:w-[min(100%-4rem,80rem)] sm:py-12">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-primary mb-1 text-[11px] font-bold tracking-[0.12em] uppercase">New</p>
+          <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">2027 Study Packs</h2>
+          <p class="text-muted-foreground mt-1 text-sm">One Study Pack for your exam, until exam day.</p>
+        </div>
+        <a href="/study-packs" class="text-primary text-sm font-medium hover:underline">All Study Packs</a>
+      </div>
+
+      <ul class="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          packs.map((pack) => (
+            <li>
+              <a href={pack.href} class="border-border bg-background hover:border-primary/30 flex h-full flex-col gap-2 border p-4 transition-colors">
+                <span class="text-sm font-semibold tracking-tight">{pack.name}</span>
+                <span class="text-muted-foreground text-[12px]">Science · Arts · Commercial</span>
+                <span class="text-muted-foreground mt-1 text-[11px] font-medium tracking-wide uppercase">
+                  {pack.days} days to {pack.name.split(' ')[0]}
+                </span>
+                <span class="mt-auto flex items-baseline gap-2 pt-3">
+                  <span class="text-base font-semibold">{pack.now}</span>
+                  <span class="text-muted-foreground text-xs line-through">{pack.was}</span>
+                </span>
+                <span class="text-primary text-[11px] font-semibold">Coming soon</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 ───────────────────────────────────────────────────────────── teachers -->
+  <section class="border-border border-b">
+    <div class="mx-auto grid w-[min(100%-3rem,80rem)] gap-8 py-10 sm:w-[min(100%-4rem,80rem)] sm:py-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <p class="text-primary mb-1 text-[11px] font-bold tracking-[0.12em] uppercase">New</p>
+        <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">StudentFirst for teachers</h2>
+        <p class="text-muted-foreground mt-2 text-sm">Teach the class. We set and mark the tests.</p>
+        <ul class="mt-4 flex list-none flex-col gap-2 p-0 text-sm">
+          {[
+            'Set a test from real past questions in a minute',
+            'Every student gets their own question order',
+            "Marked instantly, with the class's weakest topics",
+            'Assign a subject and follow every student (coming soon)',
+          ].map((line) => (
+            <li class="flex items-start gap-2">
+              <Icon name="check" class="text-primary mt-0.5 size-4 shrink-0" />
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="/teachers" class="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-11 items-center justify-center px-5 text-sm font-semibold">
+            Start free as a teacher
+          </a>
+          <a href="/teach" class="border-input hover:bg-muted inline-flex h-11 items-center justify-center border px-5 text-sm font-semibold">
+            See how it works
+          </a>
+        </div>
+      </div>
+      <div class="border-border bg-muted/40 flex flex-col gap-3 border p-4">
+        <div class="border-border bg-background flex aspect-video items-center justify-center border">
+          <span class="text-muted-foreground inline-flex items-center gap-2 text-sm">
+            <Icon name="play" class="size-5" /> Play demo
+          </span>
+        </div>
+        <p class="text-muted-foreground text-xs">
+          Set a test: Pick the topics. We pick the questions.
+        </p>
+        <p class="text-xs">For subject teachers, lesson teachers and tutorial centres.</p>
+        <p class="text-muted-foreground text-xs">Free to start; Teacher Pro is ₦7,500 a term.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ───────────────────────────────────────────────────────────── audiobook -->
+  <section class="border-border border-b">
+    <div class="mx-auto w-[min(100%-3rem,80rem)] py-10 sm:w-[min(100%-4rem,80rem)] sm:py-12">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center">
+        <div>
+          <p class="text-primary mb-1 text-[11px] font-bold tracking-[0.12em] uppercase">
+            New · JAMB novel audiobook
+          </p>
+          <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">
+            Listen to The Lekki Headmaster. Every chapter, read aloud.
+          </h2>
+          <ul class="text-muted-foreground mt-3 flex list-none flex-col gap-1.5 p-0 text-sm">
+            <li>12 chapters read aloud</li>
+            <li>Questions after each one</li>
+            <li>Listen anywhere</li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="/jamb/notes/english/novel" class="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-11 items-center px-5 text-sm font-semibold">
+              Start listening
+            </a>
+            <a href="/jamb/notes/english/novel" class="border-input hover:bg-muted inline-flex h-11 items-center gap-2 border px-5 text-sm font-semibold">
+              <Icon name="play" class="size-4" /> Hear a 4-min sample
+            </a>
+          </div>
+        </div>
+        <div class="border-border bg-muted/40 flex items-center gap-4 border p-4">
+          <div class="bg-primary text-primary-foreground inline-flex size-16 shrink-0 items-center justify-center">
+            <Icon name="book" class="size-7" />
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold">Chapter 1 · Dusk</p>
+            <p class="text-muted-foreground text-xs">4:06</p>
+            <div class="bg-border mt-2 h-1 w-full">
+              <div class="bg-primary h-1 w-1/3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────────── popular past questions -->
+  <section class="border-border border-b">
+    <div class="mx-auto w-[min(100%-3rem,80rem)] py-10 sm:w-[min(100%-4rem,80rem)] sm:py-12">
+      <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">Popular past questions</h2>
+      <p class="text-muted-foreground mt-1 text-sm">Free, by subject and year, with worked answers.</p>
+
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          popular.map((block) => {
+            const exam = EXAMS[block.exam];
+            const names = new Map(exam.subjects.map((s) => [s.slug, s.name]));
+            return (
+              <div class="border-border border p-4">
+                <div class="mb-3 flex items-center gap-3">
+                  <img src={exam.logo} alt="" width="32" height="32" class="size-8 object-contain" loading="lazy" />
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold tracking-tight">{block.blurb}</p>
+                    <p class="text-muted-foreground text-[11px]">{block.badge}</p>
+                  </div>
+                </div>
+                <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
+                  {block.subjects.map((slug) => (
+                    <li>
+                      <a href={`/${block.exam}/${slug}`} class="text-muted-foreground hover:text-foreground text-sm hover:underline">
+                        {names.get(slug) ?? slug}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a href={`/${block.exam}`} class="text-primary mt-3 inline-block text-sm font-medium hover:underline">
+                  All {block.blurb} subjects
+                </a>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────────────────────── CBT app -->
+  <section class="border-border overflow-x-clip border-b">
+    <div class="mx-auto w-[min(100%-3rem,80rem)] py-10 sm:w-[min(100%-4rem,80rem)] sm:py-12">
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
+        <div>
+          <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">Turn any PC into a study desk</h2>
+          <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
+            Flip through the real StudentFirst CBT computer app: study home, papers, timed exams,
+            and performance, before you install.
+          </p>
+          <ul class="mt-4 flex list-none flex-col gap-2 p-0 text-sm">
+            <li>Offline past questions after one sync</li>
+            <li>Timed CBT with real exam tools</li>
+            <li>Performance you can practice against</li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="/cbt-app" class="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-11 items-center px-5 text-sm font-semibold">
+              Get Windows or Mac
+            </a>
+            <a href="/help/cbt-app-offline" class="border-input hover:bg-muted inline-flex h-11 items-center px-5 text-sm font-semibold">
+              Install FAQ
+            </a>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {
+            ['JAMB Use of English study', 'IJMB Biology practical', 'JUPEB Mathematics study', 'WAEC Agricultural Science', 'JAMB novels on this PC', 'WAEC set books'].map(
+              (caption) => (
+                <div class="border-border bg-muted/40 flex aspect-[3/4] flex-col items-center justify-center gap-2 border p-2 text-center">
+                  <Icon name="device-desktop-analytics" class="text-muted-foreground size-6" />
+                  <span class="text-muted-foreground text-[10px] leading-tight">{caption}</span>
+                </div>
+              ),
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────────────────── social feed -->
+  <section class="border-border border-b">
+    <div class="mx-auto w-[min(100%-3rem,80rem)] py-10 sm:w-[min(100%-4rem,80rem)] sm:py-12">
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div>
+          <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">
+            Exam news, deadlines and tips in your feed.
+          </h2>
+          <p class="text-muted-foreground mt-2 text-sm">
+            Results, registration windows and study tips the moment they drop.
+          </p>
+          <ul class="m-0 mt-4 grid list-none grid-cols-2 gap-2 p-0">
+            {
+              SOCIALS.map((social) => (
+                <li>
+                  <a href={social.href} class="border-border hover:bg-muted flex items-center gap-2 border px-3 py-2 text-sm" rel="noopener noreferrer" target="_blank">
+                    <SocialIcon name={social.icon} class="size-4" />
+                    <span class="truncate">{social.label}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="border-border bg-muted/40 border p-4">
+          <p class="text-sm font-semibold">One pin. A full year of offline practice.</p>
+          <p class="text-muted-foreground mt-1 text-sm">
+            Works on Android, iPhone, Windows and Mac. No data needed after the first sync.
+          </p>
+          <ul class="text-muted-foreground mt-3 grid list-none grid-cols-2 gap-1.5 p-0 text-sm">
+            <li>Works offline</li>
+            <li>Timed CBT</li>
+            <li>Worked answers</li>
+            <li>A full year</li>
+          </ul>
+          <a href="/shop" class="text-primary mt-4 inline-block text-sm font-medium hover:underline">Visit the store</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 ───────────────────────────────────────────────────────────────── pins -->
+  <section class="border-border border-b">
+    <div class="mx-auto w-[min(100%-3rem,80rem)] py-10 sm:w-[min(100%-4rem,80rem)] sm:py-12">
+      <div class="grid gap-3 sm:grid-cols-3">
+        {
+          pins.map((pin) => (
+            <a
+              href={pin.href}
+              class:list={[
+                'flex flex-col gap-1 border p-5 transition-colors',
+                pin.featured ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted',
+              ]}
+            >
+              <span class="text-sm font-semibold tracking-tight">{pin.name}</span>
+              <span class="text-muted-foreground text-xs">{pin.copy}</span>
+              <span class="text-primary mt-2 text-sm font-medium">See options →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 ─────────────────────────────────────────────────────────────── agents -->
+  <section>
+    <div class="mx-auto w-[min(100%-3rem,80rem)] py-10 sm:w-[min(100%-4rem,80rem)] sm:py-12">
+      <div class="border-border bg-muted/40 grid gap-6 border p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+        <div>
+          <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">StudentFirst agents</h2>
+          <p class="text-muted-foreground mt-1 text-sm">
+            Become a reseller. Earn selling StudentFirst pins.
+          </p>
+          <ul class="text-muted-foreground mt-3 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-sm">
+            <li>Buy a pack</li>
+            <li>Set your own price</li>
+            <li>Cafés, schools, reps</li>
+          </ul>
+        </div>
+        <a href="/agents" class="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-11 items-center justify-center px-6 text-sm font-semibold">
+          Join as an agent
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

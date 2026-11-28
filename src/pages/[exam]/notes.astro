@@ -1,0 +1,44 @@
+---
+import ExamSectionShell from '@components/exam/ExamSectionShell.astro';
+import { BOARDS, subjectEntries, topicEntries } from '@lib/catalog';
+import { boardCopy } from '@lib/board';
+
+export function getStaticPaths() {
+  return BOARDS.map((board) => ({ params: { exam: board.id } }));
+}
+
+const { exam } = Astro.params;
+const copy = boardCopy(exam);
+const title = `${copy.plain} Notes`;
+const description = `Free ${copy.plain} topic notes and study guides.`;
+const subjects = subjectEntries(exam).map((subject) => ({
+  ...subject,
+  topics: topicEntries(exam, subject.slug),
+})).filter((subject) => subject.topics.length);
+---
+
+<ExamSectionShell exam={exam} section="notes" title={title} description={description}>
+  <p class="text-muted-foreground max-w-3xl text-sm text-pretty">
+    Topic notes, worked problems and checks tied to the {copy.plain} syllabus and past questions.
+  </p>
+  <ul class="mt-6 grid list-none gap-4 p-0 sm:grid-cols-2">
+    {
+      subjects.map((subject) => (
+        <li class="border-border bg-card border p-4">
+          <a href={`/${exam}/${subject.slug}`} class="text-foreground font-semibold hover:underline">
+            {subject.name}
+          </a>
+          <ul class="mt-2 grid list-none gap-1 p-0 text-sm">
+            {subject.topics.slice(0, 8).map((topic) => (
+              <li>
+                <a href={`/${exam}/${subject.slug}/topics/${topic.slug}`} class="text-primary hover:underline">
+                  {topic.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</ExamSectionShell>

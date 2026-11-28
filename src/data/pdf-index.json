@@ -1,0 +1,1293 @@
+{
+  "jamb": {
+    "biology": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "BIO"
+        }
+      ]
+    },
+    "chemistry": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CHM"
+        }
+      ]
+    },
+    "crs": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CRS"
+        }
+      ]
+    },
+    "commerce": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "COM"
+        }
+      ]
+    },
+    "economics": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ECO"
+        }
+      ]
+    },
+    "english": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ENG"
+        }
+      ]
+    },
+    "accounting": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ACC"
+        }
+      ]
+    },
+    "government": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "GOV"
+        }
+      ]
+    },
+    "irs": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "IRS"
+        }
+      ]
+    },
+    "literature": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "LIT"
+        }
+      ]
+    },
+    "mathematics": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "MAT"
+        }
+      ]
+    },
+    "physics": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "PHY"
+        }
+      ]
+    }
+  },
+  "waec": {
+    "agriculture": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "AGR"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "AGR"
+        },
+        {
+          "label": "Practical",
+          "file": "practical",
+          "section": "practical",
+          "sitting": null,
+          "code": "AGR"
+        }
+      ]
+    },
+    "biology": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "BIO"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "BIO"
+        }
+      ]
+    },
+    "chemistry": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CHM"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CHM"
+        }
+      ]
+    },
+    "crs": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CRS"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CRS"
+        }
+      ]
+    },
+    "commerce": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "COM"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "COM"
+        }
+      ]
+    },
+    "economics": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ECO"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "ECO"
+        }
+      ]
+    },
+    "english": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ENG"
+        },
+        {
+          "label": "Essay",
+          "file": "essay",
+          "section": "essay",
+          "sitting": null,
+          "code": "ENG"
+        },
+        {
+          "label": "Oral",
+          "file": "oral",
+          "section": "oral",
+          "sitting": null,
+          "code": "ENG"
+        }
+      ]
+    },
+    "accounting": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ACC"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "ACC"
+        }
+      ]
+    },
+    "further-mathematics": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "FMT"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "FMT"
+        }
+      ]
+    },
+    "government": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "GOV"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "GOV"
+        }
+      ]
+    },
+    "literature": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "LIT"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "LIT"
+        }
+      ]
+    },
+    "physics": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "PHY"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "PHY"
+        },
+        {
+          "label": "Practical",
+          "file": "practical",
+          "section": "practical",
+          "sitting": null,
+          "code": "PHY"
+        }
+      ]
+    }
+  },
+  "neco": {
+    "agriculture": {
+      "2017": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "AGR"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "AGR"
+        }
+      ]
+    },
+    "biology": {
+      "2017": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "BIO"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "BIO"
+        },
+        {
+          "label": "Practical",
+          "file": "practical",
+          "section": "practical",
+          "sitting": null,
+          "code": "BIO"
+        }
+      ]
+    },
+    "chemistry": {
+      "2017": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CHM"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CHM"
+        },
+        {
+          "label": "Practical",
+          "file": "practical",
+          "section": "practical",
+          "sitting": null,
+          "code": "CHM"
+        }
+      ]
+    },
+    "civic-education": {
+      "2017": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CIV"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CIV"
+        }
+      ]
+    },
+    "computer-studies": {
+      "2017": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CSC"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CSC"
+        }
+      ]
+    },
+    "english": {
+      "2017": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ENG"
+        },
+        {
+          "label": "Essay",
+          "file": "essay",
+          "section": "essay",
+          "sitting": null,
+          "code": "ENG"
+        },
+        {
+          "label": "Oral",
+          "file": "oral",
+          "section": "oral",
+          "sitting": null,
+          "code": "ENG"
+        }
+      ]
+    },
+    "geography": {
+      "2017": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "GEO"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "GEO"
+        }
+      ]
+    },
+    "literature": {
+      "2017": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "LIT"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "LIT"
+        }
+      ]
+    },
+    "mathematics": {
+      "2017": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "MAT"
+        }
+      ]
+    },
+    "physics": {
+      "2017": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "PHY"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "PHY"
+        }
+      ]
+    }
+  },
+  "jupeb": {
+    "biology": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "BIO"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "BIO"
+        }
+      ],
+      "2019": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "BIO"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "BIO"
+        }
+      ],
+      "2020": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "BIO"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "BIO"
+        }
+      ]
+    },
+    "business-studies": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "BUS"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "BUS"
+        }
+      ],
+      "2019": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "BUS"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "BUS"
+        }
+      ],
+      "2020": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "BUS"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "BUS"
+        }
+      ]
+    },
+    "chemistry": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CHM"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CHM"
+        }
+      ],
+      "2019": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CHM"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CHM"
+        },
+        {
+          "label": "Practical",
+          "file": "practical",
+          "section": "practical",
+          "sitting": null,
+          "code": "CHM"
+        }
+      ],
+      "2020": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CHM"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CHM"
+        },
+        {
+          "label": "Practical",
+          "file": "practical",
+          "section": "practical",
+          "sitting": null,
+          "code": "CHM"
+        }
+      ]
+    },
+    "crs": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CRS"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CRS"
+        }
+      ],
+      "2019": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CRS"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CRS"
+        }
+      ],
+      "2020": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "CRS"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "CRS"
+        }
+      ]
+    },
+    "economics": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ECO"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "ECO"
+        }
+      ],
+      "2019": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ECO"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "ECO"
+        }
+      ],
+      "2020": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ECO"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "ECO"
+        }
+      ]
+    },
+    "accounting": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ACC"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "ACC"
+        }
+      ],
+      "2019": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ACC"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "ACC"
+        }
+      ],
+      "2020": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "ACC"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "ACC"
+        }
+      ]
+    },
+    "government": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "GOV"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "GOV"
+        }
+      ],
+      "2019": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "GOV"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "GOV"
+        }
+      ],
+      "2020": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "GOV"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "GOV"
+        }
+      ]
+    },
+    "literature": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "LIT"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "LIT"
+        }
+      ],
+      "2019": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "LIT"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "LIT"
+        }
+      ],
+      "2020": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "LIT"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "LIT"
+        }
+      ]
+    },
+    "mathematics": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "MAT"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "MAT"
+        }
+      ],
+      "2019": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "MAT"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "MAT"
+        }
+      ],
+      "2020": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "MAT"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "MAT"
+        }
+      ]
+    },
+    "physics": {
+      "2015": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "PHY"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "PHY"
+        }
+      ],
+      "2019": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "PHY"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "PHY"
+        }
+      ],
+      "2020": [
+        {
+          "label": "Objective",
+          "file": "objective",
+          "section": "objective",
+          "sitting": null,
+          "code": "PHY"
+        },
+        {
+          "label": "Theory",
+          "file": "theory",
+          "section": "theory",
+          "sitting": null,
+          "code": "PHY"
+        }
+      ]
+    }
+  },
+  "ijmb": {
+    "biology": {
+      "2015": [
+        {
+          "label": "Paper One",
+          "file": "part-one",
+          "section": "part_one",
+          "sitting": null,
+          "code": "BIO"
+        },
+        {
+          "label": "Paper Two",
+          "file": "part-two",
+          "section": "part_two",
+          "sitting": null,
+          "code": "BIO"
+        },
+        {
+          "label": "Paper Three",
+          "file": "part-three",
+          "section": "part_three",
+          "sitting": null,
+          "code": "BIO"
+        }
+      ]
+    },
+    "business-studies": {
+      "2015": [
+        {
+          "label": "Paper One",
+          "file": "part-one",
+          "section": "part_one",
+          "sitting": null,
+          "code": "BUS"
+        },
+        {
+          "label": "Paper Two",
+          "file": "part-two",
+          "section": "part_two",
+          "sitting": null,
+          "code": "BUS"
+        }
+      ]
+    },
+    "chemistry": {
+      "2015": [
+        {
+          "label": "Paper One",
+          "file": "part-one",
+          "section": "part_one",
+          "sitting": null,
+          "code": "CHM"
+        },
+        {
+          "label": "Paper Two",
+          "file": "part-two",
+          "section": "part_two",
+          "sitting": null,
+          "code": "CHM"
+        },
+        {
+          "label": "Paper 3A",
+          "file": "part-three-a",
+          "section": "part_three",
+          "sitting": "a",
+          "code": "CHM"
+        },
+        {
+          "label": "Paper 3B",
+          "file": "part-three-b",
+          "section": "part_three",
+          "sitting": "b",
+          "code": "CHM"
+        }
+      ]
+    },
+    "crs": {
+      "2015": [
+        {
+          "label": "Paper One",
+          "file": "part-one",
+          "section": "part_one",
+          "sitting": null,
+          "code": "CRS"
+        },
+        {
+          "label": "Paper Two",
+          "file": "part-two",
+          "section": "part_two",
+          "sitting": null,
+          "code": "CRS"
+        },
+        {
+          "label": "Paper Three",
+          "file": "part-three",
+          "section": "part_three",
+          "sitting": null,
+          "code": "CRS"
+        }
+      ]
+    },
+    "economics": {
+      "2015": [
+        {
+          "label": "Paper One",
+          "file": "part-one",
+          "section": "part_one",
+          "sitting": null,
+          "code": "ECO"
+        },
+        {
+          "label": "Paper Two",
+          "file": "part-two",
+          "section": "part_two",
+          "sitting": null,
+          "code": "ECO"
+        },
+        {
+          "label": "Paper Three",
+          "file": "part-three",
+          "section": "part_three",
+          "sitting": null,
+          "code": "ECO"
+        }
+      ]
+    },
+    "accounting": {
+      "2015": [
+        {
+          "label": "Paper One",
+          "file": "part-one",
+          "section": "part_one",
+          "sitting": null,
+          "code": "ACC"
+        },
+        {
+          "label": "Paper Two",
+          "file": "part-two",
+          "section": "part_two",
+          "sitting": null,
+          "code": "ACC"
+        }
+      ]
+    },
+    "government": {
+      "2015": [
+        {
+          "label": "Paper One",
+          "file": "part-one",
+          "section": "part_one",
+          "sitting": null,
+          "code": "GOV"
+        },
+        {
+          "label": "Paper Two",
+          "file": "part-two",
+          "section": "part_two",
+          "sitting": null,
+          "code": "GOV"
+        }
+      ]
+    },
+    "mathematics": {
+      "2015": [
+        {
+          "label": "Paper One",
+          "file": "part-one",
+          "section": "part_one",
+          "sitting": null,
+          "code": "MAT"
+        },
+        {
+          "label": "Paper Two",
+          "file": "part-two",
+          "section": "part_two",
+          "sitting": null,
+          "code": "MAT"
+        },
+        {
+          "label": "Paper Three",
+          "file": "part-three",
+          "section": "part_three",
+          "sitting": null,
+          "code": "MAT"
+        }
+      ]
+    },
+    "physics": {
+      "2015": [
+        {
+          "label": "Paper One",
+          "file": "part-one",
+          "section": "part_one",
+          "sitting": null,
+          "code": "PHY"
+        },
+        {
+          "label": "Paper Two",
+          "file": "part-two",
+          "section": "part_two",
+          "sitting": null,
+          "code": "PHY"
+        }
+      ]
+    }
+  }
+}

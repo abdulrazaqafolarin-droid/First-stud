@@ -1,0 +1,80 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import ExamSectionShell from '@components/exam/ExamSectionShell.astro';
+import PdfGate from '@components/pdf/PdfGate.astro';
+import { BOARDS, subjectName } from '@lib/catalog';
+import { boardCopy } from '@lib/board';
+
+export function getStaticPaths() {
+  return BOARDS.map((board) => ({ params: { exam: board.id } }));
+}
+
+const { exam } = Astro.params;
+const copy = boardCopy(exam);
+const title = `${copy.plain} Past Questions PDF`;
+const description = `Free ${copy.plain} past question PDFs with answer keys.`;
+const pdfIndex = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'pdf-index.json'), 'utf8'),
+) as Record<string, Record<string, Record<string, { label: string; file: string; code: string }[]>>>;
+const subjects = Object.keys(pdfIndex[exam] ?? {}).sort();
+const programmeCode: Record<string, string> = {
+  jamb: 'JAMB',
+  waec: 'WAEC-SSCE',
+  neco: 'NECO-INT',
+  jupeb: 'JUPEB',
+  ijmb: 'IJMB',
+};
+const code = programmeCode[exam] ?? exam.toUpperCase();
+---
+
+<ExamSectionShell exam={exam} section="pdf" title={title} description={description}>
+  {
+    subjects.length ? (
+      <>
+        <p class="text-muted-foreground max-w-3xl text-sm text-pretty">
+          Pick a subject and year below. The answer key is at the end of every objective paper, and
+          every question is also solved online.
+        </p>
+        <ul class="mt-6 grid list-none gap-4 p-0 sm:grid-cols-2">
+          {subjects.map((subject) => {
+            const years = Object.keys(pdfIndex[exam][subject]).sort();
+            return (
+              <li class="border-border bg-card border p-4">
+                <a href={`/${exam}/${subject}`} class="text-foreground font-semibold hover:underline">
+                  {subjectName(exam, subject)}
+                </a>
+                <ul class="mt-2 grid list-none gap-1 p-0 text-sm">
+                  {years.flatMap((year) =>
+                    pdfIndex[exam][subject][year].map((entry) => (
+                      <li>
+                        <a
+                          href={`https://media.studentfirst.ng/pq-pdf/${code}/${entry.code}/${year}/${entry.file}.pdf`}
+                          download={`${copy.plain}-${subjectName(exam, subject)}-${year}-${entry.label.replace(/\s+/g, '-')}-StudentFirst.pdf`}
+                          data-pq-pdf
+                          data-programme={code}
+                          data-subject={entry.code}
+                          data-subject-name={subjectName(exam, subject)}
+                          data-year={year}
+                          data-paper={entry.label}
+                          class="text-primary hover:underline"
+                        >
+                          {year} · {entry.label}
+                        </a>
+                      </li>
+                    )),
+                  )}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
+        <PdfGate />
+      </>
+    ) : (
+      <p class="text-muted-foreground">
+        No PDFs are published for {copy.plain}. Practise every paper online on StudentFirst.
+      </p>
+    )
+  }
+</ExamSectionShell>

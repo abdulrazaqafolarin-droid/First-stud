@@ -1,0 +1,97 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProgrammeTabs from '@components/programme/ProgrammeTabs.astro';
+import { SYLLABUS_ROUTES } from '@data/generated/syllabus';
+import { subjectName } from '@lib/catalog';
+import { boardCopy } from '@lib/board';
+import { programmeTabs } from '@lib/programme';
+import { mostExaminedTopics } from '@lib/catalog';
+
+export function getStaticPaths() {
+  const exams = ['jamb', 'waec', 'neco', 'jupeb', 'ijmb'];
+  const out = [];
+  for (const exam of exams) {
+    for (const route of SYLLABUS_ROUTES) {
+      if (!route.startsWith(`/${exam}/syllabus/`)) continue;
+      out.push({ params: { exam, subject: route.split('/').pop() }, props: { route } });
+    }
+  }
+  return out;
+}
+
+interface Props {
+  route: string;
+}
+
+const { route } = Astro.props;
+const [examSlug, , subjectSlug] = route.split('/').filter(Boolean);
+const copy = boardCopy(examSlug);
+const name = ['science', 'arts', 'commercial'].includes(subjectSlug)
+  ? `${subjectSlug[0].toUpperCase()}${subjectSlug.slice(1)} subjects`
+  : subjectName(examSlug, subjectSlug);
+const title = `${copy.plain} ${name} Syllabus`;
+const description = `Topics and objectives in the ${copy.plain} ${name} syllabus.`;
+const topics = mostExaminedTopics(examSlug, subjectSlug, 40);
+const tabs = programmeTabs(examSlug, { active: 'syllabus' });
+---
+
+<BaseLayout title={title} description={description} path={route} track="all">
+  <div
+    class="mx-auto w-full px-5 sm:px-8 lg:px-12 max-w-7xl xl:max-w-[1536px] pb-14 pt-8 sm:pb-16 sm:pt-10"
+  >
+    <div class="mb-6 sm:mb-8">
+      <p class="text-muted-foreground text-[11px] font-semibold tracking-[0.08em] uppercase sm:text-xs" aria-hidden="true">
+        {copy.eyebrow} · Syllabus
+      </p>
+      <h1 class="text-xl leading-tight font-bold tracking-tight sm:text-2xl lg:text-[1.75rem]">
+        <span class="sr-only">{copy.plain} </span>{name}<span class="sr-only"> Syllabus</span>
+      </h1>
+    </div>
+    <div class="flex min-h-0 flex-1 flex-col gap-6 md:flex-row md:gap-8">
+      <aside class="md:w-56 md:shrink-0 lg:w-64">
+        <ProgrammeTabs programmeLabel={copy.eyebrow} tabs={tabs} />
+      </aside>
+      <div class="border-border flex min-h-0 min-w-0 flex-1 flex-col sm:border sm:bg-[#ffffff] dark:sm:bg-card">
+        <header class="border-border border-b py-4 md:px-5 md:py-5">
+          <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">{name} syllabus</h2>
+        </header>
+        <div class="flex min-h-0 flex-1 flex-col py-4 md:px-5 md:py-6 text-[13px] leading-snug">
+          {
+            topics.length ? (
+              <>
+                <p class="text-muted-foreground max-w-3xl text-sm text-pretty">
+                  These are the topics that appear in {copy.plain} {name} past questions. Each topic
+                  links to notes and every past question we have on it.
+                </p>
+                <ol class="m-0 mt-6 grid list-none gap-2 p-0 sm:grid-cols-2">
+                  {topics.map((topic, index) => (
+                    <li class="border-border bg-background flex items-center justify-between gap-3 border px-3 py-2">
+                      <a
+                        href={`/${examSlug}/${subjectSlug}/topics/${topic.slug}`}
+                        class="text-foreground min-w-0 truncate hover:underline"
+                      >
+                        <span class="text-primary tabular-nums">{String(index + 1).padStart(2, '0')}</span>{' '}
+                        {topic.title}
+                      </a>
+                      <span class="text-muted-foreground whitespace-nowrap text-xs">{topic.questions} Qs</span>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            ) : (
+              <p class="text-muted-foreground">
+                The {copy.plain} {name} syllabus is coming soon. Browse the past questions in the
+                meantime.
+              </p>
+            )
+          }
+          <p class="mt-6">
+            <a href={`/${examSlug}/${subjectSlug}`} class="text-primary font-medium underline-offset-2 hover:underline">
+              All {copy.plain} {name} past questions →
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

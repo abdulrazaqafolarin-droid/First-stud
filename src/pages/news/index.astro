@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { NEWS } from '@data/generated/news';
+
+const title = 'School news, exam dates and study guides | StudentFirst';
+const description = 'Nigerian school news, exam dates, admissions and study guides.';
+const categories = [...new Set(NEWS.map((item) => item.category))];
+---
+
+<BaseLayout title={title} description={description} path="/news">
+  <div class="mx-auto w-full px-5 sm:px-8 lg:px-12 max-w-7xl pb-14 pt-8 sm:pb-16 sm:pt-10">
+    <p class="text-primary text-[11px] font-semibold tracking-[0.08em] uppercase">StudentFirst news</p>
+    <h1 class="text-foreground mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+      School news and exam updates
+    </h1>
+    <nav class="text-muted-foreground mt-4 flex flex-wrap gap-4 text-sm" aria-label="News sections">
+      <a href="/news" class="hover:text-foreground">All news</a>
+      <a href="/news/latest" class="hover:text-foreground">Latest</a>
+      <a href="/news/schools" class="hover:text-foreground">Schools</a>
+      <a href="/news/season" class="hover:text-foreground">Exam season</a>
+    </nav>
+    <ul class="mt-8 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        NEWS.map((article) => (
+          <li class="border-border bg-card border p-4">
+            <p class="text-primary text-[11px] font-semibold tracking-wide uppercase">{article.category}</p>
+            <a href={article.href} class="text-foreground mt-1 block font-semibold leading-snug hover:underline">
+              {article.title}
+            </a>
+            <p class="text-muted-foreground mt-2 line-clamp-3 text-sm">{article.excerpt}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-muted-foreground mt-8 text-xs">Explore {categories.join(' · ')}.</p>
+  </div>
+</BaseLayout>

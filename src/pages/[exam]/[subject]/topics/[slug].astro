@@ -1,0 +1,275 @@
+---
+/**
+ * Topic page — `/{exam}/{subject}/topics/{slug}` (1,936 static pages).
+ *
+ * The note body is the source's SSR HTML, stored verbatim by
+ * `scripts/scrape-topics.mjs`. Below it, TopicPractice shows three real past
+ * questions with their exact paper/year/number, followed by the sign-in CTA.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProgrammeTabs from '@components/programme/ProgrammeTabs.astro';
+import ProgrammeSearch from '@components/programme/ProgrammeSearch.astro';
+import QuestionCard from '@components/questions/QuestionCard.astro';
+import Icon from '@components/ui/Icon.astro';
+import { ROUTES } from '@data/generated/routes';
+import { EXAMS, type ExamId } from '@data/exams';
+import { programmeTabs } from '@lib/programme';
+import { boardCopy } from '@lib/board';
+import { subjectName as lookupName } from '@lib/catalog';
+import { loadBank } from '@lib/papers';
+import { loadTopic, type TopicPreviewRef } from '@lib/topics';
+import { PAPERS } from '@data/generated/papers';
+import type { Question, PaperQuestions } from '@data/bank/types';
+
+export function getStaticPaths() {
+  return ROUTES.filter((route) => route.split('/').filter(Boolean)[2] === 'topics').map((route) => {
+    const [, exam, subject, , slug] = route.split('/');
+    return { params: { exam, subject, slug }, props: { route } };
+  });
+}
+
+interface Props {
+  route: string;
+}
+
+const { route } = Astro.props;
+const [examSlug, subjectSlug, , topicSlug] = route.split('/').filter(Boolean);
+const topic = loadTopic(examSlug, subjectSlug, topicSlug);
+const exam = EXAMS[examSlug as ExamId];
+const copy = boardCopy(examSlug);
+const subjectName = lookupName(examSlug, subjectSlug);
+
+const title = topic?.title ?? `${subjectName}: ${topicSlug} Past Questions`;
+const description = topic?.description ?? '';
+const heading = topic?.h1 ?? `${subjectName}: ${topicSlug.replace(/-/g, ' ')}`;
+const topicTitle = heading.replace(/^[^:]+:\s*/, '') || heading;
+const tabs = programmeTabs(examSlug, { active: 'past-question' });
+
+const years = topic?.years ?? [];
+const latest = years[1] ?? 0;
+const first = years[0] ?? 0;
+const examYears =
+  topic?.examYears ??
+  Object.keys(PAPERS[examSlug]?.[subjectSlug] ?? {}).filter((year) => {
+    const y = Number(year);
+    return y >= first && y <= latest;
+  }).length;
+
+// Resolve the three preview references against the paper bank. The island
+// gives exact paper/year/question numbers; the bank has the full card data.
+const bank = loadBank(examSlug);
+const previews: { ref: TopicPreviewRef; question: Question; paper: PaperQuestions }[] = [];
+
+function findPaper(ref: TopicPreviewRef) {
+  return bank[`/${examSlug}/${subjectSlug}/${ref.year}/${ref.section}`];
+}
+function findQuestion(ref: TopicPreviewRef) {
+  const paper = findPaper(ref);
+  return paper?.questions.find((q) => q.n === ref.n);
+}
+
+for (const ref of topic?.preview ?? []) {
+  const question = findQuestion(ref);
+  const paper = findPaper(ref);
+  if (question && paper) previews.push({ ref, question, paper });
+}
+
+const loginHref = `/login?returnTo=${encodeURIComponent(route)}`;
+const courseHref = `/courses/${examSlug}-${subjectSlug}-2027/${topicSlug}`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={route}
+  track={exam?.track ?? 'all'}
+  katex={true}
+  titleSuffix={false}
+>
+  <div
+    class="mx-auto w-full px-5 sm:px-8 lg:px-12 max-w-7xl xl:max-w-[1536px] 2xl:max-w-[1600px] pb-14 pt-8 sm:pb-16 sm:pt-10"
+  >
+    <div
+      class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6"
+    >
+      <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-col gap-1">
+            <p
+              class="text-muted-foreground text-[11px] font-semibold tracking-[0.08em] uppercase sm:text-xs"
+              aria-hidden="true"
+            >
+              {copy.eyebrow} · Past Questions
+            </p>
+            <h1
+              class="text-xl leading-tight font-bold tracking-tight text-balance sm:text-2xl lg:text-[1.75rem]"
+            >
+              <span class="sr-only">{copy.plain} </span>{heading}<span class="sr-only"> Past Questions</span>
+            </h1>
+          </div>
+        </div>
+        <a
+          href={`/${examSlug}/search`}
+          class="border-border text-foreground hover:border-primary/25 hover:bg-primary/5 inline-flex size-10 shrink-0 items-center justify-center rounded-md border transition-colors md:hidden"
+          aria-label={`Search ${copy.plain}`}
+        >
+          <Icon name="search" class="size-5" />
+        </a>
+      </div>
+    </div>
+
+    <div class="flex min-h-0 flex-1 flex-col gap-6 md:flex-row md:gap-8">
+      <aside class="md:w-56 md:shrink-0 lg:w-64">
+        <ProgrammeTabs programmeLabel={copy.eyebrow} tabs={tabs} />
+      </aside>
+
+      <div
+        class="border-border flex min-h-0 min-w-0 flex-1 flex-col sm:border sm:bg-[#ffffff] dark:sm:bg-card"
+      >
+        <header
+          class="border-border flex shrink-0 flex-col gap-3 border-b py-4 sm:flex-row sm:items-center sm:justify-between md:px-5 md:py-5"
+        >
+          <h2 class="shrink-0 text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl">
+            Past Questions
+          </h2>
+          <div class="hidden min-w-0 flex-1 md:block md:max-w-72 lg:max-w-80">
+            <ProgrammeSearch exam={examSlug} label={copy.eyebrow} />
+          </div>
+        </header>
+
+        <div
+          class="flex min-h-0 flex-1 flex-col py-4 md:px-5 md:py-6 text-[13px] leading-snug [&_.text-sm]:text-[13px] [&_.text-sm]:leading-snug"
+        >
+          <a
+            href={courseHref}
+            class="bg-primary text-primary-foreground hover:bg-primary/90 mb-5 flex items-center gap-3 px-4 py-3 transition-colors sm:mb-6 sm:px-5"
+          >
+            <span class="min-w-0 flex-1">
+              <span class="block text-[11px] font-semibold tracking-[0.12em] text-white/75 uppercase">
+                Learn this topic
+              </span>
+              <span class="block truncate text-sm font-semibold sm:text-[15px]">
+                Notes, checks and a quiz in {copy.plain} {subjectName} 2027
+              </span>
+            </span>
+            <span class="shrink-0 text-sm font-semibold" aria-hidden>Start →</span>
+          </a>
+
+          {
+            topic?.content && (
+              <section
+                aria-labelledby="topic-notes-title"
+                class="border-border mb-6 border bg-white sm:mb-8"
+              >
+                <div class="border-border border-b bg-slate-50 px-4 py-3 sm:px-6">
+                  <p class="text-primary text-[11px] font-semibold tracking-[0.12em] uppercase">
+                    Notes from {copy.plain} {subjectName} 2027
+                  </p>
+                  <h2 id="topic-notes-title" class="text-base font-semibold text-slate-900 sm:text-lg">
+                    Learn {topicTitle}
+                  </h2>
+                </div>
+                <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem]">
+                  <div class="min-w-0 px-4 py-5 sm:px-6 prose-sf" set:html={topic.content} />
+                </div>
+              </section>
+            )
+          }
+
+          <section aria-label="About this topic" class="border border-primary/20 bg-primary/5">
+            <div class="p-4 sm:flex sm:items-end sm:justify-between sm:gap-8 sm:p-5">
+              <div>
+                <dl class="m-0 grid grid-cols-3 divide-x divide-primary/15 sm:inline-grid sm:grid-cols-[repeat(3,auto)]">
+                  <div class="flex min-w-0 flex-col-reverse pr-4 sm:pr-6">
+                    <dt class="mt-1 text-xs text-muted-foreground">questions</dt>
+                    <dd class="m-0 text-xl leading-none font-bold whitespace-nowrap tabular-nums sm:text-2xl">
+                      {topic?.questions ?? 0}
+                    </dd>
+                  </div>
+                  <div class="flex min-w-0 flex-col-reverse px-4 sm:px-6">
+                    <dt class="mt-1 text-xs text-muted-foreground">exam years</dt>
+                    <dd class="m-0 text-xl leading-none font-bold whitespace-nowrap tabular-nums sm:text-2xl">
+                      {examYears}
+                    </dd>
+                  </div>
+                  <div class="flex min-w-0 flex-col-reverse px-4 sm:px-6">
+                    <dt class="mt-1 text-xs text-muted-foreground">latest</dt>
+                    <dd class="m-0 text-xl leading-none font-bold whitespace-nowrap tabular-nums sm:text-2xl">
+                      {latest || '—'}
+                    </dd>
+                  </div>
+                </dl>
+                <p class="mt-3 text-sm text-muted-foreground">
+                  First tested in {first}, most recently in {latest}.
+                </p>
+              </div>
+              <nav
+                aria-label="Related"
+                class="mt-4 grid gap-2 border-t border-primary/15 pt-4 sm:mt-0 sm:flex sm:border-t-0 sm:pt-0 grid-cols-2"
+              >
+                <a
+                  href={`/${examSlug}/syllabus/${subjectSlug}#topic-${topicSlug}`}
+                  class="border-primary/25 bg-background hover:border-primary text-primary inline-flex items-center justify-center border px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors"
+                >
+                  <span class="sm:hidden">In the syllabus</span>
+                  <span class="hidden sm:inline">Topic in the syllabus</span>
+                </a>
+                <a
+                  href={`/${examSlug}/${subjectSlug}`}
+                  class="border-primary/25 bg-background hover:border-primary text-primary inline-flex items-center justify-center border px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors"
+                >
+                  <span class="sm:hidden">All papers</span>
+                  <span class="hidden sm:inline">All {subjectName} papers</span>
+                </a>
+              </nav>
+            </div>
+          </section>
+
+          <div class="mt-8 grid gap-8">
+            <div
+              class="select-none print:hidden [-webkit-touch-callout:none] [&_input]:select-text [&_textarea]:select-text min-w-0"
+            >
+              <ol
+                class="m-0 min-w-0 list-none space-y-12 p-0"
+                aria-label={`${topicTitle} questions`}
+              >
+                {
+                  previews.map(({ ref, question }, index) => (
+                    <li id={`oral-q-${index + 1}`} class="scroll-mt-40">
+                      <div class="mb-2 flex items-center justify-between gap-3">
+                        <p class="text-base font-bold tracking-tight">
+                          <span class="text-primary tabular-nums">{index + 1}.</span> {copy.plain}{' '}
+                          {ref.year} · Question {question.n}
+                        </p>
+                      </div>
+                      <QuestionCard question={question} paper={previews[index].paper} index={index} />
+                    </li>
+                  ))
+                }
+                <li id="topic-page-end" class="scroll-mt-40">
+                  <div class="border border-primary/30 bg-primary/5 p-6 text-center sm:p-8">
+                    <p class="text-xl font-bold tracking-tight">
+                      Practise all {topic?.questions ?? 0} questions on {topicTitle}
+                    </p>
+                    <p class="mx-auto mt-2 max-w-md text-sm text-pretty text-muted-foreground">
+                      Sign in free to answer every question, see the correct answers and read each
+                      explanation.
+                    </p>
+                    <a
+                      href={loginHref}
+                      class="mt-5 inline-flex bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                    >Sign in to practise</a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <p class="hidden text-sm print:block">
+            Printing is disabled for this content. Visit https://studentfirst.ng to study it online.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

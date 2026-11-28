@@ -1,0 +1,39 @@
+---
+import ExamSectionShell from '@components/exam/ExamSectionShell.astro';
+import { SYLLABUS_ROUTES } from '@data/generated/syllabus';
+import { BOARDS, subjectName } from '@lib/catalog';
+import { boardCopy } from '@lib/board';
+
+export function getStaticPaths() {
+  return BOARDS.map((board) => ({ params: { exam: board.id } }));
+}
+
+const { exam } = Astro.params;
+const copy = boardCopy(exam);
+const title = `${copy.plain} Syllabus`;
+const description = `The full ${copy.plain} syllabus, with topics linked to past questions.`;
+const routes = SYLLABUS_ROUTES.filter((route) => route.startsWith(`/${exam}/syllabus/`));
+---
+
+<ExamSectionShell exam={exam} section="syllabus" title={title} description={description}>
+  <p class="text-muted-foreground max-w-3xl text-sm text-pretty">
+    Every subject in the {copy.plain} syllabus, with its topics and objectives, linked to the past
+    questions that test them.
+  </p>
+  <ul class="mt-6 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      routes.map((route) => {
+        const slug = route.split('/').pop() ?? '';
+        return (
+          <li class="border-border bg-background border p-3">
+            <a href={route} class="text-primary font-medium hover:underline">
+              {['science', 'arts', 'commercial'].includes(slug)
+                ? `${slug[0].toUpperCase()}${slug.slice(1)} subjects`
+                : subjectName(exam, slug)}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</ExamSectionShell>

@@ -1,0 +1,241 @@
+---
+/**
+ * Site footer — reproduces <footer data-site-footer> from the source site:
+ * brand block + "Study offline" download cards, four link columns, social row.
+ */
+import { FOOTER, SOCIALS, SITE } from '@data/site';
+import Icon from '@components/ui/Icon.astro';
+import SocialIcon from '@components/ui/SocialIcon.astro';
+
+const isExternal = (href: string) => /^(https?:|mailto:)/.test(href);
+---
+
+<footer
+  data-site-footer
+  data-nosnippet
+  class="bg-primary-800 text-primary-foreground mt-auto font-extralight dark:border-t dark:border-white/[0.06] dark:bg-[oklch(0.205_0.004_70)] dark:text-foreground"
+>
+  <a
+    href="/papers-archive"
+    rel="nofollow"
+    aria-hidden="true"
+    tabindex="-1"
+    data-astro-prefetch="false"
+    style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"
+  >
+    All past question papers with answers
+  </a>
+
+  <div
+    class="mx-auto w-[min(100%-2rem,80rem)] sm:w-[min(100%-4rem,80rem)] lg:w-[min(100%-6rem,90rem)] grid gap-10 py-12 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-16"
+  >
+    <section class="lg:col-span-4" aria-label="StudentFirst">
+      <a
+        href="/"
+        class="inline-flex max-w-[150px] items-center select-none rounded-none outline-none focus-visible:ring-3 focus-visible:ring-primary/50"
+      >
+        <img
+          src="/logo.svg"
+          alt="StudentFirst"
+          width="150"
+          height="40"
+          decoding="async"
+          fetchpriority="low"
+          class="w-auto object-contain h-10 brightness-0 invert dark:hidden"
+        />
+        <img
+          src="/logo-dark.svg"
+          alt="StudentFirst"
+          width="150"
+          height="40"
+          decoding="async"
+          class="w-auto object-contain h-10 brightness-0 invert hidden dark:block"
+        />
+      </a>
+      <p class="text-primary-foreground mt-4 text-sm font-medium tracking-tight">
+        {SITE.welcomeTitle}
+      </p>
+      <p class="text-primary-foreground/70 mt-1 max-w-sm text-sm leading-snug">
+        {SITE.welcomeCopy}
+      </p>
+
+      <div class="mt-6">
+        <p class="text-primary-foreground/60 text-xs tracking-wide uppercase">
+          Study offline
+        </p>
+        <div
+          class="mt-2 grid gap-2 sm:max-w-xl sm:grid-cols-2 lg:max-w-[16rem] lg:grid-cols-1"
+        >
+          <a
+            href="/cbt-app"
+            aria-label="Download the StudentFirst CBT app for Windows and Mac"
+            class="group border-primary-foreground/15 bg-primary-foreground/[0.06] hover:border-primary-foreground/30 hover:bg-primary-foreground/[0.12] focus-visible:ring-primary-foreground/40 flex items-center gap-3 border px-3 py-2.5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          >
+            <span
+              class="bg-primary-foreground/10 text-primary-foreground flex h-9 shrink-0 items-center justify-center gap-1.5 px-2"
+              aria-hidden="true"
+            >
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"
+                ></path>
+              </svg>
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.434-.031-.164-1.637-6.414-1.637-6.414s-.377-.744-1.386-.744c-1.009 0-1.368.663-1.907 1.178-.684.654-1.04 1.285-1.04 1.285-.479.865-.847 1.607-.847 1.607-.697 1.344-.987 2.37-.987 2.37-.066.43-.064.91-.064 1.285 0 0-.275.542-.009.937.359.52.97.667 1.507.667 1.127 0 1.626-.847 1.626-.847s.847 1.42 2.131 2.1c1.009.557 2.108.512 2.86.32.76-.208 1.636-.987 1.866-1.688.359-1.058.663-2.996.663-2.996-.031-.032-1.636-6.414-1.636-6.414zM20.033 16.5c-.163.236-.377.414-.636.512-.447.163-1.127.163-1.938-.032-.811-.208-1.507-.574-1.507-.574s.163.236.275.359c.359.359 1.127.512 1.866.512.74 0 1.354-.163 1.354-.163l-.414-.612z"
+                ></path>
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span
+                class="text-primary-foreground block truncate text-sm font-medium"
+                >CBT app</span
+              >
+              <span class="text-primary-foreground/60 block truncate text-xs"
+                >Windows &amp; Mac</span
+              >
+            </span>
+          </a>
+
+          <a
+            href="/mobile-app"
+            aria-label="Download the StudentFirst mobile app for Android and iOS"
+            class="group border-primary-foreground/15 bg-primary-foreground/[0.06] hover:border-primary-foreground/30 hover:bg-primary-foreground/[0.12] focus-visible:ring-primary-foreground/40 flex items-center gap-3 border px-3 py-2.5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          >
+            <span
+              class="bg-primary-foreground/10 text-primary-foreground flex h-9 shrink-0 items-center justify-center px-2"
+              aria-hidden="true"
+            >
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.05 12.536c-.028-2.85 2.324-4.217 2.43-4.285-1.322-1.93-3.376-2.194-4.106-2.221-1.744-.177-3.407 1.027-4.292 1.027-.884 0-2.25-1.001-3.696-.974-1.903.029-3.66 1.108-4.64 2.814-1.978 3.436-.506 8.523 1.42 11.31.942 1.365 2.064 2.896 3.536 2.841 1.418-.057 1.954-.918 3.669-.918 1.715 0 2.2.918 3.696.89 1.524-.028 2.487-1.391 3.42-2.762 1.077-1.582 1.52-3.113 1.548-3.192-.034-.014-2.964-1.138-2.992-4.522zM14.32 4.15c.783-.95 1.311-2.27 1.167-3.585-1.128.046-2.496.752-3.304 1.7-.726.843-1.36 2.19-1.19 3.48 1.26.097 2.545-.637 3.327-1.595z"
+                ></path>
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span
+                class="text-primary-foreground block truncate text-sm font-medium"
+                >Mobile app</span
+              >
+              <span class="text-primary-foreground/60 block truncate text-xs"
+                >Android &amp; iOS</span
+              >
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <nav
+      aria-label="Footer"
+      class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-8"
+    >
+      {
+        FOOTER.map((col) => (
+          <section class="flex flex-col gap-4">
+            <h2 class="text-primary-foreground text-xs font-semibold tracking-[0.12em] uppercase">
+              {col.title}
+            </h2>
+            {col.groups.map((group) =>
+              group.label ? (
+                <div class="flex flex-col gap-2">
+                  <p class="text-primary-foreground/50 text-xs">{group.label}</p>
+                  <ul class="flex flex-col gap-2 text-sm">
+                    {group.links.map((link) => (
+                      <li>
+                        <a
+                          href={link.href}
+                          {...(isExternal(link.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          class="text-primary-foreground/70 hover:text-primary-foreground hover:underline underline-offset-4"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <ul class="flex flex-col gap-2 text-sm">
+                  {group.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        {...(isExternal(link.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        class="text-primary-foreground/70 hover:text-primary-foreground hover:underline underline-offset-4"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ),
+            )}
+          </section>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div
+    class="border-primary-foreground/10 mx-auto w-[min(100%-2rem,80rem)] sm:w-[min(100%-4rem,80rem)] lg:w-[min(100%-6rem,90rem)] flex flex-col gap-4 border-t py-6 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p class="text-primary-foreground/60 text-sm">{SITE.copyright}</p>
+
+    <ul class="flex flex-wrap items-center gap-1">
+      {
+        SOCIALS.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              title={s.label}
+              class="text-primary-foreground/60 hover:text-primary-foreground hover:bg-primary-foreground/10 inline-flex size-9 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-primary-foreground/40 focus-visible:outline-none"
+            >
+              <SocialIcon name={s.icon} />
+            </a>
+
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Cookie preferences entry point (Legal column item).
+  document.querySelectorAll<HTMLAnchorElement>('a[data-cookie-prefs]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('sf:open-cookie-preferences'));
+    });
+  });
+</script>
+
+<style is:global>
+  /* Desktop dropdown open state (hover/focus driven by Header.astro's script). */
+  .sf-desktop-dropdown {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.16s ease,
+      transform 0.16s ease,
+      visibility 0.16s;
+    pointer-events: none;
+  }
+  .sf-desktop-dropdown.is-open,
+  .group\/nav-item:hover > .sf-desktop-dropdown,
+  .group\/nav-item:focus-within > .sf-desktop-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sf-desktop-dropdown {
+      transition: none;
+    }
+  }
+</style>

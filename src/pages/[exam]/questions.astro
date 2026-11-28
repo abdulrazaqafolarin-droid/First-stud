@@ -1,0 +1,31 @@
+---
+import ExamSectionShell from '@components/exam/ExamSectionShell.astro';
+import { BOARDS } from '@lib/catalog';
+import { boardCopy } from '@lib/board';
+
+export function getStaticPaths() {
+  return BOARDS.map((board) => ({ params: { exam: board.id } }));
+}
+
+const { exam } = Astro.params;
+const copy = boardCopy(exam);
+const title = `${copy.plain} Questions`;
+const description = `Ask and answer ${copy.plain} exam questions on StudentFirst.`;
+---
+
+<ExamSectionShell exam={exam} section="questions" title={title} description={description}>
+  <p class="text-muted-foreground max-w-3xl text-sm text-pretty">
+    Ask a question about any {copy.plain} paper, topic or syllabus objective. Other students and
+    teachers answer here, and every answer is linked back to the relevant past question.
+  </p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a
+      href="/questions/ask"
+      class="bg-primary text-primary-foreground inline-flex items-center px-4 py-2 text-sm font-medium"
+    >Ask a question</a>
+    <a
+      href="/questions"
+      class="border-border inline-flex items-center border px-4 py-2 text-sm font-medium"
+    >Browse all questions</a>
+  </div>
+</ExamSectionShell>

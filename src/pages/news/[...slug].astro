@@ -1,0 +1,109 @@
+---
+/**
+ * News index, category, school and article pages — every route published in
+ * /sitemap-news.xml (114 routes). Article copy is the RSS excerpt; the live
+ * articles are editorial, so the full body is not part of the exam archive.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { NEWS, NEWS_ROUTES } from '@data/generated/news';
+
+export function getStaticPaths() {
+  return NEWS_ROUTES.filter((route) => route !== '/news').map((route) => ({
+    params: { slug: route.replace(/^\/news\/?/, '').replace(/\/$/, '') },
+    props: { route },
+  }));
+}
+
+interface Props {
+  route: string;
+}
+
+const { route } = Astro.props;
+const segments = route.split('/').filter(Boolean);
+const kind = segments[1] === 'school' ? 'school' : segments.length === 1 ? 'index' : 'article';
+const slug = segments.at(-1) ?? '';
+const item = NEWS.find((n) => n.slug === slug);
+
+const newsHref = '/news';
+const categories = [...new Set(NEWS.map((n) => n.category))];
+const title =
+  kind === 'index'
+    ? 'School news, exam dates and study guides | StudentFirst'
+    : kind === 'school'
+      ? `${slug.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())} news | StudentFirst`
+      : `${item?.title ?? slug} | StudentFirst`;
+const description =
+  kind === 'article'
+    ? item?.excerpt ?? 'Read the latest exam news and study guides on StudentFirst.'
+    : 'Nigerian school news, exam dates, admissions and study guides.';
+
+const articles =
+  kind === 'index'
+    ? NEWS
+    : route === '/news/latest'
+      ? NEWS
+      : route === '/news/schools'
+        ? NEWS.filter((n) => /school|admission|portal|form/i.test(n.title))
+        : route === '/news/season'
+          ? NEWS.filter((n) => /result|exam|cbt|registration|date/i.test(n.title))
+          : kind === 'school'
+            ? NEWS.filter((n) => slug.split('-').some((word) => n.title.toLowerCase().includes(word)))
+            : NEWS;
+---
+
+<BaseLayout title={title} description={description} path={route} katex={false}>
+  <div class="mx-auto w-full px-5 sm:px-8 lg:px-12 max-w-7xl pb-14 pt-8 sm:pb-16 sm:pt-10">
+    <p class="text-primary text-[11px] font-semibold tracking-[0.08em] uppercase">StudentFirst news</p>
+    <h1 class="text-foreground mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+      {
+        kind === 'index'
+          ? 'School news and exam updates'
+          : kind === 'school'
+            ? `${slug.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())}`
+            : (item?.title ?? slug)
+      }
+    </h1>
+    {
+      kind === 'article' ? (
+        <>
+          <p class="text-muted-foreground mt-2 text-sm">
+            {item?.category ?? 'News'} · {item?.date || item?.pubDate || ''}
+          </p>
+          {item?.image && (
+            <img
+              src={item.image}
+              alt=""
+              class="border-border mt-6 aspect-[16/8] w-full border object-cover"
+              loading="lazy"
+            />
+          )}
+          <p class="mt-6 text-base leading-relaxed">{item?.excerpt ?? ''}</p>
+          <p class="text-muted-foreground mt-8 text-sm">
+            Browse more <a href={newsHref} class="text-primary underline underline-offset-2">news and study guides</a>.
+          </p>
+        </>
+      ) : (
+        <>
+          <nav class="text-muted-foreground mt-4 flex flex-wrap gap-4 text-sm" aria-label="News sections">
+            <a href="/news" class="hover:text-foreground">All news</a>
+            <a href="/news/latest" class="hover:text-foreground">Latest</a>
+            <a href="/news/schools" class="hover:text-foreground">Schools</a>
+            <a href="/news/season" class="hover:text-foreground">Exam season</a>
+          </nav>
+          <ul class="mt-8 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => (
+              <li class="border-border bg-card border p-4">
+                <p class="text-primary text-[11px] font-semibold tracking-wide uppercase">{article.category}</p>
+                <a href={article.href} class="text-foreground mt-1 block font-semibold leading-snug hover:underline">
+                  {article.title}
+                </a>
+                <p class="text-muted-foreground mt-2 line-clamp-3 text-sm">{article.excerpt}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="text-muted-foreground mt-8 text-xs">Explore {categories.join(' · ')}.</p>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,310 @@
+---
+/**
+ * Paper page — `/{exam}/{subject}/{year}/{section}`.
+ *
+ * This is the deepest page in the site and the one that carries the question
+ * bank. Markup is a 1:1 reproduction of the source's SSR output:
+ *
+ *   <main> → wrapper → page header (eyebrow · h1 · share)
+ *          → flex row → <aside> ProgrammeTabsNav
+ *                     → column → header "Past Questions" + search
+ *                              → viewer (toolbar · status · 3 preview cards)
+ *                              → LockedSection (faded outline + CTA)
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProgrammeTabs from '@components/programme/ProgrammeTabs.astro';
+import ProgrammeSearch from '@components/programme/ProgrammeSearch.astro';
+import PaperViewer from '@components/papers/PaperViewer.astro';
+import Icon from '@components/ui/Icon.astro';
+import { allPaperRoutes, loadPaper } from '@lib/papers';
+import { mostExaminedTopics } from '@lib/catalog';
+import { programmeTabs } from '@lib/programme';
+import { EXAMS, type ExamId } from '@data/exams';
+import {
+  boardCopy,
+  paperDescription,
+  paperPageLabel,
+  paperTitle,
+  paperTitleSuffix,
+} from '@lib/board';
+
+export async function getStaticPaths() {
+  const rows = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'ijmb-rows.json'), 'utf8'),
+  ) as Record<string, Record<string, { href: string }[]>>;
+  const dual = new Set<string>();
+  for (const [subject, years] of Object.entries(rows)) {
+    for (const [year, list] of Object.entries(years)) {
+      if (
+        list.some((r) => r.href.includes('sitting=a')) &&
+        list.some((r) => r.href.includes('sitting=b'))
+      ) {
+        dual.add(`ijmb/${subject}/${year}/part_three`);
+      }
+    }
+  }
+  return allPaperRoutes().map(({ exam, subject, year, section }) => ({
+    params: { exam, subject, year, section },
+    props: {
+      route: `/${exam}/${subject}/${year}/${section}`,
+      dual: dual.has(`${exam}/${subject}/${year}/${section}`),
+    },
+  }));
+}
+
+interface Props {
+  route: string;
+  dual?: boolean;
+}
+
+const { route, dual = false } = Astro.props;
+
+const segments = route.split('/').filter(Boolean);
+const [examSlug, subjectSlug, yearSlug, sectionSlug] = segments;
+
+const paper = loadPaper(route);
+const isDual = dual && examSlug === 'ijmb' && sectionSlug === 'part_three';
+const sittingPapers = isDual
+  ? {
+      a: loadPaper(`${route}?sitting=a`),
+      b: loadPaper(`${route}?sitting=b`),
+    }
+  : null;
+const exam = EXAMS[examSlug as ExamId];
+const copy = boardCopy(examSlug);
+const programme = copy.eyebrow;
+
+const sectionCode = paper?.sections?.[0]?.code ?? null;
+const sectionText = paperPageLabel(examSlug, paper?.paperCode ?? sectionSlug, sectionCode);
+const subjectName = paper?.subjectName ?? subjectSlug.replace(/-/g, ' ');
+const year = paper?.year ?? Number(yearSlug);
+
+const heading = `${subjectName} ${year} ${sectionText}`;
+const total = paper?.totalQuestionCount ?? 0;
+
+const title = paperTitle(examSlug, subjectName, year, sectionText);
+const description = paper
+  ? paperDescription(examSlug, subjectName, year, sectionText, total)
+  : `${year} ${programme} ${subjectName} past questions and answers on StudentFirst.`;
+
+// The source always shows the first three questions in full and locks the
+// rest; papers shorter than that are shown whole (lockedQuestionCount = 0).
+const previewCount = paper ? Math.min(3, paper.totalQuestionCount) : 0;
+const preview = paper ? paper.questions.slice(0, previewCount) : [];
+
+const tabs = programmeTabs(examSlug, { active: 'past-question' });
+
+// Topic frequency powers the "Most examined" strip on preview cards. The
+// topic pages carry the source's own subject-wide counts, which are larger
+// than the bank's because every paper in the archive is counted, not only the
+// ones with structured topic metadata.
+const examined = paper
+  ? mostExaminedTopics(examSlug, subjectSlug).map((t) => ({
+      code: t.slug,
+      title: t.title,
+      questions: t.questions,
+    }))
+  : [];
+
+const returnTo = route;
+const loginHref = `/login?returnTo=${encodeURIComponent(returnTo)}&message=${encodeURIComponent(
+  'Sign in to unlock the full paper.',
+)}`;
+
+const shareUrl = `https://studentfirst.ng${route}`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={route}
+  track={exam?.track ?? 'all'}
+  katex={true}
+  titleSuffix={paperTitleSuffix(examSlug)}
+>
+  <div
+    class="mx-auto w-full px-5 sm:px-8 lg:px-12 max-w-7xl xl:max-w-[1536px] 2xl:max-w-[1600px] pb-14 pt-8 sm:pb-16 sm:pt-10"
+  >
+    <div
+      class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6"
+    >
+      <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-col gap-1">
+            <p
+              class="text-muted-foreground text-[11px] font-semibold tracking-[0.08em] uppercase sm:text-xs"
+            >
+              {programme} · Past Questions
+            </p>
+            <h1
+              class="text-xl leading-tight font-bold tracking-tight text-balance sm:text-2xl lg:text-[1.75rem]"
+            >
+              <span class="sr-only">{programme} </span>{heading}<span class="sr-only"> Past Questions{copy.answers ? ' and Answers' : ''}</span>
+            </h1>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="border-border text-foreground hover:border-primary/25 hover:bg-primary/5 inline-flex size-10 shrink-0 items-center justify-center border transition-colors"
+          aria-label="Share this paper"
+          data-share-paper={shareUrl}
+          data-share-title={`${title} · StudentFirst`}
+        >
+          <Icon name="share" class="size-4" />
+        </button>
+      </div>
+    </div>
+
+    <div class="flex min-h-0 flex-1 flex-col gap-6 md:flex-row md:gap-8">
+      <aside class="md:w-56 md:shrink-0 lg:w-64">
+        <ProgrammeTabs programmeLabel={programme} tabs={tabs} />
+      </aside>
+
+      <div
+        class="border-border flex min-h-0 min-w-0 flex-1 flex-col sm:border sm:bg-[#ffffff] dark:sm:bg-card"
+      >
+        <header
+          class="border-border flex shrink-0 flex-col gap-3 border-b py-4 sm:flex-row sm:items-center sm:justify-between md:px-5 md:py-5"
+        >
+          <h2 class="shrink-0 text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl">
+            Past Questions
+          </h2>
+          <div class="hidden min-w-0 flex-1 md:block md:max-w-72 lg:max-w-80">
+            <ProgrammeSearch exam={examSlug} label={programme} />
+          </div>
+        </header>
+
+        <div
+          class="flex min-h-0 flex-1 flex-col py-4 md:px-5 md:py-6 text-[13px] leading-snug [&_.text-sm]:text-[13px] [&_.text-sm]:leading-snug"
+        >
+          {
+            isDual ? (
+              <>
+                <section
+                  aria-labelledby="pq-more-heading"
+                  class="border-border bg-primary/[0.03] border p-4 sm:p-5"
+                  data-sitting-chooser
+                >
+                  <div class="flex flex-col gap-1">
+                    <h2 id="pq-more-heading" class="text-foreground text-base font-semibold tracking-tight">
+                      Keep practising
+                    </h2>
+                    <p class="text-muted-foreground text-[10px] leading-snug xs:text-[11px] sm:text-xs">
+                      Done with this paper? Pick up the next one.
+                    </p>
+                  </div>
+                  <ul class="m-0 mt-4 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
+                    {
+                      [
+                        { href: `/${examSlug}/${subjectSlug}/${year}/part_one`, label: 'Paper One' },
+                        { href: `/${examSlug}/${subjectSlug}/${year}/part_two`, label: 'Paper Two' },
+                        { href: `${route}?sitting=a`, label: 'Paper 3A' },
+                        { href: `${route}?sitting=b`, label: 'Paper 3B' },
+                      ].map((item) => (
+                        <li>
+                          <a
+                            href={item.href}
+                            class="group border-border bg-background hover:border-primary/40 hover:bg-primary/5 focus-visible:ring-primary/40 flex min-w-0 items-center justify-between gap-3 border px-3 py-2.5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                          >
+                            <span class="text-foreground group-hover:text-primary-900 min-w-0 truncate text-sm font-medium">
+                              {subjectName} {year} {item.label}
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="border-border text-muted-foreground group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground flex size-7 shrink-0 items-center justify-center border text-sm transition-colors"
+                            >→</span>
+                          </a>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                  <p class="border-border mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t pt-3 text-sm">
+                    <a href={`/${examSlug}/${subjectSlug}`} class="text-primary font-medium underline-offset-2 hover:underline">
+                      All {copy.plain} {subjectName} past questions
+                    </a>
+                    <a href={`/${examSlug}`} class="text-muted-foreground underline-offset-2 hover:underline">Choose another paper</a>
+                  </p>
+                </section>
+                {
+                  (['a', 'b'] as const).map((id) => {
+                    const sittingPaper = sittingPapers?.[id];
+                    const count = sittingPaper?.totalQuestionCount ?? 0;
+                    const sittingPreviewCount = Math.min(3, count);
+                    return (
+                      <div
+                        data-sitting-panel={id}
+                        data-sitting-heading={`${subjectName} ${year} Paper III${id.toUpperCase()}`}
+                        data-sitting-title={`${year} ${copy.plain} ${subjectName} Paper III${id.toUpperCase()} Past Questions and Answers`}
+                        hidden
+                      >
+                        <PaperViewer
+                          paper={sittingPaper}
+                          examSlug={examSlug}
+                          previewCount={sittingPreviewCount}
+                          preview={(sittingPaper?.questions ?? []).slice(0, sittingPreviewCount)}
+                          total={count}
+                          loginHref={loginHref}
+                          examined={examined}
+                        />
+                      </div>
+                    );
+                  })
+                }
+              </>
+            ) : (
+              <PaperViewer
+                paper={paper}
+                examSlug={examSlug}
+                previewCount={previewCount}
+                preview={preview}
+                total={total}
+                loginHref={loginHref}
+                examined={examined}
+              />
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // IJMB part-three has two sittings behind one static route. The source
+  // shows a chooser with no query and the selected paper with ?sitting=a|b.
+  const sitting = new URLSearchParams(location.search).get('sitting')?.toLowerCase();
+  const panel = sitting
+    ? document.querySelector<HTMLElement>(`[data-sitting-panel="${sitting}"]`)
+    : null;
+  if (panel) {
+    document.querySelector('[data-sitting-chooser]')?.setAttribute('hidden', '');
+    panel.hidden = false;
+    const heading = panel.dataset.sittingHeading;
+    const headingEl = document.querySelector<HTMLElement>('main h1');
+    if (heading && headingEl) {
+      const visible = [...headingEl.childNodes].find((n) => n.nodeType === Node.TEXT_NODE);
+      if (visible) visible.textContent = ` ${heading}`;
+    }
+    if (panel.dataset.sittingTitle) document.title = panel.dataset.sittingTitle;
+  }
+
+  // Share the paper (Web Share API where available, clipboard otherwise).
+  document.querySelectorAll<HTMLElement>('[data-share-paper]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const url = button.dataset.sharePaper ?? location.href;
+      const title = button.dataset.shareTitle ?? document.title;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title, url });
+          return;
+        }
+        await navigator.clipboard.writeText(url);
+        button.setAttribute('aria-label', 'Link copied');
+      } catch {
+        /* dismissed — nothing to do */
+      }
+    });
+  });
+</script>
