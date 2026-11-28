@@ -186,6 +186,81 @@ feature, not just a marketing page.
 
 ---
 
+## Question delivery API
+
+The paper page is a client-only React island (`PastQuestionViewer`). Its props contain
+`paperApiPath` and `firstPageLimit`, but no questions:
+
+```json
+{
+  "paperApiPath": "/v1/past-questions/JAMB/accounting/1994/objective",
+  "firstPageLimit": 10,
+  "topic": null
+}
+```
+
+The island then calls:
+
+```
+GET https://api.studentfirst.ng/v1/past-questions/JAMB/accounting/1994/objective?offset=0&limit=10&track=1
+```
+
+The response is sealed with the same AES-GCM `k1` envelope described above. Decrypting the
+anonymous response for JAMB Accounting 1994 gives:
+
+| Field | Value |
+| --- | --- |
+| `access` | `preview` |
+| `totalQuestionCount` | 50 |
+| `lockedQuestionCount` | 47 |
+| `questions` | 3 |
+| `choices[].isCorrect` | absent |
+| `solution` / `explanation` | empty |
+
+When `access === "study"` and `questions.length < totalQuestionCount`, the client makes a second
+request with `?track=null` to load the whole paper, including `isCorrect` and worked solutions. That
+is why the page can show “Sign in free to study all 50, with answers and solutions.”
+
+### What the repo already contains
+
+The 57,914-question bank was captured from the older paper-page island props, not from the API:
+
+- `PastQuestionViewer.initialPaper` — 3 preview questions;
+- `LockedQuestionCards.paper` — 5 fully structured locked questions;
+- `LockedQuestionCards` outline — the remaining stems and choices as `locked-outline`.
+
+So the **questions, options and topics are real and complete**, but the bank deliberately has no
+answer key. A live check of the anonymous API for JAMB Accounting 1994 returned the same 3 preview
+questions and all 12 choices as `src/data/bank/jamb.json`, byte-for-byte after HTML normalisation.
+
+### Fetching a paper yourself
+
+```bash
+npm run fetch:paper -- /jamb/accounting/1994/objective
+```
+
+Output (anonymous):
+
+```json
+{
+  "access": "preview",
+  "totalQuestionCount": 50,
+  "lockedQuestionCount": 47,
+  "questionsReturned": 3,
+  "correctChoices": 0,
+  "solutions": 0
+}
+```
+
+With a signed-in study session:
+
+```bash
+SF_COOKIE='sf.session=…' npm run fetch:paper -- /jamb/accounting/1994/objective --full
+```
+
+The script decrypts the sealed response and reports `correctChoices` and `solutions`. Without a
+cookie the server enforces the preview slice; no client-side parameter bypasses it.
+
 ## Theme system (correction to earlier chapters)
 
 The home page’s inline bootstrap (`isolated/source-1-…js`) supports **four** theme choices, not two:

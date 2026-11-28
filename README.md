@@ -47,6 +47,10 @@ main-content captures for 176 routes.
   outline. This is the source's own public behaviour, not a clone limitation. Locked questions have
   stems only; answers and solutions require a StudentFirst account and are not available
   anonymously.
+- `npm run fetch:paper -- /jamb/accounting/1994/objective` fetches the live paper API, decrypts the
+  sealed `k1` response, and reports how many questions, correct choices and solutions came back.
+  Anonymous access is preview-only; pass `SF_COOKIE` with a signed-in study session for the full
+  paper.
 - IJMB part-three pages with two sittings ship both question sets in one static document and select
   the right one from `?sitting=a|b` on load; without a query the source's "Keep practising" chooser
   is shown.

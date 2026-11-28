@@ -358,6 +358,7 @@ REA recovered these from the shipped client bundles; see
 | --- | --- | --- |
 | Auth | `/api/auth/{get-session,sign-in/email,sign-up/email,sign-out,update-user,change-email,change-password,verify-email,delete-user,revoke-session,revoke-sessions,revoke-other-sessions,two-factor/*,admin/impersonate-user,admin/stop-impersonating}` | Cookie sessions, `credentials: include` |
 | Profile | `/v1/me` | 5-second client cache |
+| Questions | `/v1/past-questions/{program}/{subject}/{year}/{section}?offset=&limit=&track=` | Sealed; anonymous preview, study session for full paper |
 | CBT | `/v1/simulations` (`POST`), `/attempts/{id}` | Custom builder + in-progress resume |
 | CMS | `/_emdash/api/auth/me`, `/_emdash/api/visual-editing/toolbar-labels` | Role >= 30 editor gate |
 | Islands | `/_server-islands/ScoreboardData?e=…&p=…&s=` | Signed Astro server island |

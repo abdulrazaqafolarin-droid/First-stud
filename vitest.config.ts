@@ -15,7 +15,7 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     testTimeout: 60000,
-    include: ['tests/**/*.{test,spec}.{ts,tsx}'],
+    include: ['tests/**/*.{test,spec}.{ts,tsx,mjs}'],
     exclude: ['node_modules', 'dist'],
     coverage: {
       provider: 'v8',

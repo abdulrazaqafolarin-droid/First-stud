@@ -15,7 +15,7 @@ anonymous reconstruction.
 | Colour system | **Exact** | oklch semantic tokens, hex brand ramp, light/dark blocks |
 | Page chrome | **Reproduced** | Header/footer/nav rebuilt from captured SSR HTML |
 | Marketing copy | **Exact** | Home, exam hubs, pack pitches, teacher/agent panels |
-| Question data | **Exact** | 57,914 questions / 209,267 choices, verbatim HTML |
+| Question data | **Exact** | 57,914 questions / 209,267 choices from island props; live previews match the bank |
 | Question display | **Reproduced** | Three-card preview + locked outline from source SSR |
 | Answer keys | **Unavailable** | Behind sign-in; not present in captured HTML |
 | Topic metadata | **Exact** | 1,936 records with question counts, years and previews |
@@ -114,6 +114,11 @@ header state is real; the user state is not.
 
 The source’s locked section promises “worked solutions”. Those answers were never returned to an
 anonymous visitor. The clone shows the gate exactly, but does not fabricate an answer or a solution.
+
+The current client-only viewer confirms the mechanism: `/v1/past-questions/...` returns a sealed
+preview with `access: "preview"`, three questions and no `isCorrect` flags. Only a signed-in
+`study` session receives the full paper with answers and solutions. `scripts/fetch-live-paper.mjs`
+implements that contract and can extract the full paper when given a session cookie.
 This is the single largest content gap, and it is explicitly marked.
 
 ### Timed CBT and scoring
