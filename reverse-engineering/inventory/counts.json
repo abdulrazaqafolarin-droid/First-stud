@@ -1,0 +1,203 @@
+{
+  "generatedAt": "2026-11-28T17:14:06.860Z",
+  "source": {
+    "sitemaps": {
+      "sitemap-0.xml": 77,
+      "sitemap-courses.xml": 0,
+      "sitemap-exam-discussions.xml": 5,
+      "sitemap-news.xml": 114,
+      "sitemap-past-questions.xml": 3846,
+      "sitemap-programmes.xml": 38,
+      "sitemap-questions.xml": 21,
+      "sitemap-syllabus.xml": 138
+    },
+    "uniqueRoutes": 4083,
+    "routesByType": {
+      "home": 2,
+      "static": 27,
+      "course": 1,
+      "exam-hub": 5,
+      "subject": 90,
+      "paper": 1825,
+      "topic": 1936,
+      "exam-secondary": 30,
+      "syllabus": 138,
+      "news": 4,
+      "question": 23,
+      "study-pack": 2
+    }
+  },
+  "clone": {
+    "builtPages": 6343,
+    "builtByType": {
+      "static": 34,
+      "course": 1962,
+      "paper": 1847,
+      "subject": 150,
+      "topic": 1958,
+      "exam-hub": 7,
+      "exam-secondary": 49,
+      "syllabus": 156,
+      "home": 1,
+      "news-article": 117,
+      "news-taxonomy": 26,
+      "news-hub": 1,
+      "question": 26,
+      "study-pack": 9
+    },
+    "linkTargets": 2138,
+    "brokenInternalLinks": 0
+  },
+  "questionBank": {
+    "routes": 1850,
+    "questions": 57914,
+    "choices": 209267,
+    "withImages": 415,
+    "emptyStems": 2451,
+    "withTopicMetadata": 10840,
+    "types": {
+      "open_ended": 5816,
+      "theory": 2006,
+      "mcq": 49834,
+      "mixed": 258
+    },
+    "sections": {
+      "part_one": 124,
+      "part_two": 122,
+      "part_three": 106,
+      "objective": 876,
+      "theory": 434,
+      "practical": 113,
+      "essay": 37,
+      "oral": 38
+    },
+    "yearRange": [
+      1978,
+      2026
+    ],
+    "distinctYears": 49,
+    "byExam": {
+      "ijmb": {
+        "routes": 352,
+        "questions": 3330
+      },
+      "jamb": {
+        "routes": 390,
+        "questions": 20319
+      },
+      "jupeb": {
+        "routes": 207,
+        "questions": 5583
+      },
+      "neco": {
+        "routes": 259,
+        "questions": 8879
+      },
+      "neco-gce": {
+        "routes": 10,
+        "questions": 327
+      },
+      "waec": {
+        "routes": 621,
+        "questions": 18948
+      },
+      "waec-gce": {
+        "routes": 11,
+        "questions": 528
+      }
+    }
+  },
+  "topics": {
+    "total": 1936,
+    "byExam": {
+      "ijmb": 20,
+      "jamb": 330,
+      "jupeb": 272,
+      "neco": 527,
+      "neco-gce": 64,
+      "waec": 555,
+      "waec-gce": 168
+    },
+    "withNotes": 144,
+    "notesBytes": 4191791,
+    "notesMB": 4.19,
+    "withPreviewQuestions": 1936
+  },
+  "news": {
+    "rssItems": 30,
+    "sitemapRoutes": 114,
+    "secondaryCaptures": 108,
+    "categories": {
+      "Study guides": 28,
+      "Deadlines": 1,
+      "O-Level": 1
+    }
+  },
+  "syllabus": {
+    "sourceRoutes": 138,
+    "builtPages": 156
+  },
+  "pdf": {
+    "buckets": 73,
+    "files": 147,
+    "byExam": {
+      "jamb": {
+        "buckets": 12,
+        "files": 12
+      },
+      "waec": {
+        "buckets": 12,
+        "files": 27
+      },
+      "neco": {
+        "buckets": 10,
+        "files": 22
+      },
+      "jupeb": {
+        "buckets": 30,
+        "files": 62
+      },
+      "ijmb": {
+        "buckets": 9,
+        "files": 24
+      }
+    }
+  },
+  "secondary": {
+    "captures": 176,
+    "byType": {
+      "agents": 1,
+      "alevel": 1,
+      "cbt-app": 1,
+      "cbt": 1,
+      "cookie-policy": 1,
+      "courses": 1,
+      "disclaimer": 1,
+      "faq": 1,
+      "help": 2,
+      "ijmb": 2,
+      "jamb": 2,
+      "join": 1,
+      "jupeb": 2,
+      "mobile-app": 1,
+      "neco": 7,
+      "news-article": 108,
+      "news-schools": 1,
+      "olevel": 1,
+      "oral-words": 1,
+      "packs": 1,
+      "privacy": 1,
+      "questions": 23,
+      "refund-policy": 1,
+      "scoreboard": 1,
+      "shop": 1,
+      "study-packs": 2,
+      "teach": 5,
+      "teachers": 1,
+      "terms": 1,
+      "videos": 1,
+      "waec": 2
+    }
+  },
+  "linkTargets": 2138
+}

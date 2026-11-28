@@ -59,12 +59,14 @@ paper directly, exactly as the source does.
 ## SEO
 
 Each page supplies its own exact title/description. `BaseLayout` adds ` · StudentFirst` only when
-the source does; canonical URLs, OpenGraph, Twitter and JSON-LD are emitted for every route. The
-sitemap integration produces `sitemap-index.xml` from the built pages.
+the source does; canonical URLs, OpenGraph and Twitter cards are emitted for every route. The
+sitemap integration produces `sitemap-index.xml` from the built pages. No JSON-LD was observed on
+the source site, so none is emitted here; the RSS feed is linked from every page.
 
 ## Tests
 
 `tests/library.test.ts` covers board copy, labels, rich-text sentinels, slugs and chip rules.
 `tests/data.test.ts` validates bank integrity, topic coverage, sitting variants, all 4,083 source
-routes, and that every discovered internal link target has a generated page. `npm test` runs both in
-about 22 seconds.
+routes, and that every discovered internal link target has a generated page.
+`tests/re-dossier.test.ts` validates the reverse-engineering inventory, feature catalogue, design
+tokens and source artifacts. `npm test` runs all three (29 tests) in about 15 seconds.

@@ -56,4 +56,4 @@ for (const file of htmlFiles) {
 const previous = new Set(fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : []);
 for (const route of broken) previous.add(route);
 fs.writeFileSync(OUT, JSON.stringify([...previous].sort(), null, 2));
-console.log(`[links] ${htmlFiles.length} pages scanned, ${broken.length} missing, ${previous.size} total targets`);
+console.log(`[links] ${htmlFiles.length} pages scanned, ${broken.size} missing, ${previous.size} total targets`);

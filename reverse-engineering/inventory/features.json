@@ -1,0 +1,1004 @@
+{
+  "source": "05-feature-catalogue.md",
+  "total": 109,
+  "statusCounts": {
+    "Reproduced": 54,
+    "Shell": 24,
+    "Reproduced markup; inert": 1,
+    "Reproduced marketing": 7,
+    "Documented": 8,
+    "Reproduced copy; no live data": 1,
+    "Reproduced copy + 23 captures": 1,
+    "Reproduced copy": 2,
+    "Shell (guest state only)": 1,
+    "Reproduced client; no email backend": 1,
+    "Reproduced (108 full bodies)": 1,
+    "Reproduced excerpt": 1,
+    "Reproduced shell": 3,
+    "Not implemented": 2,
+    "Not captured": 2
+  },
+  "features": [
+    {
+      "id": "A1",
+      "category": "Discovery and navigation",
+      "feature": "Header mega-menu",
+      "surface": "Every page",
+      "behaviour": "Hover/focus/click opens a dropdown; Escape closes and returns focus; `aria-expanded` tracks state",
+      "status": "Reproduced",
+      "evidence": "`src/components/layout/Header.astro`"
+    },
+    {
+      "id": "A2",
+      "category": "Discovery and navigation",
+      "feature": "Track switching",
+      "surface": "Header",
+      "behaviour": "A-Level/O-Level items filter by page track; Study Packs/News/Questions stay",
+      "status": "Reproduced",
+      "evidence": "`html[data-track]` rules in `global.css`; `NAV.modes`"
+    },
+    {
+      "id": "A3",
+      "category": "Discovery and navigation",
+      "feature": "Mobile sheet",
+      "surface": "Header",
+      "behaviour": "Trigger toggles a full nav sheet; `aria-expanded`; same link tree",
+      "status": "Reproduced",
+      "evidence": "Header script"
+    },
+    {
+      "id": "A4",
+      "category": "Discovery and navigation",
+      "feature": "Theme toggle",
+      "surface": "Header",
+      "behaviour": "Light/dark; persisted in `localStorage.sf-theme`; pre-paint to avoid flash",
+      "status": "Reproduced",
+      "evidence": "`BaseLayout.astro` bootstrap"
+    },
+    {
+      "id": "A5",
+      "category": "Discovery and navigation",
+      "feature": "Footer",
+      "surface": "Every page",
+      "behaviour": "Four columns, brand block, “Study offline” app cards, social row, hidden papers-archive link",
+      "status": "Reproduced",
+      "evidence": "`src/components/layout/Footer.astro`"
+    },
+    {
+      "id": "A6",
+      "category": "Discovery and navigation",
+      "feature": "Programme tabs",
+      "surface": "Exam, subject, paper, topic, syllabus",
+      "behaviour": "Nine tabs; horizontal strip on mobile, sticky list on desktop; active `aria-current`; “See all” grid",
+      "status": "Reproduced",
+      "evidence": "`src/components/programme/ProgrammeTabs.astro`"
+    },
+    {
+      "id": "A7",
+      "category": "Discovery and navigation",
+      "feature": "Paper finder",
+      "surface": "Exam hub",
+      "behaviour": "Subject/year/section selects; “Find paper” navigates to the chosen paper",
+      "status": "Reproduced",
+      "evidence": "`src/pages/[exam]/index.astro` script"
+    },
+    {
+      "id": "A8",
+      "category": "Discovery and navigation",
+      "feature": "Search palette",
+      "surface": "Exam pages",
+      "behaviour": "Dialog over the board’s papers; filters by title/subject/year; keyboard navigation; empty state",
+      "status": "Reproduced",
+      "evidence": "`src/components/programme/ProgrammeSearch.astro`"
+    },
+    {
+      "id": "A9",
+      "category": "Discovery and navigation",
+      "feature": "Subject grid",
+      "surface": "Exam hub",
+      "behaviour": "Every subject with paper count and year range",
+      "status": "Reproduced",
+      "evidence": "Exam hub"
+    },
+    {
+      "id": "A10",
+      "category": "Discovery and navigation",
+      "feature": "Year cards",
+      "surface": "Subject page",
+      "behaviour": "Year + section links + question counts; IJMB part ordering",
+      "status": "Reproduced",
+      "evidence": "`src/lib/subject.ts`"
+    },
+    {
+      "id": "A11",
+      "category": "Discovery and navigation",
+      "feature": "Most-examined topics",
+      "surface": "Subject, paper, syllabus",
+      "behaviour": "Ranked topics with counts/bars; links to topic pages",
+      "status": "Reproduced",
+      "evidence": "`src/lib/catalog.ts`"
+    },
+    {
+      "id": "A12",
+      "category": "Discovery and navigation",
+      "feature": "Eyebrow / breadcrumb cue",
+      "surface": "Every page",
+      "behaviour": "Board + subject + section label above the H1",
+      "status": "Reproduced",
+      "evidence": "Page templates"
+    },
+    {
+      "id": "A13",
+      "category": "Discovery and navigation",
+      "feature": "Hidden papers archive",
+      "surface": "`/papers-archive`",
+      "behaviour": "`rel=\"nofollow\"` link in footer; page explains the archive",
+      "status": "Shell",
+      "evidence": "Footer; catch-all"
+    },
+    {
+      "id": "A14",
+      "category": "Discovery and navigation",
+      "feature": "Sitemap + RSS",
+      "surface": "`/sitemap-index.xml`, `/news/rss.xml`",
+      "behaviour": "XML routes for crawlers",
+      "status": "Reproduced",
+      "evidence": "Astro sitemap; RSS endpoint"
+    },
+    {
+      "id": "A15",
+      "category": "Discovery and navigation",
+      "feature": "Legal/support pages",
+      "surface": "`/privacy`, `/terms`, `/faq`, `/help`, …",
+      "behaviour": "Verbatim policy/help copy",
+      "status": "Reproduced",
+      "evidence": "`src/data/secondary/`"
+    },
+    {
+      "id": "B1",
+      "category": "Paper reading",
+      "feature": "Paper header",
+      "surface": "`/{board}/{subject}/{year}/{section}`",
+      "behaviour": "Eyebrow, H1 with board/subject/year/section, share button",
+      "status": "Reproduced",
+      "evidence": "Paper page"
+    },
+    {
+      "id": "B2",
+      "category": "Paper reading",
+      "feature": "Three-question preview",
+      "surface": "Paper page",
+      "behaviour": "First `min(3, total)` questions rendered in full",
+      "status": "Reproduced",
+      "evidence": "`PaperViewer`"
+    },
+    {
+      "id": "B3",
+      "category": "Paper reading",
+      "feature": "Question metadata chips",
+      "surface": "Question card",
+      "behaviour": "Subject, year, paper code, section, topic; topic chips link out",
+      "status": "Reproduced",
+      "evidence": "`QuestionCard.astro`"
+    },
+    {
+      "id": "B4",
+      "category": "Paper reading",
+      "feature": "Maths rendering",
+      "surface": "Question stem/options",
+      "behaviour": "LaTeX rendered with KaTeX at build time",
+      "status": "Reproduced",
+      "evidence": "`src/lib/rich.ts`; `public/katex/`"
+    },
+    {
+      "id": "B5",
+      "category": "Paper reading",
+      "feature": "Question images",
+      "surface": "Question card",
+      "behaviour": "Inline images from the media CDN; dashed placeholder if missing",
+      "status": "Reproduced",
+      "evidence": "415 questions with images"
+    },
+    {
+      "id": "B6",
+      "category": "Paper reading",
+      "feature": "Answer options",
+      "surface": "Question card",
+      "behaviour": "Lettered options, `aria-pressed`, selected styling",
+      "status": "Reproduced markup; inert",
+      "evidence": "Options are buttons with no scoring handler"
+    },
+    {
+      "id": "B7",
+      "category": "Paper reading",
+      "feature": "Locked outline",
+      "surface": "Paper page",
+      "behaviour": "Remaining questions faded/blurred with a gradient; count shown",
+      "status": "Reproduced",
+      "evidence": "`LockedSection.astro`"
+    },
+    {
+      "id": "B8",
+      "category": "Paper reading",
+      "feature": "Sign-in CTA",
+      "surface": "Paper/question",
+      "behaviour": "“Sign in for solution”; `returnTo` + message; `rel=\"nofollow\"`",
+      "status": "Reproduced",
+      "evidence": "`QuestionCard`, `LockedSection`"
+    },
+    {
+      "id": "B9",
+      "category": "Paper reading",
+      "feature": "Share paper",
+      "surface": "Paper header",
+      "behaviour": "Web Share API, clipboard fallback, “Link copied” label",
+      "status": "Reproduced",
+      "evidence": "Paper page script"
+    },
+    {
+      "id": "B10",
+      "category": "Paper reading",
+      "feature": "Share question",
+      "surface": "Question card",
+      "behaviour": "Button exists with paper/number data",
+      "status": "Shell",
+      "evidence": "No handler in clone"
+    },
+    {
+      "id": "B11",
+      "category": "Paper reading",
+      "feature": "Calculator",
+      "surface": "Paper toolbar",
+      "behaviour": "Button with `aria-expanded`",
+      "status": "Shell",
+      "evidence": "No calculator panel in clone"
+    },
+    {
+      "id": "B12",
+      "category": "Paper reading",
+      "feature": "Print suppression",
+      "surface": "Paper body",
+      "behaviour": "Print CSS hides the question body and shows a “visit online” note",
+      "status": "Reproduced",
+      "evidence": "`print:hidden` rules"
+    },
+    {
+      "id": "B13",
+      "category": "Paper reading",
+      "feature": "Empty paper state",
+      "surface": "Paper page",
+      "behaviour": "“This paper has no published questions yet” + browse another",
+      "status": "Reproduced",
+      "evidence": "`PaperViewer`"
+    },
+    {
+      "id": "B15",
+      "category": "Paper reading",
+      "feature": "Board-specific copy",
+      "surface": "All paper pages",
+      "behaviour": "JAMB/WAEC/NECO/JUPEB/IJMB/GCE title, heading, intro, suffix rules",
+      "status": "Reproduced",
+      "evidence": "`src/lib/board.ts`"
+    },
+    {
+      "id": "C1",
+      "category": "Topics, notes and syllabus",
+      "feature": "Topic metadata",
+      "surface": "`/{board}/{subject}/topics/{slug}`",
+      "behaviour": "Title, description, eyebrow, question count, year span",
+      "status": "Reproduced",
+      "evidence": "`src/data/topics/`"
+    },
+    {
+      "id": "C2",
+      "category": "Topics, notes and syllabus",
+      "feature": "Lesson notes",
+      "surface": "144 topic pages",
+      "behaviour": "Verbatim lesson HTML (4.19 MB), styled by `.prose-sf`",
+      "status": "Reproduced",
+      "evidence": "132 JAMB + 12 JUPEB topics"
+    },
+    {
+      "id": "C3",
+      "category": "Topics, notes and syllabus",
+      "feature": "Topic practice",
+      "surface": "Every topic page",
+      "behaviour": "Three real past questions with paper/year/number citations",
+      "status": "Reproduced",
+      "evidence": "`TopicPractice` in topic page"
+    },
+    {
+      "id": "C4",
+      "category": "Topics, notes and syllabus",
+      "feature": "Topic → paper links",
+      "surface": "Topic page",
+      "behaviour": "Each preview cites and links its paper",
+      "status": "Reproduced",
+      "evidence": "Topic page"
+    },
+    {
+      "id": "C5",
+      "category": "Topics, notes and syllabus",
+      "feature": "Syllabus hub",
+      "surface": "`/{board}/syllabus`",
+      "behaviour": "Subject list, including science/arts/commercial groups",
+      "status": "Reproduced",
+      "evidence": "`[exam]/syllabus.astro`"
+    },
+    {
+      "id": "C6",
+      "category": "Topics, notes and syllabus",
+      "feature": "Syllabus subject page",
+      "surface": "`/{board}/syllabus/{subject}`",
+      "behaviour": "Topic list with question counts; links to topic pages",
+      "status": "Reproduced",
+      "evidence": "`[exam]/syllabus/[subject].astro`"
+    },
+    {
+      "id": "C7",
+      "category": "Topics, notes and syllabus",
+      "feature": "Notes index",
+      "surface": "`/{board}/notes`",
+      "behaviour": "Subjects with up to 8 topic links",
+      "status": "Reproduced",
+      "evidence": "`[exam]/notes.astro`"
+    },
+    {
+      "id": "C9",
+      "category": "Topics, notes and syllabus",
+      "feature": "Oral English words",
+      "surface": "`/oral-words`",
+      "behaviour": "Public oral-word reference page",
+      "status": "Reproduced",
+      "evidence": "Secondary capture"
+    },
+    {
+      "id": "C10",
+      "category": "Topics, notes and syllabus",
+      "feature": "WordLab",
+      "surface": "`/wordlab`, `/{board}/wordlab`, lists/progress/revision",
+      "behaviour": "Vocabulary/language drills",
+      "status": "Shell",
+      "evidence": "Board pages captured; progress needs an account"
+    },
+    {
+      "id": "C11",
+      "category": "Topics, notes and syllabus",
+      "feature": "“Most examined” footer strip",
+      "surface": "Question card",
+      "behaviour": "Indigo strip naming the topic + question count + “Practise →”",
+      "status": "Reproduced",
+      "evidence": "`QuestionCard.astro`"
+    },
+    {
+      "id": "D1",
+      "category": "Practice, assessment and media",
+      "feature": "CBT simulator",
+      "surface": "`/{board}/simulator`, `/cbt`",
+      "behaviour": "Timed mock from real past questions",
+      "status": "Shell",
+      "evidence": "Subject list + copy; no timer engine"
+    },
+    {
+      "id": "D2",
+      "category": "Practice, assessment and media",
+      "feature": "CBT app",
+      "surface": "`/cbt-app`",
+      "behaviour": "Marketing page, screenshots, install/offline copy",
+      "status": "Reproduced marketing",
+      "evidence": "Secondary capture"
+    },
+    {
+      "id": "D3",
+      "category": "Practice, assessment and media",
+      "feature": "Mobile app",
+      "surface": "`/mobile-app`",
+      "behaviour": "Marketing page, download links",
+      "status": "Reproduced marketing",
+      "evidence": "Secondary capture"
+    },
+    {
+      "id": "D4",
+      "category": "Practice, assessment and media",
+      "feature": "Timed attempts",
+      "surface": "Dashboard/attempts",
+      "behaviour": "Start, submit, time remaining, auto-submit",
+      "status": "Documented",
+      "evidence": "Public copy only"
+    },
+    {
+      "id": "D5",
+      "category": "Practice, assessment and media",
+      "feature": "Answer storage",
+      "surface": "Attempts",
+      "behaviour": "Per-question answers saved to an account",
+      "status": "Documented",
+      "evidence": "Public copy only"
+    },
+    {
+      "id": "D6",
+      "category": "Practice, assessment and media",
+      "feature": "Scoring and feedback",
+      "surface": "Attempts",
+      "behaviour": "Instant score, correct answers, explanations",
+      "status": "Documented",
+      "evidence": "“Marked instantly” copy"
+    },
+    {
+      "id": "D7",
+      "category": "Practice, assessment and media",
+      "feature": "Performance analytics",
+      "surface": "`/dashboard/performance`",
+      "behaviour": "Weak topics, score trends",
+      "status": "Documented",
+      "evidence": "Dashboard nav + teacher copy"
+    },
+    {
+      "id": "D8",
+      "category": "Practice, assessment and media",
+      "feature": "Scoreboard",
+      "surface": "`/scoreboard`",
+      "behaviour": "Public ranking surface",
+      "status": "Reproduced copy; no live data",
+      "evidence": "Secondary capture"
+    },
+    {
+      "id": "D9",
+      "category": "Practice, assessment and media",
+      "feature": "Bookmarks",
+      "surface": "`/dashboard/bookmarks`",
+      "behaviour": "Save questions/papers",
+      "status": "Documented",
+      "evidence": "Dashboard nav"
+    },
+    {
+      "id": "D10",
+      "category": "Practice, assessment and media",
+      "feature": "Question board",
+      "surface": "`/questions`, `/questions/{uuid}`",
+      "behaviour": "Browse/ask questions; answers link to papers",
+      "status": "Reproduced copy + 23 captures",
+      "evidence": "Secondary captures"
+    },
+    {
+      "id": "D11",
+      "category": "Practice, assessment and media",
+      "feature": "Ask a question",
+      "surface": "`/questions/ask`",
+      "behaviour": "Submission form",
+      "status": "Shell",
+      "evidence": "Route exists; no backend"
+    },
+    {
+      "id": "D12",
+      "category": "Practice, assessment and media",
+      "feature": "Videos",
+      "surface": "`/videos`",
+      "behaviour": "Video lesson index",
+      "status": "Reproduced copy",
+      "evidence": "Secondary capture"
+    },
+    {
+      "id": "D13",
+      "category": "Practice, assessment and media",
+      "feature": "Audiobook",
+      "surface": "Home section",
+      "behaviour": "*The Lekki Headmaster*, 12 chapters, play controls",
+      "status": "Shell",
+      "evidence": "Chapter list/copy; audio delivery external"
+    },
+    {
+      "id": "D14",
+      "category": "Practice, assessment and media",
+      "feature": "Exam reports",
+      "surface": "`/neco/{subject}/exam-report/gce-2026`",
+      "behaviour": "NECO GCE exam report pages",
+      "status": "Reproduced",
+      "evidence": "5 secondary captures"
+    },
+    {
+      "id": "E1",
+      "category": "Accounts and personalisation",
+      "feature": "Login",
+      "surface": "`/login`",
+      "behaviour": "Email/password sign-in, return-to",
+      "status": "Shell",
+      "evidence": "Route + guest header"
+    },
+    {
+      "id": "E2",
+      "category": "Accounts and personalisation",
+      "feature": "Sign-up",
+      "surface": "`/signup`",
+      "behaviour": "Account creation",
+      "status": "Shell",
+      "evidence": "Route + guest header"
+    },
+    {
+      "id": "E3",
+      "category": "Accounts and personalisation",
+      "feature": "Forgot password",
+      "surface": "`/forgot-password`",
+      "behaviour": "Reset request",
+      "status": "Shell",
+      "evidence": "Route"
+    },
+    {
+      "id": "E4",
+      "category": "Accounts and personalisation",
+      "feature": "Activate account",
+      "surface": "`/activate`",
+      "behaviour": "Email activation",
+      "status": "Shell",
+      "evidence": "Route"
+    },
+    {
+      "id": "E5",
+      "category": "Accounts and personalisation",
+      "feature": "Profile",
+      "surface": "`/dashboard`",
+      "behaviour": "Account profile",
+      "status": "Shell",
+      "evidence": "Dashboard nav"
+    },
+    {
+      "id": "E6",
+      "category": "Accounts and personalisation",
+      "feature": "My subjects",
+      "surface": "`/dashboard/plan`",
+      "behaviour": "Selected subjects/plan",
+      "status": "Shell",
+      "evidence": "Dashboard nav"
+    },
+    {
+      "id": "E7",
+      "category": "Accounts and personalisation",
+      "feature": "Bookmarks",
+      "surface": "`/dashboard/bookmarks`",
+      "behaviour": "Saved items",
+      "status": "Shell",
+      "evidence": "Dashboard nav"
+    },
+    {
+      "id": "E8",
+      "category": "Accounts and personalisation",
+      "feature": "Exam attempts",
+      "surface": "`/dashboard/attempts`",
+      "behaviour": "Attempt history",
+      "status": "Shell",
+      "evidence": "Dashboard nav"
+    },
+    {
+      "id": "E9",
+      "category": "Accounts and personalisation",
+      "feature": "Performance",
+      "surface": "`/dashboard/performance`",
+      "behaviour": "Weak topics/trends",
+      "status": "Shell",
+      "evidence": "Dashboard nav"
+    },
+    {
+      "id": "E10",
+      "category": "Accounts and personalisation",
+      "feature": "Reports",
+      "surface": "`/dashboard/reports`",
+      "behaviour": "Generated reports",
+      "status": "Shell",
+      "evidence": "Dashboard nav"
+    },
+    {
+      "id": "E11",
+      "category": "Accounts and personalisation",
+      "feature": "Orders",
+      "surface": "`/dashboard/orders`",
+      "behaviour": "Purchase history",
+      "status": "Shell",
+      "evidence": "Dashboard nav"
+    },
+    {
+      "id": "E12",
+      "category": "Accounts and personalisation",
+      "feature": "Settings",
+      "surface": "`/dashboard/settings`",
+      "behaviour": "Account preferences",
+      "status": "Shell",
+      "evidence": "Dashboard nav"
+    },
+    {
+      "id": "E13",
+      "category": "Accounts and personalisation",
+      "feature": "Auth-aware header",
+      "surface": "Every page",
+      "behaviour": "Guest: Sign in/Create account; user: dashboard/avatar",
+      "status": "Shell (guest state only)",
+      "evidence": "Header"
+    },
+    {
+      "id": "E14",
+      "category": "Accounts and personalisation",
+      "feature": "Theme persistence",
+      "surface": "Every page",
+      "behaviour": "`sf-theme` survives navigation/reload",
+      "status": "Reproduced",
+      "evidence": "BaseLayout"
+    },
+    {
+      "id": "F1",
+      "category": "Commerce and distribution",
+      "feature": "Study-pack cards",
+      "surface": "Home, `/study-packs`",
+      "behaviour": "Five boards, countdown, was/now price, CTA",
+      "status": "Reproduced",
+      "evidence": "Home `packs` array"
+    },
+    {
+      "id": "F2",
+      "category": "Commerce and distribution",
+      "feature": "Study-pack landing pages",
+      "surface": "`/study-packs/{board}-2027`",
+      "behaviour": "Subject list, “Topic 1 free on launch”, CTA",
+      "status": "Reproduced marketing",
+      "evidence": "Exam hub + captures"
+    },
+    {
+      "id": "F3",
+      "category": "Commerce and distribution",
+      "feature": "Checkout / order",
+      "surface": "`/study-packs/order`",
+      "behaviour": "Select pack, pay, receive entitlement",
+      "status": "Shell",
+      "evidence": "Route + copy; no payment provider"
+    },
+    {
+      "id": "F4",
+      "category": "Commerce and distribution",
+      "feature": "Pins",
+      "surface": "`/shop`",
+      "behaviour": "O-Level, A-Level, Combo",
+      "status": "Reproduced marketing",
+      "evidence": "Home pins + shop capture"
+    },
+    {
+      "id": "F5",
+      "category": "Commerce and distribution",
+      "feature": "Shop",
+      "surface": "`/shop`",
+      "behaviour": "Product catalogue",
+      "status": "Reproduced copy",
+      "evidence": "Secondary capture"
+    },
+    {
+      "id": "F6",
+      "category": "Commerce and distribution",
+      "feature": "Agents",
+      "surface": "`/agents`",
+      "behaviour": "Reseller pitch: buy a pack, set your price, cafés/schools/reps",
+      "status": "Reproduced marketing",
+      "evidence": "Home + capture"
+    },
+    {
+      "id": "F7",
+      "category": "Commerce and distribution",
+      "feature": "Teacher Pro",
+      "surface": "`/teach/pro`, `/teachers`",
+      "behaviour": "₦7,500/term; free to start",
+      "status": "Reproduced marketing",
+      "evidence": "Home + captures"
+    },
+    {
+      "id": "F8",
+      "category": "Commerce and distribution",
+      "feature": "PDF email gate",
+      "surface": "Subject/PDF pages",
+      "behaviour": "Click download → dialog prefilled with paper name → email → open CDN PDF",
+      "status": "Reproduced client; no email backend",
+      "evidence": "`PdfGate.astro`"
+    },
+    {
+      "id": "F9",
+      "category": "Commerce and distribution",
+      "feature": "PDF downloads",
+      "surface": "Subject/PDF pages",
+      "behaviour": "147 files across 73 buckets, direct CDN URLs",
+      "status": "Reproduced",
+      "evidence": "`pdf-index.json`"
+    },
+    {
+      "id": "F10",
+      "category": "Commerce and distribution",
+      "feature": "WhatsApp/social",
+      "surface": "Header/footer/home",
+      "behaviour": "Channel, chat, Facebook, X, Instagram, TikTok, YouTube",
+      "status": "Reproduced",
+      "evidence": "`SITE`/`SOCIALS`"
+    },
+    {
+      "id": "F11",
+      "category": "Commerce and distribution",
+      "feature": "Join class",
+      "surface": "`/join`",
+      "behaviour": "Enter a teacher’s class code",
+      "status": "Shell",
+      "evidence": "Route + capture"
+    },
+    {
+      "id": "F12",
+      "category": "Commerce and distribution",
+      "feature": "Study group",
+      "surface": "Study-pack copy",
+      "behaviour": "“with a study group”",
+      "status": "Documented",
+      "evidence": "Public copy only"
+    },
+    {
+      "id": "G1",
+      "category": "News and editorial",
+      "feature": "News index",
+      "surface": "`/news`",
+      "behaviour": "Lead story, latest rail, category navigation",
+      "status": "Reproduced",
+      "evidence": "`news/index.astro`"
+    },
+    {
+      "id": "G2",
+      "category": "News and editorial",
+      "feature": "Article page",
+      "surface": "`/news/{slug}`",
+      "behaviour": "Verbatim main-content HTML",
+      "status": "Reproduced (108 full bodies)",
+      "evidence": "`src/data/secondary/`"
+    },
+    {
+      "id": "G3",
+      "category": "News and editorial",
+      "feature": "RSS-only articles",
+      "surface": "9 articles",
+      "behaviour": "Title/excerpt/date only",
+      "status": "Reproduced excerpt",
+      "evidence": "RSS items without a capture"
+    },
+    {
+      "id": "G4",
+      "category": "News and editorial",
+      "feature": "Category feed",
+      "surface": "`/news/category/{slug}`",
+      "behaviour": "Filtered article list",
+      "status": "Reproduced shell",
+      "evidence": "8 categories"
+    },
+    {
+      "id": "G5",
+      "category": "News and editorial",
+      "feature": "Tag feed",
+      "surface": "`/news/tag/{slug}`",
+      "behaviour": "Filtered article list",
+      "status": "Reproduced shell",
+      "evidence": "11 tags"
+    },
+    {
+      "id": "G6",
+      "category": "News and editorial",
+      "feature": "Programme feed",
+      "surface": "`/news/programme/{slug}`",
+      "behaviour": "Board-filtered news",
+      "status": "Reproduced shell",
+      "evidence": "6 programmes"
+    },
+    {
+      "id": "G7",
+      "category": "News and editorial",
+      "feature": "Schools",
+      "surface": "`/news/schools`",
+      "behaviour": "School news index",
+      "status": "Reproduced",
+      "evidence": "Secondary capture"
+    },
+    {
+      "id": "G8",
+      "category": "News and editorial",
+      "feature": "RSS",
+      "surface": "`/news/rss.xml`",
+      "behaviour": "30 latest items",
+      "status": "Reproduced",
+      "evidence": "RSS endpoint"
+    },
+    {
+      "id": "G9",
+      "category": "News and editorial",
+      "feature": "Article images",
+      "surface": "News cards/articles",
+      "behaviour": "Source image URLs",
+      "status": "Reproduced",
+      "evidence": "`news.ts`"
+    },
+    {
+      "id": "H1",
+      "category": "Teacher tools",
+      "feature": "Teachers marketing",
+      "surface": "`/teachers`",
+      "behaviour": "“Teach the class. We set and mark the tests.”",
+      "status": "Reproduced",
+      "evidence": "Home + capture"
+    },
+    {
+      "id": "H2",
+      "category": "Teacher tools",
+      "feature": "Teach landing",
+      "surface": "`/teach`",
+      "behaviour": "Teacher product overview",
+      "status": "Reproduced",
+      "evidence": "Secondary capture"
+    },
+    {
+      "id": "H3",
+      "category": "Teacher tools",
+      "feature": "Tests list",
+      "surface": "`/teach/tests`",
+      "behaviour": "Existing tests",
+      "status": "Shell",
+      "evidence": "Route + capture"
+    },
+    {
+      "id": "H4",
+      "category": "Teacher tools",
+      "feature": "New test",
+      "surface": "`/teach/tests/new`",
+      "behaviour": "Set a test from past questions",
+      "status": "Shell",
+      "evidence": "Route + capture"
+    },
+    {
+      "id": "H5",
+      "category": "Teacher tools",
+      "feature": "Classes",
+      "surface": "`/teach/classes`",
+      "behaviour": "Class roster",
+      "status": "Shell",
+      "evidence": "Route + capture"
+    },
+    {
+      "id": "H6",
+      "category": "Teacher tools",
+      "feature": "Teacher Pro",
+      "surface": "`/teach/pro`",
+      "behaviour": "Plan details",
+      "status": "Reproduced marketing",
+      "evidence": "Capture"
+    },
+    {
+      "id": "H7",
+      "category": "Teacher tools",
+      "feature": "Class analytics",
+      "surface": "Dashboard",
+      "behaviour": "Weakest topics, per-student results",
+      "status": "Documented",
+      "evidence": "“Marked instantly, with the class’s weakest topics”"
+    },
+    {
+      "id": "H8",
+      "category": "Teacher tools",
+      "feature": "Assign subject",
+      "surface": "Dashboard",
+      "behaviour": "Assign and follow students (coming soon)",
+      "status": "Documented",
+      "evidence": "Home copy"
+    },
+    {
+      "id": "I1",
+      "category": "System, SEO and accessibility",
+      "feature": "SSR every route",
+      "surface": "All",
+      "behaviour": "Full HTML at request/build time",
+      "status": "Reproduced",
+      "evidence": "Astro static build"
+    },
+    {
+      "id": "I2",
+      "category": "System, SEO and accessibility",
+      "feature": "Sitemap",
+      "surface": "`/sitemap-index.xml`",
+      "behaviour": "All routes",
+      "status": "Reproduced",
+      "evidence": "Astro sitemap"
+    },
+    {
+      "id": "I3",
+      "category": "System, SEO and accessibility",
+      "feature": "Canonical URLs",
+      "surface": "All",
+      "behaviour": "Absolute canonical per page",
+      "status": "Reproduced",
+      "evidence": "BaseLayout"
+    },
+    {
+      "id": "I4",
+      "category": "System, SEO and accessibility",
+      "feature": "Open Graph/Twitter",
+      "surface": "All",
+      "behaviour": "Title, description, image, locale",
+      "status": "Reproduced",
+      "evidence": "BaseLayout"
+    },
+    {
+      "id": "I5",
+      "category": "System, SEO and accessibility",
+      "feature": "Per-board titles",
+      "surface": "All",
+      "behaviour": "Board-specific templates and suffix rules",
+      "status": "Reproduced",
+      "evidence": "`board.ts`"
+    },
+    {
+      "id": "I6",
+      "category": "System, SEO and accessibility",
+      "feature": "JSON-LD",
+      "surface": "All",
+      "behaviour": "Structured data",
+      "status": "Not implemented",
+      "evidence": "Not observed in captures"
+    },
+    {
+      "id": "I7",
+      "category": "System, SEO and accessibility",
+      "feature": "Dark mode",
+      "surface": "All",
+      "behaviour": "Class-based, persisted, pre-paint",
+      "status": "Reproduced",
+      "evidence": "BaseLayout + tokens"
+    },
+    {
+      "id": "I8",
+      "category": "System, SEO and accessibility",
+      "feature": "Reduced motion",
+      "surface": "All",
+      "behaviour": "Animations/transitions reduced",
+      "status": "Reproduced",
+      "evidence": "`global.css`"
+    },
+    {
+      "id": "I9",
+      "category": "System, SEO and accessibility",
+      "feature": "Skip link/focus",
+      "surface": "All",
+      "behaviour": "Skip to content, 2px focus ring",
+      "status": "Reproduced",
+      "evidence": "BaseLayout/Header"
+    },
+    {
+      "id": "I10",
+      "category": "System, SEO and accessibility",
+      "feature": "Link integrity",
+      "surface": "Build",
+      "behaviour": "Every internal href has a page",
+      "status": "Reproduced",
+      "evidence": "`scripts/audit-links.mjs`"
+    },
+    {
+      "id": "I11",
+      "category": "System, SEO and accessibility",
+      "feature": "404 page",
+      "surface": "`/404`",
+      "behaviour": "Not-found page",
+      "status": "Not captured",
+      "evidence": "No custom 404 in the snapshot"
+    },
+    {
+      "id": "I12",
+      "category": "System, SEO and accessibility",
+      "feature": "Cookie consent",
+      "surface": "All",
+      "behaviour": "Consent manager",
+      "status": "Not implemented",
+      "evidence": "Policy page exists; no banner captured"
+    },
+    {
+      "id": "I13",
+      "category": "System, SEO and accessibility",
+      "feature": "Analytics",
+      "surface": "All",
+      "behaviour": "Product analytics",
+      "status": "Not captured",
+      "evidence": "Not part of the public artifact"
+    }
+  ]
+}

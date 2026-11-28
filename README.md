@@ -3,10 +3,14 @@
 A complete static reconstruction of [studentfirst.ng](https://studentfirst.ng): every route, every
 past-question paper, every topic page, and the whole public question archive.
 
+> **Reverse-engineering dossier:** the full product, feature, design-philosophy, content and
+> behaviour record is in [`reverse-engineering/`](reverse-engineering/README.md). The clone is the
+> executable proof; the dossier is the explanation.
+
 ```bash
 npm install
 npm run build     # 6,343 static pages
-npm test          # 21 tests
+npm test          # 29 tests
 npm run check     # 0 TypeScript errors
 ```
 
@@ -17,17 +21,19 @@ plus every internal link target discovered in the built site — there are zero 
 
 | Surface | Pages | Source |
 | --- | ---: | --- |
-| Past-question papers | 1,820 | sitemap + island/static scrape |
-| Topic notes and practice | 1,936 | topic-page scrape |
-| Subject archives | 90 | subject pages + stubs |
-| News, articles, schools | 114 | RSS + news sitemap |
-| Syllabus hub and subjects | 138 | syllabus sitemap |
+| Past-question papers | 1,820 sitemap / 1,850 bank routes | sitemap + island/static scrape |
+| Topic pages | 1,936 (144 with lesson notes) | topic-page scrape |
+| Subject archives | 90 source / 150 built | subject pages + stubs |
+| News, articles, schools | 114 source / 117 built | RSS + news sitemap |
+| Syllabus hub and subjects | 138 source / 156 built | syllabus sitemap |
+| Course landing pages | 1,962 | crawl-discovered link targets |
 | Exam hubs, CBT, study packs, legal, questions | rest | route inventory |
 
 Question bank: **57,914 questions / 209,267 choices** across **1,850 paper routes** (the extra 30
 routes are IJMB part-three A/B sittings that the sitemap omits but the subject cards link to).
-Notes: **4.0 MB** of SSR lesson HTML across 1,936 topics. News articles and platform pages ship
-verbatim main-content captures for 176 routes.
+All 1,936 topic pages carry metadata and three real practice questions; **144** of them (132 JAMB,
+12 JUPEB) carry **4.19 MB** of verbatim lesson HTML. News articles and platform pages ship verbatim
+main-content captures for 176 routes.
 
 ## Fidelity notes
 
@@ -86,4 +92,13 @@ npm run build && node scripts/audit-links.mjs && npm run build
 `--host-ip` pins DNS to a Cloudflare edge; the local resolver at `192.168.17.165` is unreliable.
 `research/` is deliberately gitignored — it holds ~100 MB of raw HTML.
 
-See [DATA.md](DATA.md) for the schemas and [ARCHITECTURE.md](ARCHITECTURE.md) for the route map.
+## Documentation
+
+- [`reverse-engineering/README.md`](reverse-engineering/README.md) — start here for the full dossier.
+- [`reverse-engineering/05-feature-catalogue.md`](reverse-engineering/05-feature-catalogue.md) —
+  every feature and its fidelity status.
+- [`reverse-engineering/04-design-philosophy.md`](reverse-engineering/04-design-philosophy.md) —
+  the design ideas behind the site.
+- [`reverse-engineering/10-fidelity-ledger.md`](reverse-engineering/10-fidelity-ledger.md) — what is
+  exact, reconstructed and server-only.
+- [`DATA.md`](DATA.md) — data schemas; [`ARCHITECTURE.md`](ARCHITECTURE.md) — route map.
