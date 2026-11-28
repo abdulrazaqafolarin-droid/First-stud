@@ -193,7 +193,7 @@ broken links.
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| JSON-LD structured data | Not present | No schema markup was observed in the captured pages |
+| JSON-LD structured data | Observed on news articles, not emitted by the clone | Live article HTML contains `NewsArticle` schema (headline, dates, author, publisher, `mainEntityOfPage`) |
 | Custom 404 page | Not present | The source 404 was captured but not reproduced as a branded page |
 | `robots.txt` | Not present | Not in the source snapshot; Astro does not generate one |
 | Per-page `noindex` on auth | Partial | Layout supports it; auth shells do not opt in |

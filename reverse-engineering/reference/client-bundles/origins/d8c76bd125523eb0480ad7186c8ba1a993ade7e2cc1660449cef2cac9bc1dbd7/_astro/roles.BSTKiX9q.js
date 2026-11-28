@@ -1,0 +1,1 @@
+globalThis.process??={},globalThis.process.env??={};var e=`student`;export{e as t};

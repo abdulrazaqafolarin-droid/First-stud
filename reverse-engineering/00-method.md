@@ -111,6 +111,22 @@ and fails on any internal link without a generated page.
 
 ---
 
+## Runtime pass with REA
+
+After the static capture, a second pass used REA against the live page through a loopback Chrome
+Debugging Protocol endpoint:
+
+- `analyze_web_bundle` recovered 61 scripts, 3 endpoint candidates and 5 inferences.
+- `capture_browser_scenario` on `/login` and `/cbt` captured their shipped module graphs.
+- `export_web_scripts` wrote the bytes to disk; deduplication by SHA-256 produced 116 unique files,
+  committed in `reference/client-bundles/`.
+
+This yielded the API endpoints, auth flows, sealed-response protocol, attempt-conflict handling,
+theme modes and analytics/CMS contracts documented in [`12-runtime-code.md`](12-runtime-code.md).
+It did not yield server source, source maps or authenticated data.
+
+---
+
 ## Confidence levels
 
 | Level | Definition | Example |

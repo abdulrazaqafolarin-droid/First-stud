@@ -349,6 +349,28 @@ All of these are **inferred** from URLs and public copy. They are not present in
 
 ---
 
+## Backend endpoint contract (observed in client code)
+
+REA recovered these from the shipped client bundles; see
+[`12-runtime-code.md`](12-runtime-code.md) for evidence IDs.
+
+| Group | Endpoints | Notes |
+| --- | --- | --- |
+| Auth | `/api/auth/{get-session,sign-in/email,sign-up/email,sign-out,update-user,change-email,change-password,verify-email,delete-user,revoke-session,revoke-sessions,revoke-other-sessions,two-factor/*,admin/impersonate-user,admin/stop-impersonating}` | Cookie sessions, `credentials: include` |
+| Profile | `/v1/me` | 5-second client cache |
+| CBT | `/v1/simulations` (`POST`), `/attempts/{id}` | Custom builder + in-progress resume |
+| CMS | `/_emdash/api/auth/me`, `/_emdash/api/visual-editing/toolbar-labels` | Role >= 30 editor gate |
+| Islands | `/_server-islands/ScoreboardData?e=…&p=…&s=` | Signed Astro server island |
+| Comments | `/api/news/comment-identity`, `/_emdash/api/comments/posts/{id}` | Turnstile-gated, identity required |
+
+API responses may be sealed: `{ sealed: 1, kid: "k1", iv, data, z }` with AES-GCM decryption and
+optional gzip. `ApiError` carries `status`, `code`, `attemptId`, `inProgressProgram`,
+`inProgressKind` and `inProgressSubjectName`.
+
+No server handlers, schemas or answer records were recovered; only the client-facing contract.
+
+---
+
 ## Data invariants
 
 Enforced by `npm test`:

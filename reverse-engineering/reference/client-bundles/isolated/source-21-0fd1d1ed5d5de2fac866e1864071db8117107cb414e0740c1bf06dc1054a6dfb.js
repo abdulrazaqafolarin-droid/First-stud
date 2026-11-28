@@ -1,0 +1,2 @@
+const headers = new Headers({});
+let response = await fetch("/_server-islands/ScoreboardData?e=D20183FF61FFB36A258FEFECEkU4UQkc8LseM3KbMAedwmCMmNdv6ns%3D&p=149AC638B6FAA6A9E5913053QqnDG4NYhkzro8F9MZIwM46eWvqaYhyW%2FnqK3zNwuH9ZLVVOtzNAshCTp09U&s=", { headers });replaceServerIsland("32815c3f-5bc9-402d-a476-8cc306aa4e9d", response);

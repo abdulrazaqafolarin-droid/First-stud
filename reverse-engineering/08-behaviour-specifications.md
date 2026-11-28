@@ -10,21 +10,19 @@ differs from the source, the difference is called out.
 
 **Trigger:** `<button>` in the header, available on every page.
 
-**State:** `light | dark`, stored as `localStorage.sf-theme`.
+**State:** `light | dark | system | auto`, stored as `localStorage.sf-theme`.
 
-**Bootstrap (pre-paint):**
+**Bootstrap (pre-paint, recovered from the live inline script):**
 
-1. Read `localStorage.sf-theme`.
-2. If absent, read `matchMedia('(prefers-color-scheme: dark)')`.
-3. Add `class="dark"` to `<html>` when dark.
-4. Set `color-scheme` through CSS.
-5. Do this in an inline script in `<head>` so the first paint is correct.
+1. Read `localStorage.sf-theme`; accept only the four valid choices.
+2. If absent, default to `auto` when `<html data-auth="user">`, otherwise `light`.
+3. Resolve `system` via `matchMedia('(prefers-color-scheme: dark)')`.
+4. Resolve `auto` as dark when the local hour is `>= 19` or `< 6` (7 pm–6 am).
+5. Toggle `class="dark"` on `<html>`, set `html.style.colorScheme` and `html.dataset.theme`.
+6. Do this in an inline script in `<head>` so the first paint is correct.
 
-**Toggle:**
-
-1. Flip the class on `<html>`.
-2. Persist the new value.
-3. Update the button’s `aria-label`/icon.
+**Toggle (clone):** flips light/dark and persists the value. The `system`/`auto` modes are specified
+but not implemented in the clone.
 
 **Fallback:** without JavaScript the site renders in light mode; all content remains readable.
 

@@ -32,6 +32,7 @@ which parts can be reproduced statically versus which require a backend.
 | Downloadable PDFs | **147** across **73** subject-year buckets | `src/data/pdf-index.json` |
 | Programmatic course pages | **1,962** | catch-all route |
 | Exam boards covered | **7** (JAMB, WAEC, NECO, JUPEB, IJMB, WAEC GCE, NECO GCE) | `src/data/exams.ts` |
+| Shipped client JS bundles recovered with REA | **116 unique files** | `reference/client-bundles/` |
 | Years covered by the question bank | **1978–2026** (49 distinct years) | `inventory/counts.json` |
 
 ---
@@ -52,6 +53,7 @@ which parts can be reproduced statically versus which require a backend.
 | [`09-seo-and-metadata.md`](09-seo-and-metadata.md) | Title/description templates per board, canonical rules, sitemaps, RSS, Open Graph, indexation. |
 | [`10-fidelity-ledger.md`](10-fidelity-ledger.md) | Exact vs reconstructed vs server-only, known gaps, and why they exist. |
 | [`11-rebuild-guide.md`](11-rebuild-guide.md) | How the clone maps to the spec and how to regenerate or extend it. |
+| [`12-runtime-code.md`](12-runtime-code.md) | Client code recovered with REA: API endpoints, auth, sealed responses, CBT attempts, analytics. |
 | [`inventory/`](inventory/) | Machine-readable counts, exams, routes and design tokens. |
 | [`reference/`](reference/) | Curated source artifacts: raw HTML samples, header/footer captures, source JS, sitemaps, RSS, extracted CSS. |
 

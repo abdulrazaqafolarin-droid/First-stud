@@ -289,13 +289,17 @@ visual identity is carried by type, colour and data.
 ## Dark mode
 
 - Class-based: `<html class="dark">`.
-- Pre-paint script reads `localStorage.sf-theme`, falls back to `prefers-color-scheme`, sets the class
-  before first paint (no flash).
-- `color-scheme` is set to `dark` so form controls and scrollbars follow.
+- Pre-paint script reads `localStorage.sf-theme`; valid values are `light`, `dark`, `system` and
+  `auto` (see [`12-runtime-code.md`](12-runtime-code.md)).
+- `system` follows `prefers-color-scheme`; `auto` is dark from 19:00 to 06:00 and light otherwise.
+  The default is `auto` for signed-in students and `light` for guests.
+- `html.dataset.theme` records the chosen mode and `color-scheme` follows the resolved mode so form
+  controls and scrollbars match.
 - The footer switches from `primary-800` to a warm `oklch(0.205 0.004 70)` panel with a subtle top
   border.
 - Question/option surfaces use `card`/`popover` tokens, not hard-coded white.
-- The theme toggle is available on every page; the choice persists across sessions.
+- The clone currently implements the light/dark toggle (persisted); the `system`/`auto` modes are
+  documented but not yet implemented.
 
 ---
 

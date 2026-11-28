@@ -60,8 +60,9 @@ paper directly, exactly as the source does.
 
 Each page supplies its own exact title/description. `BaseLayout` adds ` · StudentFirst` only when
 the source does; canonical URLs, OpenGraph and Twitter cards are emitted for every route. The
-sitemap integration produces `sitemap-index.xml` from the built pages. No JSON-LD was observed on
-the source site, so none is emitted here; the RSS feed is linked from every page.
+sitemap integration produces `sitemap-index.xml` from the built pages. The source ships
+`NewsArticle` JSON-LD on news articles; the clone does not emit structured data. The RSS feed is
+linked from every page.
 
 ## Tests
 

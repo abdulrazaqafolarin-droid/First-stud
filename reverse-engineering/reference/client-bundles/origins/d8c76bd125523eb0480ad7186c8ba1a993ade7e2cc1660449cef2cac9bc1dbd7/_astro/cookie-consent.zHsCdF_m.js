@@ -1,0 +1,1 @@
+globalThis.process??={},globalThis.process.env??={};var e=[`essential`,`all`],t=`sf_consent`,n=`sf_consent`,r=`sf:cookie-preferences`,i=`sf:cookie-consent-changed`;function a(t){return typeof t==`string`&&e.includes(t)}function o(e){let t=e?.trim().toLowerCase();return a(t)?t:null}export{o as a,r as i,t as n,n as r,i as t};

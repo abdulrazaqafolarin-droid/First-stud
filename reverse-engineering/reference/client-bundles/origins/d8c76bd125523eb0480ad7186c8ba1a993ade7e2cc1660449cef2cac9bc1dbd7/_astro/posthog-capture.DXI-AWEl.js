@@ -1,0 +1,1 @@
+globalThis.process??={},globalThis.process.env??={};function e(e,t){window.posthog?.capture(e,t)}export{e as t};

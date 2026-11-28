@@ -101,4 +101,6 @@ npm run build && node scripts/audit-links.mjs && npm run build
   the design ideas behind the site.
 - [`reverse-engineering/10-fidelity-ledger.md`](reverse-engineering/10-fidelity-ledger.md) — what is
   exact, reconstructed and server-only.
+- [`reverse-engineering/12-runtime-code.md`](reverse-engineering/12-runtime-code.md) — REA-recovered
+  client code, API contracts and 116 shipped JS bundles.
 - [`DATA.md`](DATA.md) — data schemas; [`ARCHITECTURE.md`](ARCHITECTURE.md) — route map.

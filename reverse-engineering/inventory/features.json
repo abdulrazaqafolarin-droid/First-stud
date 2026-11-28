@@ -1,12 +1,12 @@
 {
   "source": "05-feature-catalogue.md",
-  "total": 109,
+  "total": 123,
   "statusCounts": {
     "Reproduced": 54,
-    "Shell": 24,
+    "Shell": 25,
     "Reproduced markup; inert": 1,
     "Reproduced marketing": 7,
-    "Documented": 8,
+    "Documented": 21,
     "Reproduced copy; no live data": 1,
     "Reproduced copy + 23 captures": 1,
     "Reproduced copy": 2,
@@ -932,10 +932,10 @@
       "id": "I6",
       "category": "System, SEO and accessibility",
       "feature": "JSON-LD",
-      "surface": "All",
-      "behaviour": "Structured data",
+      "surface": "News articles",
+      "behaviour": "`NewsArticle` schema in source HTML",
       "status": "Not implemented",
-      "evidence": "Not observed in captures"
+      "evidence": "Live article captures contain JSON-LD; clone emits none"
     },
     {
       "id": "I7",
@@ -999,6 +999,132 @@
       "behaviour": "Product analytics",
       "status": "Not captured",
       "evidence": "Not part of the public artifact"
+    },
+    {
+      "id": "J1",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Email auth client",
+      "surface": "`/api/auth/*`",
+      "behaviour": "Sign-in, sign-up, sign-out, update user, email/password change, verify email, delete user",
+      "status": "Documented",
+      "evidence": "`auth-client.QqrVMWF5.js`"
+    },
+    {
+      "id": "J2",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Session bootstrap",
+      "surface": "`/v1/me`, `getSession`",
+      "behaviour": "5-second cached profile fetch with `getSession()` fallback",
+      "status": "Documented",
+      "evidence": "`me-profile`, `auth-session`"
+    },
+    {
+      "id": "J3",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Auth chrome + analytics identity",
+      "surface": "Header",
+      "behaviour": "`data-auth`, localStorage hint, PostHog identify/reset, custom event",
+      "status": "Documented",
+      "evidence": "`auth-chrome.DZ7k4O89.js`"
+    },
+    {
+      "id": "J4",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Session security",
+      "surface": "`/api/auth/*`",
+      "behaviour": "2FA, revoke session(s), revoke other sessions, admin impersonation",
+      "status": "Documented",
+      "evidence": "`auth-client.QqrVMWF5.js`"
+    },
+    {
+      "id": "J5",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Sealed API responses",
+      "surface": "API client",
+      "behaviour": "AES-GCM `k1` decrypt, optional gzip, `{sealed:1,kid,iv,data,z}`",
+      "status": "Documented",
+      "evidence": "`api-fetch.Bu92u9Np.js`"
+    },
+    {
+      "id": "J6",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Attempt-conflict resume",
+      "surface": "Attempt start",
+      "behaviour": "409 `attempt_in_progress` carries id/program/kind/subject; redirects to `/attempts/{id}`",
+      "status": "Documented",
+      "evidence": "`exam-start.DOTGtlrE.js`"
+    },
+    {
+      "id": "J7",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Custom CBT builder",
+      "surface": "`/v1/simulations`",
+      "behaviour": "POST program/subjects/year/duration/customCbt; analytics `custom_cbt_started`",
+      "status": "Documented",
+      "evidence": "`CustomCbtBuilderClient.6YG-a94Q.js`"
+    },
+    {
+      "id": "J8",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Attempt pages",
+      "surface": "`/attempts/{id}`",
+      "behaviour": "Timed attempt, simulation, practice pack and exam kinds",
+      "status": "Documented",
+      "evidence": "`exam-start`, `simulator` island"
+    },
+    {
+      "id": "J9",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Scoreboard server island",
+      "surface": "`/_server-islands/ScoreboardData`",
+      "behaviour": "Signed server-rendered island filled after page load",
+      "status": "Documented",
+      "evidence": "`isolated/source-21-…js`"
+    },
+    {
+      "id": "J10",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Analytics + session replay",
+      "surface": "All pages",
+      "behaviour": "PostHog capture/identify/reset, session replay, GA ID",
+      "status": "Documented",
+      "evidence": "`posthog-capture`, `SessionReplay`"
+    },
+    {
+      "id": "J11",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Cookie consent module",
+      "surface": "All pages",
+      "behaviour": "`sf_consent` (`essential`/`all`), preference and change events",
+      "status": "Documented",
+      "evidence": "`cookie-consent.zHsCdF_m.js`"
+    },
+    {
+      "id": "J12",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "EmDash CMS toolbar",
+      "surface": "`/_emdash/*`",
+      "behaviour": "Editor flag, role >= 30 gate, `?_edit=1`, admin login redirect",
+      "status": "Documented",
+      "evidence": "`isolated/source-19-…js`"
+    },
+    {
+      "id": "J13",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Auto/evening theme",
+      "surface": "All pages",
+      "behaviour": "Four theme modes; `auto` dark 19:00–06:00, default for students",
+      "status": "Shell",
+      "evidence": "`isolated/source-1-…js`"
+    },
+    {
+      "id": "J14",
+      "category": "Runtime/client features recovered with REA",
+      "feature": "Exam live pill",
+      "surface": "Home/exam pages",
+      "behaviour": "now/today/tomorrow/ended states with discussion CTAs",
+      "status": "Documented",
+      "evidence": "`exam-live.BV3dIjyL.js`"
     }
   ]
 }

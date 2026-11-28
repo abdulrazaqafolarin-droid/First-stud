@@ -1,6 +1,6 @@
 # 05 — Feature catalogue
 
-Every feature observed on the public site — **109 in total** — with its observable contract and its
+Every feature observed on the public site — **123 in total** — with its observable contract and its
 status in the clone. The status labels are defined in the
 [dossier README](README.md#status-legend).
 
@@ -173,7 +173,7 @@ status in the clone. The status labels are defined in the
 | I3 | Canonical URLs | All | Absolute canonical per page | **Reproduced** | BaseLayout |
 | I4 | Open Graph/Twitter | All | Title, description, image, locale | **Reproduced** | BaseLayout |
 | I5 | Per-board titles | All | Board-specific templates and suffix rules | **Reproduced** | `board.ts` |
-| I6 | JSON-LD | All | Structured data | **Not implemented** | Not observed in captures |
+| I6 | JSON-LD | News articles | `NewsArticle` schema in source HTML | **Not implemented** | Live article captures contain JSON-LD; clone emits none |
 | I7 | Dark mode | All | Class-based, persisted, pre-paint | **Reproduced** | BaseLayout + tokens |
 | I8 | Reduced motion | All | Animations/transitions reduced | **Reproduced** | `global.css` |
 | I9 | Skip link/focus | All | Skip to content, 2px focus ring | **Reproduced** | BaseLayout/Header |
@@ -181,6 +181,31 @@ status in the clone. The status labels are defined in the
 | I11 | 404 page | `/404` | Not-found page | **Not captured** | No custom 404 in the snapshot |
 | I12 | Cookie consent | All | Consent manager | **Not implemented** | Policy page exists; no banner captured |
 | I13 | Analytics | All | Product analytics | **Not captured** | Not part of the public artifact |
+
+---
+
+## J. Runtime/client features recovered with REA
+
+These rows come from the shipped client bundles documented in
+[`12-runtime-code.md`](12-runtime-code.md), not from page copy. The client code is real; the server
+behind it is not publicly available.
+
+| ID | Feature | Surface | Observable behaviour | Status | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| J1 | Email auth client | `/api/auth/*` | Sign-in, sign-up, sign-out, update user, email/password change, verify email, delete user | **Documented** | `auth-client.QqrVMWF5.js` |
+| J2 | Session bootstrap | `/v1/me`, `getSession` | 5-second cached profile fetch with `getSession()` fallback | **Documented** | `me-profile`, `auth-session` |
+| J3 | Auth chrome + analytics identity | Header | `data-auth`, localStorage hint, PostHog identify/reset, custom event | **Documented** | `auth-chrome.DZ7k4O89.js` |
+| J4 | Session security | `/api/auth/*` | 2FA, revoke session(s), revoke other sessions, admin impersonation | **Documented** | `auth-client.QqrVMWF5.js` |
+| J5 | Sealed API responses | API client | AES-GCM `k1` decrypt, optional gzip, `{sealed:1,kid,iv,data,z}` | **Documented** | `api-fetch.Bu92u9Np.js` |
+| J6 | Attempt-conflict resume | Attempt start | 409 `attempt_in_progress` carries id/program/kind/subject; redirects to `/attempts/{id}` | **Documented** | `exam-start.DOTGtlrE.js` |
+| J7 | Custom CBT builder | `/v1/simulations` | POST program/subjects/year/duration/customCbt; analytics `custom_cbt_started` | **Documented** | `CustomCbtBuilderClient.6YG-a94Q.js` |
+| J8 | Attempt pages | `/attempts/{id}` | Timed attempt, simulation, practice pack and exam kinds | **Documented** | `exam-start`, `simulator` island |
+| J9 | Scoreboard server island | `/_server-islands/ScoreboardData` | Signed server-rendered island filled after page load | **Documented** | `isolated/source-21-…js` |
+| J10 | Analytics + session replay | All pages | PostHog capture/identify/reset, session replay, GA ID | **Documented** | `posthog-capture`, `SessionReplay` |
+| J11 | Cookie consent module | All pages | `sf_consent` (`essential`/`all`), preference and change events | **Documented** | `cookie-consent.zHsCdF_m.js` |
+| J12 | EmDash CMS toolbar | `/_emdash/*` | Editor flag, role >= 30 gate, `?_edit=1`, admin login redirect | **Documented** | `isolated/source-19-…js` |
+| J13 | Auto/evening theme | All pages | Four theme modes; `auto` dark 19:00–06:00, default for students | **Shell** | `isolated/source-1-…js` |
+| J14 | Exam live pill | Home/exam pages | now/today/tomorrow/ended states with discussion CTAs | **Documented** | `exam-live.BV3dIjyL.js` |
 
 ---
 
@@ -221,7 +246,8 @@ labels are in [`inventory/features.json`](inventory/features.json).
 | News | 9 | 0 | 0 | 0 |
 | Teacher tools | 3 | 3 | 2 | 0 |
 | System/SEO | 9 | 0 | 0 | 4 |
-| **Total** | **72** | **25** | **8** | **4** |
+| Runtime/client (REA) | 0 | 1 | 13 | 0 |
+| **Total** | **72** | **26** | **21** | **4** |
 
 The “Documented” rows are not failures of the clone; they are the parts of the product that only
 exist on a server. The dossier specifies them so a future backend implementation has a contract.

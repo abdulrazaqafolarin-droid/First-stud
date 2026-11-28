@@ -23,6 +23,7 @@ const DOCS = [
   '09-seo-and-metadata.md',
   '10-fidelity-ledger.md',
   '11-rebuild-guide.md',
+  '12-runtime-code.md',
 ];
 
 describe('reverse-engineering dossier', () => {
@@ -127,6 +128,7 @@ describe('reverse-engineering dossier', () => {
       'inventory/counts.json',
       'inventory/routes.json',
       'inventory/features.json',
+      'reference/client-bundles/manifest.json',
     ];
     for (const file of required) {
       expect(fs.statSync(path.join(dossier, file)).size).toBeGreaterThan(0);
@@ -140,6 +142,6 @@ describe('reverse-engineering dossier', () => {
     expect(readme).toContain('57,914');
     expect(readme).toContain('reverse-engineering/');
     const featureDoc = fs.readFileSync(path.join(dossier, '05-feature-catalogue.md'), 'utf8');
-    expect(featureDoc).toContain('109');
+    expect(featureDoc).toContain('123');
   });
 });

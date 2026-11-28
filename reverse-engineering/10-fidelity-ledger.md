@@ -33,7 +33,7 @@ anonymous reconstruction.
 | WordLab | **Shell** | Board routes captured; no drills/progress |
 | Scoreboard | **Copy exact, data absent** | Public page captured; no live rankings |
 | SEO metadata | **Reproduced** | Per-board titles/descriptions, canonical, OG, sitemaps, RSS |
-| Structured data | **Absent** | No JSON-LD observed or emitted |
+| Structured data | **Observed but not reproduced** | News articles ship `NewsArticle` JSON-LD; the clone emits none |
 | Accessibility | **Reproduced** | Skip link, ARIA, focus, reduced motion, landmarks |
 
 ---
@@ -153,6 +153,27 @@ These are source-data facts preserved deliberately:
 | Source GCE hubs | 0 in sitemap | Clone builds 2 GCE hub pages for link integrity |
 | IJMB sitting routes | 43 | Extra routes beyond sitemap; handled client-side |
 | Courses sitemap | 0 URLs | 1,962 course pages discovered by crawling instead |
+
+---
+
+## Runtime code recovered with REA
+
+A later pass used REA against the live CDP page. This changed the fidelity picture in one important
+way: the **client-side code is now committed**, not merely described.
+
+| Layer | New status |
+| --- | --- |
+| Client bundles | **Recovered** — 116 unique minified JS files from home/login/CBT in `reference/client-bundles/` |
+| API endpoints | **Observed** — `/api/auth/*`, `/v1/me`, `/v1/simulations`, `/attempts/{id}`, `/_emdash/*`, `/_server-islands/ScoreboardData` |
+| Auth behaviour | **Specified from shipped code** — sign-in/up, sessions, 2FA, revocation, impersonation, PostHog identity |
+| Attempt conflicts | **Observed** — 409 `attempt_in_progress` with resumable attempt metadata |
+| Sealed responses | **Observed** — AES-GCM `k1` + gzip protocol explains why answer payloads never appeared anonymously |
+| Theme modes | **Corrected** — four modes (`light`, `dark`, `system`, `auto`), not two |
+| Cookie consent | **Observed** — client module and storage keys exist; the clone has no banner |
+| Server code / database | **Still unavailable** — never shipped to the browser |
+| Answer keys | **Still unavailable** — sealed + authenticated API responses |
+
+See [`12-runtime-code.md`](12-runtime-code.md) for the full evidence record.
 
 ---
 

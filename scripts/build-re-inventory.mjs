@@ -384,10 +384,10 @@ const featureDoc = fs.readFileSync(
 const features = [];
 let featureCategory = '';
 for (const line of featureDoc.split('\n')) {
-  const heading = line.match(/^## ([A-I])\.\s+(.+)$/);
+  const heading = line.match(/^## ([A-J])\.\s+(.+)$/);
   if (heading) { featureCategory = heading[2].trim(); continue; }
   const cells = line.startsWith('| ') ? line.split('|').slice(1, -1).map((c) => c.trim()) : [];
-  if (cells.length !== 6 || !/^[A-I]\d+$/.test(cells[0])) continue;
+  if (cells.length !== 6 || !/^[A-J]\d+$/.test(cells[0])) continue;
   const status = (cells[4].match(/\*\*([^*]+)\*\*/) ?? [])[1] ?? cells[4];
   features.push({
     id: cells[0],

@@ -1,0 +1,1364 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-28T17:51:11.178Z",
+    "source": "REA export_web_scripts from studentfirst.ng",
+    "captures": [
+      "home",
+      "login",
+      "cbt"
+    ],
+    "note": "Shipped, minified client JavaScript. Not original source code."
+  },
+  "files": [
+    {
+      "sha256": "9748d75e9752eeef6068eb343bd87afb48a476f23cec5f9599f356b752d56b72",
+      "relative_path": "isolated/source-1-b222451c51a61771e4fdd1c044a70170d3f4756bd582dddc410f31053d0da141.js",
+      "bytes": 2843,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "f5e7f1db617233c92afc595bda37191fb23a2368c086588df074a5febadcf7da",
+      "relative_path": "isolated/source-11-47df460302a187e33d9fb2d8edef11aa36850ad1b0d2811ed65486818611f409.js",
+      "bytes": 324,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "637381256384554e1cc3309a62fb238a51b83e7f10b2a56d8ba15dbc73ca762e",
+      "relative_path": "isolated/source-13-d14748d9ca6abacf3da1764612a0792566fdb71fb01023464efe19acb083842e.js",
+      "bytes": 31853,
+      "captures": [
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      ]
+    },
+    {
+      "sha256": "1bc397454ed1bc58c530306f5399760331d77109165e03907195f651c9da5da1",
+      "relative_path": "isolated/source-13-da8e320c44ee1c05ae8a4146bf35dd9b110212e559e136aae19728499379bb46.js",
+      "bytes": 5433,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "4dc2ec880f339c57822a307c98727409cafd63a935bc767a9fe3cdea386657a8",
+      "relative_path": "isolated/source-14-f15475f274dd53191d353a7436fe36248266ad3a4dbe84658c2e75bfd0663988.js",
+      "bytes": 1295,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "f808569703804c983d47282ed9e38294cd512bfb0faa06929bf5dd19c54eaa2a",
+      "relative_path": "isolated/source-15-ddfb6fe0d71378a43db6cbb43791c2558106230dec196a3aed65bd870ab438d2.js",
+      "bytes": 750,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "ad423278cb3d13eb3fa1b7e198c8c8b44004cb1070bddd32cac2dd973d67ebf7",
+      "relative_path": "isolated/source-19-d09eb543fd4b9f17500a500744d2d851d104a81d4bcc4018fb2b78c4693b99ac.js",
+      "bytes": 4038,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "b9348f2fd4af26194ca83d31d8132c1fa4200a77760c5b5e0ede95fc5bf163d4",
+      "relative_path": "isolated/source-21-0fd1d1ed5d5de2fac866e1864071db8117107cb414e0740c1bf06dc1054a6dfb.js",
+      "bytes": 331,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "93f1184625bf0fd7cdcc0aedbffd69bd675d41917bba75c3e17c6d908188625b",
+      "relative_path": "isolated/source-29-23b2045703f8993ffd6d83b0d4bc09f5ec97dc8287ea283acd0194a0831dc714.js",
+      "bytes": 912,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "a5dea1bb8b8d7d3b35ce9eff349c56a463db3745234154a78de07449e7c79fd4",
+      "relative_path": "isolated/source-30-d9a01ca459726e71f19284f3227287dac74040981db6425db7539570decaa7f0.js",
+      "bytes": 548,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "33b57eacaab3918d3f33d51f75a0ede85a7a3a0c917a3370d56acdb6d4ab3fa6",
+      "relative_path": "isolated/source-32-a0845023e5b17f536df1aeb901ddf812710cc7d5f2aab3d351532b1bba407eb0.js",
+      "bytes": 1170,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "43604f83dd1932995863e152740a4d12b86959a7e0da171145b9dd9afc6e2ff4",
+      "relative_path": "isolated/source-35-886895e306b2103d61f6fe212bfbc2d8f35cbf4fd08484c0c0ef16693b9e0b9d.js",
+      "bytes": 372,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "c11cadec9e9ede864239849bcbeb319872a74eff46354112b93494a9f8d74e7f",
+      "relative_path": "isolated/source-42-f3702d1f3584042d91fde62dfa384e0f31e91be2909449d946942507e544ddcf.js",
+      "bytes": 4483,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "f41cca2c68359168f53a9ee24580ae03f6aa5f691b53c327d648949fc311906d",
+      "relative_path": "isolated/source-43-85e11ff2c857f9b9a86e6f96a7c22fcebde924445f56b96bf958202ccb7798e9.js",
+      "bytes": 3048,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "61ad29518ac2ee73390a7ff4e7a4f256e122cfa7451abce6916ce038dd291745",
+      "relative_path": "isolated/source-45-e3905bb03e45e58f030836a318f5cdc1a4ba5da5e56ba1c88503e9941d544f1f.js",
+      "bytes": 4380,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "ddf96530e8e73c27f5ff07688ebb4a2da2dfd6b0c351d4a15b4518afccfe61dc",
+      "relative_path": "isolated/source-47-4cb9a5eddd67150187baec825d23dd70ce076ce02466b6365731b308c0b0f65f.js",
+      "bytes": 3170,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "83dc50ee538e76c4ca338fcf8feb42556f98519275250d67113c038810e127c0",
+      "relative_path": "isolated/source-5-7c832c307e28597f4c7bd0c762b7f73d3f74888779e025071c835f9bd156e5ee.js",
+      "bytes": 1316,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "d287b48f5f8a5665587079b5375ff7b464dfdd88699ddea1788c89b0ee0b652d",
+      "relative_path": "isolated/source-55-716b318be6cc05fee49943b1542e9e31c708d3914f206a1a4516419a0752b846.js",
+      "bytes": 513,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "23fd62f1000c627fad66a60155579aa1bbd144a82e23b77dafcc2fc234313900",
+      "relative_path": "isolated/source-59-88f53a668e2eec844d336419df49c521bd1488de71fae63b8d917fe0f3f03395.js",
+      "bytes": 480,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/"
+      ]
+    },
+    {
+      "sha256": "a90cd735ad4a624219c7d436b777c1034e848501b2383826a712696ccb4c0c3a",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/accordion.8sGJpyB7.js",
+      "bytes": 10309,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/accordion.8sGJpyB7.js"
+      ]
+    },
+    {
+      "sha256": "310be75a72d50036ba7f5222a067ab0a397f1127346abfbc86a13e5e3bed24db",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/api-fetch.Bu92u9Np.js",
+      "bytes": 1937,
+      "captures": [
+        "home",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/api-fetch.Bu92u9Np.js"
+      ]
+    },
+    {
+      "sha256": "9fdcdf7f1d2ed160d39f08bb5c3f4cb3fbd56ec029718e53edb1ad713777ac23",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/atom.mMHmam_1.js",
+      "bytes": 738,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/atom.mMHmam_1.js"
+      ]
+    },
+    {
+      "sha256": "15785d04583d7d96b88f79e2218a31b98b9e9340f6cae9c0b29f5dd80f3ce1f8",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/auth-action-error.Czahstgr.js",
+      "bytes": 558,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/auth-action-error.Czahstgr.js"
+      ]
+    },
+    {
+      "sha256": "be71fb6c9067ac1f0849c8cb96a76a1ea313a3e52c0397dcfa30249128eb8185",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/auth-chrome.DZ7k4O89.js",
+      "bytes": 2318,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/auth-chrome.DZ7k4O89.js"
+      ]
+    },
+    {
+      "sha256": "6ab82f3dc9781ec18e19926d2be7c368bbb66f762743546019d866d962f98d8d",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/auth-client.QqrVMWF5.js",
+      "bytes": 37685,
+      "captures": [
+        "login"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/auth-client.QqrVMWF5.js"
+      ]
+    },
+    {
+      "sha256": "18d1433e7e783beba343997a27684232491bec2a584a7807d1747f1aae513e63",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/auth-messages.CVCWdZA7.js",
+      "bytes": 2033,
+      "captures": [
+        "login"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/auth-messages.CVCWdZA7.js"
+      ]
+    },
+    {
+      "sha256": "723f1014345a6510ba0fb51a3305f446068d1b2fe12dd3d27e082fbb45fe31d1",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/auth-origins.CuhgqvQ2.js",
+      "bytes": 568,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/auth-origins.CuhgqvQ2.js"
+      ]
+    },
+    {
+      "sha256": "ec592f21d4426ea8973111b63a95a2c6327e33dbf2cdeb34310dc6ba01870e31",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/auth-pages.CqS6ocvQ.js",
+      "bytes": 10255,
+      "captures": [
+        "login"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/auth-pages.CqS6ocvQ.js"
+      ]
+    },
+    {
+      "sha256": "5e42c26c38da81c89aadc392d0059baa0f43381ea114cca13510c9e5f9d267eb",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/auth-session.BzqeeTsO.js",
+      "bytes": 1609,
+      "captures": [
+        "home",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/auth-session.BzqeeTsO.js"
+      ]
+    },
+    {
+      "sha256": "84a9190ed1f571e5e71d130112f07b949b952d25cc9c98c9f6740d00d3b4fc6c",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/auth-url.BpnRUhni.js",
+      "bytes": 1087,
+      "captures": [
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/auth-url.BpnRUhni.js"
+      ]
+    },
+    {
+      "sha256": "9cfebb50e30e7aa3439d38724f0d6e1b88fc736b0901482d6e50093919bfe1ef",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/AuthHeroAnimated.B22T--C5.js",
+      "bytes": 6014,
+      "captures": [
+        "login"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/AuthHeroAnimated.B22T--C5.js"
+      ]
+    },
+    {
+      "sha256": "a7f8e2524783dbd842028d7302c93b63a00eb0310d3ff8e6ccd06c1ad9f39a67",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/bundle-mjs.BuewDAef.js",
+      "bytes": 26908,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/bundle-mjs.BuewDAef.js"
+      ]
+    },
+    {
+      "sha256": "359673f553067f462d5c597c2ad954c81dad90b68e57ecd92c54a05a69933d4d",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/button.B_YldJOP.js",
+      "bytes": 3598,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/button.B_YldJOP.js"
+      ]
+    },
+    {
+      "sha256": "047e97903fc07a4931ac4e74496ddb3373dbd5fc17b1c2934d496d91024871f4",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/button.Rz_Wc9CI.js",
+      "bytes": 46734,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/button.Rz_Wc9CI.js"
+      ]
+    },
+    {
+      "sha256": "eafdb49e08f468e5d654ef5b8a290bcc93db4ecd8e301cb8bbe5258e27f994a1",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/catalog-combobox.CNi20yOq.js",
+      "bytes": 30795,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/catalog-combobox.CNi20yOq.js"
+      ]
+    },
+    {
+      "sha256": "91dc5d144b597d83ac5ea54af321393b598866e86d4262164e7181fcded7ebc5",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/chevron-down.B_XHdzu6.js",
+      "bytes": 180,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/chevron-down.B_XHdzu6.js"
+      ]
+    },
+    {
+      "sha256": "3daa275333da649c59d11fa2485064e30b06f075e744efadc6a9d7395602b80d",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/chunk.Difa7Nq9.js",
+      "bytes": 746,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/chunk.Difa7Nq9.js"
+      ]
+    },
+    {
+      "sha256": "2e690e63093d1b40db5a1aba66cbedea4653770a03c526ae25821ebd4ee5a070",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/client-load-error.mxDiI9kY.js",
+      "bytes": 2320,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/client-load-error.mxDiI9kY.js"
+      ]
+    },
+    {
+      "sha256": "76f499a6a806f8e48ac8c4f879ae07e2272c2dbf831c648286ea0c668dd5438c",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/client.Bnfo0aLa.js",
+      "bytes": 178965,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/client.Bnfo0aLa.js"
+      ]
+    },
+    {
+      "sha256": "3c7c6128f9a82f700c7f1d551d793186a9c1093d20ea81ae026fb30c37357475",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/client.C0E3M_CA.js",
+      "bytes": 1991,
+      "captures": [
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/client.C0E3M_CA.js"
+      ]
+    },
+    {
+      "sha256": "e77c3fd974d2d7c517fca623242688cea0a0f7cf4207bcd9414652a7f59d55bf",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/ClientRouter.astro_astro_type_script_index_0_lang.8-SS1-Ig.js",
+      "bytes": 13939,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/ClientRouter.astro_astro_type_script_index_0_lang.8-SS1-Ig.js"
+      ]
+    },
+    {
+      "sha256": "0d885f9f738c68a15f002682121edbe5b2f6e6eeb26f1a17be9a34f2abcb0c90",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/clsx.VJE5MxEV.js",
+      "bytes": 420,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/clsx.VJE5MxEV.js"
+      ]
+    },
+    {
+      "sha256": "dd53e8ffde8c7f1620f20ad20baab8420ac529e05d4c92e98c97132351f6d027",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/cookie-consent.zHsCdF_m.js",
+      "bytes": 325,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/cookie-consent.zHsCdF_m.js"
+      ]
+    },
+    {
+      "sha256": "ee3c31e36a1038a7fcfff2dcfa4fb3e1e1acd2aaa5e8a4f79b8e5a85ffd2c7cf",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/createLucideIcon.DcGI6l_b.js",
+      "bytes": 1459,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/createLucideIcon.DcGI6l_b.js"
+      ]
+    },
+    {
+      "sha256": "230a09091d2d09b924625e734a6a045ecf07c592585568b7218567a9e6b8a425",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/createReactComponent.GNe6P2Oh.js",
+      "bytes": 907,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/createReactComponent.GNe6P2Oh.js"
+      ]
+    },
+    {
+      "sha256": "7ac02e66e1ae05ab98aaa21ac2010ac7f64022cd31c8d35ece9134daceef43ee",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/CustomCbtBuilderClient.6YG-a94Q.js",
+      "bytes": 12950,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/CustomCbtBuilderClient.6YG-a94Q.js"
+      ]
+    },
+    {
+      "sha256": "79b5e8b314d3f208a88ca39275604174a2390e251f17ab94439837e955b1ae44",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/dialog.BGDEt-7c.js",
+      "bytes": 35329,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/dialog.BGDEt-7c.js"
+      ]
+    },
+    {
+      "sha256": "7cd9aa1642df8632d2fd94702fc9d191652d56bc934bed75cc25953f1285ba05",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/dialog.k5ytXscR.js",
+      "bytes": 2210,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/dialog.k5ytXscR.js"
+      ]
+    },
+    {
+      "sha256": "76c9d54df5669062539c6472fefc9ecc80eb856bd4fca5da1d5b7c9bc4da52e8",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/DialogDescription.Db4UQWIT.js",
+      "bytes": 484,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/DialogDescription.Db4UQWIT.js"
+      ]
+    },
+    {
+      "sha256": "cca4aeb6340a8bf31a6778315efc6de1a3bfd2d1284a65d6f4b0ebcf2c4aafe8",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/DialogTitle._jqop40t.js",
+      "bytes": 8520,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/DialogTitle._jqop40t.js"
+      ]
+    },
+    {
+      "sha256": "01118dbf11c9a8b49eb809ea83dd43d8c7b5a2cb98a774786892f90d4ba3ceeb",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/dist.1fxzfzXv.js",
+      "bytes": 37835,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/dist.1fxzfzXv.js"
+      ]
+    },
+    {
+      "sha256": "da13f29c679f3f2467c7b58e1fbef68617f4394cf13dc668c992ff02fdae4273",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/dist.AWq-TAXE.js",
+      "bytes": 33634,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/dist.AWq-TAXE.js"
+      ]
+    },
+    {
+      "sha256": "b15a639a18ee50b2c7cddbccc62d96a8365243946a473dcd317ec3e49e4af260",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/exam-live.BV3dIjyL.js",
+      "bytes": 1850,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/exam-live.BV3dIjyL.js"
+      ]
+    },
+    {
+      "sha256": "a0d6f62d4f6faf9c77169ab670fbd6d020f834e7e4947cf4659440fa027a8841",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/exam-reports.B9FUm4HR.js",
+      "bytes": 350,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/exam-reports.B9FUm4HR.js"
+      ]
+    },
+    {
+      "sha256": "36a37a2b67dc000db5706fd5aae9b513fb712a5dd23b90f63828addee0e3e2f3",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/exam-start.DOTGtlrE.js",
+      "bytes": 991,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/exam-start.DOTGtlrE.js"
+      ]
+    },
+    {
+      "sha256": "e9e1e79b4ab1111d2b809002cbda5e2c8ae4cf13d6e8e579bf023f5e2c9c20dc",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/exam-timetable.W23IrltX.js",
+      "bytes": 3164,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/exam-timetable.W23IrltX.js"
+      ]
+    },
+    {
+      "sha256": "90be2b8198f3b031a19b6b4fcb5e4de01598a6341d6dc1520656583bf891f0e0",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/ExamLivePill.astro_astro_type_script_index_0_lang.BxQXUa0m.js",
+      "bytes": 589,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/ExamLivePill.astro_astro_type_script_index_0_lang.BxQXUa0m.js"
+      ]
+    },
+    {
+      "sha256": "6cacf7cfea2279d4a40548b22c5aa9c8472d38476e9ed027062ff6947866b757",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/field-styles.QzRx-yUa.js",
+      "bytes": 1028,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/field-styles.QzRx-yUa.js"
+      ]
+    },
+    {
+      "sha256": "adfee2945c81c2432c821fa63326fb85b907352e82af7f2abbcd4e91edc951ea",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/floating-ui.react-dom.ByGk0ThW.js",
+      "bytes": 21033,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/floating-ui.react-dom.ByGk0ThW.js"
+      ]
+    },
+    {
+      "sha256": "44d64ccb3ab47b53dfa7be9a0c622ee1a5dbdae834e59e99d5ee47aa02e63a47",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/floating-ui.utils.BdSbwrHB.js",
+      "bytes": 2460,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/floating-ui.utils.BdSbwrHB.js"
+      ]
+    },
+    {
+      "sha256": "d5b50a009767b30dd7ceb5aeba5c1a7edd312abceb015877c0d0513476226b88",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/floating-ui.utils.dom.C-W9on8V.js",
+      "bytes": 2361,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/floating-ui.utils.dom.C-W9on8V.js"
+      ]
+    },
+    {
+      "sha256": "b561acc6d6a1d35cfa0afde0c2ecd0c37a6ed4f8e389724d3460c942d06dbae0",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/focus.YEd63h7X.js",
+      "bytes": 154,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/focus.YEd63h7X.js"
+      ]
+    },
+    {
+      "sha256": "1d34c596d4b72bb0509f2054b778190fd78356ccaf952ebb02a045f1e96fe320",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/form-memory.L9cVh4MR.js",
+      "bytes": 1416,
+      "captures": [
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/form-memory.L9cVh4MR.js"
+      ]
+    },
+    {
+      "sha256": "82a655394c8b763f63b45fcbdbb84ab4975d669e56505647dcf9f7feec47b79e",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/form.BpyfAAgt.js",
+      "bytes": 3566,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/form.BpyfAAgt.js"
+      ]
+    },
+    {
+      "sha256": "fb9252190e555d2599afc4d4b6973b7dc20ad71fad04c31ae754fc9acae7dbd0",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/HubFaqAccordion.fP9UZ-ka.js",
+      "bytes": 2809,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/HubFaqAccordion.fP9UZ-ka.js"
+      ]
+    },
+    {
+      "sha256": "a2eef7f385a5ecc399f9069248b88ff2e256b66f074025aa939de7c9a866bd98",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/IconCheck.DAe9XvGB.js",
+      "bytes": 198,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/IconCheck.DAe9XvGB.js"
+      ]
+    },
+    {
+      "sha256": "947c5646276fed479de67fd9f3cb9feaee9156486ac6c34c1075a2ac6ae6d599",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/IconChevronDown.BpY49d0k.js",
+      "bytes": 208,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/IconChevronDown.BpY49d0k.js"
+      ]
+    },
+    {
+      "sha256": "cbb10de6a69fe6d4149bdaa9233d8f4269ff12811e3464c3e1849726cd84a7aa",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/IconX.D_942pZt.js",
+      "bytes": 224,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/IconX.D_942pZt.js"
+      ]
+    },
+    {
+      "sha256": "9edd41c1fabe1aaa13253897aa5b668df8d6f24d555ade34599b13560cdf681d",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/idle.DfGL1stC.js",
+      "bytes": 9107,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/idle.DfGL1stC.js"
+      ]
+    },
+    {
+      "sha256": "7551bba79317e368a8c5ce7b13a242f6e0c7f0084122ec62b42cd58718b29596",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/IslandErrorBoundary.CyeHG47-.js",
+      "bytes": 974,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/IslandErrorBoundary.CyeHG47-.js"
+      ]
+    },
+    {
+      "sha256": "6a25ef8d855add06ea41681253ea2d36482154a829a28a3b70e6fa2335eec5a6",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/jsx-runtime.6LOPt-bx.js",
+      "bytes": 476,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/jsx-runtime.6LOPt-bx.js"
+      ]
+    },
+    {
+      "sha256": "59f4dabc30ad9c1c1b4e87aba9a330cbe69bb1124ef2e7bdb3f9096e55426d4e",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/Layout.astro_astro_type_script_index_0_lang.CoDGeI8k.js",
+      "bytes": 3410,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/Layout.astro_astro_type_script_index_0_lang.CoDGeI8k.js"
+      ]
+    },
+    {
+      "sha256": "5b7f28d5ed798c26f0ae58900e8508e088ea82d783193f31929dc6aa4dc95161",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/login.astro_astro_type_script_index_0_lang.BL24tQz3.js",
+      "bytes": 85,
+      "captures": [
+        "login"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/login.astro_astro_type_script_index_0_lang.BL24tQz3.js"
+      ]
+    },
+    {
+      "sha256": "222d53053071ccc771560f5052deb3c98cd19c018810d502c9e8eaecf1b5e178",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/me-profile.yK7fkHty.js",
+      "bytes": 388,
+      "captures": [
+        "home",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/me-profile.yK7fkHty.js"
+      ]
+    },
+    {
+      "sha256": "2da3b33443b3a8a0723981260754b4484c10167f45cf4ee6cbdbafe3cae01d7a",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/mount.DH0Vm5_l.js",
+      "bytes": 474,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/mount.DH0Vm5_l.js"
+      ]
+    },
+    {
+      "sha256": "c397e26b619172fa0079c8250df2aef60ec013414b9124a525acbcba2e4c246a",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/notes-viewer-styles.Cc-rhbJV.js",
+      "bytes": 3419,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/notes-viewer-styles.Cc-rhbJV.js"
+      ]
+    },
+    {
+      "sha256": "eb8119c2892cfbb3f6768dc38a7ef767bcd00f63615c1581883b5b559b8f2c13",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/NovelAudioBanner.astro_astro_type_script_index_0_lang.Bxn57YNI.js",
+      "bytes": 2199,
+      "captures": [
+        "home"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/NovelAudioBanner.astro_astro_type_script_index_0_lang.Bxn57YNI.js"
+      ]
+    },
+    {
+      "sha256": "8603413465edf823d3202c29dd38f7d9d46cdd8ac4f9956d8b54fb99355870c8",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/onboarding.D7_oeYmz.js",
+      "bytes": 2102,
+      "captures": [
+        "login"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/onboarding.D7_oeYmz.js"
+      ]
+    },
+    {
+      "sha256": "1a06a6f17371fe9dac25434713e6a854390fb3b73739ab59fee7df13963273fe",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/page.BnuVc2bR.js",
+      "bytes": 99,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/page.BnuVc2bR.js"
+      ]
+    },
+    {
+      "sha256": "2aa5ca049e37d36785e58aa63652d2b13d1dc098f243da35510ed9ca892d5951",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/points-spinner.DUsOl9RC.js",
+      "bytes": 689,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/points-spinner.DUsOl9RC.js"
+      ]
+    },
+    {
+      "sha256": "e150e5cab52e66afd0f9c7160a764c5682b294656b04ef228ef17e004d2e6527",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/PointsSpinner.Cjw3gJPm.js",
+      "bytes": 689,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/PointsSpinner.Cjw3gJPm.js"
+      ]
+    },
+    {
+      "sha256": "12a16d34ecf9b8b5e7dbce4df2a99a9fa005978a5bccaf6b416940823edd8c2c",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/posthog-capture.DXI-AWEl.js",
+      "bytes": 112,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/posthog-capture.DXI-AWEl.js"
+      ]
+    },
+    {
+      "sha256": "9827c37a7409efbec5b7d93d24c1422fa0cfb348d58be224aab52cd2241fcacf",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/prefetch.CdeqaKVh.js",
+      "bytes": 2558,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/prefetch.CdeqaKVh.js"
+      ]
+    },
+    {
+      "sha256": "8b703622fd1d920a464e27b785362c582bf38dd4b51ffe33dafe66bbae033d55",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/preload-helper.BbNIJDXw.js",
+      "bytes": 1387,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/preload-helper.BbNIJDXw.js"
+      ]
+    },
+    {
+      "sha256": "c50e33715f4208e1d3522a4a1c4552e1f2425de163236cb39ef4168d32879cd7",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/programme-catalog.yP8KRVqv.js",
+      "bytes": 2965,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/programme-catalog.yP8KRVqv.js"
+      ]
+    },
+    {
+      "sha256": "dc90f4d43b53ac6ce9f26e603b6938d46202357795af806aa6cf80420e26bbbb",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/programme-icons.WBUtQnTY.js",
+      "bytes": 1660,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/programme-icons.WBUtQnTY.js"
+      ]
+    },
+    {
+      "sha256": "97a5032e7b88bb3e0064eb77c8e0f5170f7b85ec7875c993887635f65bc2fb63",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/programme-layout-styles.n9uc4y40.js",
+      "bytes": 954,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/programme-layout-styles.n9uc4y40.js"
+      ]
+    },
+    {
+      "sha256": "a18ec980ca01f7b2a10b1a2cb1a2e38d4844aeb712cf62ff5c4379a36d48d285",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/programme-years.B3LD6ZN5.js",
+      "bytes": 10286,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/programme-years.B3LD6ZN5.js"
+      ]
+    },
+    {
+      "sha256": "556e7bd6756f9ebf1f3cde13b33f0d7cddae418301561f202d7e0e26912a8d8d",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/ProgrammeLoadErrorBanner.cECZjarD.js",
+      "bytes": 1997,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/ProgrammeLoadErrorBanner.cECZjarD.js"
+      ]
+    },
+    {
+      "sha256": "9fa2fb261a4845841c676473dec20a0acd0e8666c15dc6952791080c87ca624f",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/programmes.RkBMV-yj.js",
+      "bytes": 1415,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/programmes.RkBMV-yj.js"
+      ]
+    },
+    {
+      "sha256": "655d4c6c4cb25c4b6b82c7c8667a9bd37bb6af6b3756649cc901501569255b0f",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/react-dom.kekAEJF8.js",
+      "bytes": 3620,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/react-dom.kekAEJF8.js"
+      ]
+    },
+    {
+      "sha256": "78835fb385839f12bd93299814f1453686a8badc357d5e15868f8d775055cc25",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/react.CpXhVfeX.js",
+      "bytes": 892,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/react.CpXhVfeX.js"
+      ]
+    },
+    {
+      "sha256": "84b3d28a19bdae006890ef943526f44928dbfb596083c069b0d02ee674798fb8",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/react.DUd3redf.js",
+      "bytes": 7573,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/react.DUd3redf.js"
+      ]
+    },
+    {
+      "sha256": "abb2aa7202c225252c0d183293398570fed6eae2c8b0b93827ad058cfee22942",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/roles.BSTKiX9q.js",
+      "bytes": 83,
+      "captures": [
+        "login"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/roles.BSTKiX9q.js"
+      ]
+    },
+    {
+      "sha256": "919b1b2e14d4b95ad3b9ac6593b75908237006a3a1bb5802b9e527ddf5f5d260",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/SessionReplay.astro_astro_type_script_index_0_lang.nBPhGP5d.js",
+      "bytes": 3527,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/SessionReplay.astro_astro_type_script_index_0_lang.nBPhGP5d.js"
+      ]
+    },
+    {
+      "sha256": "7f0af779473d3b12b5bab47a7ab89ef8fb733d9825f171ca78f6ec1c0afe7742",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/simulator.fiXju7gp.js",
+      "bytes": 10716,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/simulator.fiXju7gp.js"
+      ]
+    },
+    {
+      "sha256": "4affd7d6936e6b8a5d4896271e5615e106d7102acfcee6958a76c56aeac60bec",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/site.CnahOIOI.js",
+      "bytes": 1624,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/site.CnahOIOI.js"
+      ]
+    },
+    {
+      "sha256": "01e5825d8d0f9151ff0ad80f4228b8950cf2739652900c2605605617002c2d99",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/SiteHeader.astro_astro_type_script_index_0_lang.ChT0nRFs.js",
+      "bytes": 1860,
+      "captures": [
+        "home",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/SiteHeader.astro_astro_type_script_index_0_lang.ChT0nRFs.js"
+      ]
+    },
+    {
+      "sha256": "2d6b79335da0033517cce41b614b6442fc3bd2dd327dbd0636814b3663bc03aa",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/subject-icon.DxFKMxL2.js",
+      "bytes": 19028,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/subject-icon.DxFKMxL2.js"
+      ]
+    },
+    {
+      "sha256": "ba742a8cf26262879e4433cf234fa75bc22d83f40e85f293ad8d7971a8032116",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/subjects.BjucIqxH.js",
+      "bytes": 3237,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/subjects.BjucIqxH.js"
+      ]
+    },
+    {
+      "sha256": "b26be86d9d87b2ea06dcb0f6ea463e20fd064b7418e57909ffc4d6f4ff753e74",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/ToolbarRootContext.C0O_QdHx.js",
+      "bytes": 9945,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/ToolbarRootContext.C0O_QdHx.js"
+      ]
+    },
+    {
+      "sha256": "ceceac6183ff9186aedd097f900daf331eb9a087556e35ad1f16d246b6638b26",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/track-persist.3ZR7SuNF.js",
+      "bytes": 457,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/track-persist.3ZR7SuNF.js"
+      ]
+    },
+    {
+      "sha256": "a4fa81691a211e1611f0ece512720f0fb0dbe11cfc68477d13e938488d5611ee",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/track-study-links.lEVAVnQ3.js",
+      "bytes": 431,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/track-study-links.lEVAVnQ3.js"
+      ]
+    },
+    {
+      "sha256": "94584825d88fa3dd4db8caef77783ea7e6cab8cbdd4326cd3039537cb17074c9",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/track.BMpAMnDz.js",
+      "bytes": 923,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/track.BMpAMnDz.js"
+      ]
+    },
+    {
+      "sha256": "ce059a6ba7df99b818e75d6d1c926af5617b6ded1523d5376d0ec5ae48447add",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/use-auth-signed-in.mpzRNFU9.js",
+      "bytes": 860,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/use-auth-signed-in.mpzRNFU9.js"
+      ]
+    },
+    {
+      "sha256": "fc3443aadb3e874948eb063f34d64c4cca0cf719ebfa94e696ff484f023c51d3",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/useButton.C-iKzlDz.js",
+      "bytes": 7116,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/useButton.C-iKzlDz.js"
+      ]
+    },
+    {
+      "sha256": "3e8fac4d32f66873eb5731881ff849bd265667393109c0b41b4593b6a014adbf",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/useCompositeListItem.CAutuNls.js",
+      "bytes": 3139,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/useCompositeListItem.CAutuNls.js"
+      ]
+    },
+    {
+      "sha256": "7690a354e21310b77bbc97b66a3e4915bac693bf9ab6089fd377f39176f0af9b",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/useControlled.DnVHLhX2.js",
+      "bytes": 318,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/useControlled.DnVHLhX2.js"
+      ]
+    },
+    {
+      "sha256": "137abb28360ef41de4903d6e3a422cf07c4119a350e49c11ce7779d3d05bdca3",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/useOpenChangeComplete.Blhp5m-_.js",
+      "bytes": 4098,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/useOpenChangeComplete.Blhp5m-_.js"
+      ]
+    },
+    {
+      "sha256": "151f3b3eaf8ac3ff9c04a71ad9710d9c383d56dda18d4679bf54e329d3815d5d",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/useOpenInteractionType.BkdV4juf.js",
+      "bytes": 2244,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/useOpenInteractionType.BkdV4juf.js"
+      ]
+    },
+    {
+      "sha256": "4be9f0afd22ff41325a272592ecbf472a679cabc97b88f8f6ff2a01f8fe8f54b",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/usePopupHandleStore.CUgmugSP.js",
+      "bytes": 424,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/usePopupHandleStore.CUgmugSP.js"
+      ]
+    },
+    {
+      "sha256": "36fddbde3498770d664262b73c0644dea7fbca2fd6fd8958fc99558d2a434ee4",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/useScrollLock.BLmdZF04.js",
+      "bytes": 39198,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/useScrollLock.BLmdZF04.js"
+      ]
+    },
+    {
+      "sha256": "353f34f1b75e2e42484c7abd3781581f01d73ca49482263bfda36ea06be9fc31",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/useTriggerFocusGuards.BjdaCVHX.js",
+      "bytes": 11467,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/useTriggerFocusGuards.BjdaCVHX.js"
+      ]
+    },
+    {
+      "sha256": "83ee637a56c4d53daf4d0f7b4dd202cecf3c868d18fa141ea326215e39df1735",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/utils.CEegtVPR.js",
+      "bytes": 162,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/utils.CEegtVPR.js"
+      ]
+    },
+    {
+      "sha256": "a49691e9bd017eaa658c01da0d8f9426354d67e1e10c3fcc70a22eaf94196a76",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/utils.DBqgBrLy.js",
+      "bytes": 178,
+      "captures": [
+        "home",
+        "login",
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/utils.DBqgBrLy.js"
+      ]
+    },
+    {
+      "sha256": "967e172e6dcb6a28cd0694d1c6da674ed4124ace152c914e80dee165a6272e03",
+      "relative_path": "origins/d8c76bd125523eb0480ad7186c8ba1a993ade7e2cc1660449cef2cac9bc1dbd7/_astro/x.LcM8X-Ep.js",
+      "bytes": 206,
+      "captures": [
+        "cbt"
+      ],
+      "urls": [
+        "https://studentfirst.ng/_astro/x.LcM8X-Ep.js"
+      ]
+    }
+  ]
+}

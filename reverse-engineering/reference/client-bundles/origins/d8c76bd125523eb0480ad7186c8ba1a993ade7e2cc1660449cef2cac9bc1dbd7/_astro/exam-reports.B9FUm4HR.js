@@ -1,0 +1,1 @@
+globalThis.process??={},globalThis.process.env??={};var e={NECO:`/neco`,WAEC:`/waec`,JUPEB:`/jupeb`,IJMB:`/ijmb`};function t(e,t){let n=t.slice(0,4);return`${/gce/i.test(e)?`gce`:/utme/i.test(e)?`utme`:/neco|waec|wassce|ssce/i.test(e)?`ssce`:`exam`}-${n}`}function n(t,n,r){let i=e[t];return i?`${i}/${n}/exam-report/${r}`:null}export{t as n,n as t};
