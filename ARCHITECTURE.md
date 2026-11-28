@@ -16,7 +16,7 @@ src/pages/
   [exam]/news|simulator|questions|notes|
         past-questions-pdf|syllabus.astro           per-exam secondary pages
   [exam]/syllabus/[subject].astro                   138 syllabus pages
-  news/index.astro, news/[...slug].astro            114 news pages
+  news/index.astro, news/[...slug].astro            114 news pages (verbatim bodies)
   [...slug].astro                                   63 remaining static routes
 ```
 

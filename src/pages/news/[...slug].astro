@@ -6,6 +6,7 @@
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { NEWS, NEWS_ROUTES } from '@data/generated/news';
+import { loadSecondary } from '@lib/secondary';
 
 export function getStaticPaths() {
   return NEWS_ROUTES.filter((route) => route !== '/news').map((route) => ({
@@ -19,6 +20,7 @@ interface Props {
 }
 
 const { route } = Astro.props;
+const secondary = loadSecondary(route);
 const segments = route.split('/').filter(Boolean);
 const kind = segments[1] === 'school' ? 'school' : segments.length === 1 ? 'index' : 'article';
 const slug = segments.at(-1) ?? '';
@@ -26,16 +28,14 @@ const item = NEWS.find((n) => n.slug === slug);
 
 const newsHref = '/news';
 const categories = [...new Set(NEWS.map((n) => n.category))];
-const title =
-  kind === 'index'
+const title = secondary?.title ?? (kind === 'index'
     ? 'School news, exam dates and study guides | StudentFirst'
     : kind === 'school'
       ? `${slug.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())} news | StudentFirst`
-      : `${item?.title ?? slug} | StudentFirst`;
-const description =
-  kind === 'article'
+      : `${item?.title ?? slug} | StudentFirst`);
+const description = secondary?.description ?? (kind === 'article'
     ? item?.excerpt ?? 'Read the latest exam news and study guides on StudentFirst.'
-    : 'Nigerian school news, exam dates, admissions and study guides.';
+    : 'Nigerian school news, exam dates, admissions and study guides.');
 
 const articles =
   kind === 'index'
@@ -52,6 +52,10 @@ const articles =
 ---
 
 <BaseLayout title={title} description={description} path={route} katex={false}>
+  {
+    secondary ? (
+      <div class="prose-sf" set:html={secondary.content} />
+    ) : (
   <div class="mx-auto w-full px-5 sm:px-8 lg:px-12 max-w-7xl pb-14 pt-8 sm:pb-16 sm:pt-10">
     <p class="text-primary text-[11px] font-semibold tracking-[0.08em] uppercase">StudentFirst news</p>
     <h1 class="text-foreground mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
@@ -106,4 +110,6 @@ const articles =
       )
     }
   </div>
+    )
+  }
 </BaseLayout>

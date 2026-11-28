@@ -98,6 +98,18 @@ describe('route inventory', () => {
     expect(missing).toEqual([]);
   });
 
+  it('ships verbatim main content for news and platform pages', () => {
+    const dir = path.join(root, 'src/data/secondary');
+    const files = fs.readdirSync(dir).filter((file) => file.endsWith('.json'));
+    expect(files.length).toBeGreaterThan(170);
+    const article = JSON.parse(
+      fs.readFileSync(path.join(dir, 'news__how-to-answer-jamb-use-of-english.json'), 'utf8'),
+    ) as { title: string; content: string };
+    expect(article.title).toContain('How to Answer JAMB Use of English');
+    expect(article.content).toContain('<div');
+    expect(article.content).not.toContain('<script');
+  });
+
   it('generated paper index covers every sitemap paper', () => {
     let count = 0;
     for (const years of Object.values(PAPERS)) {

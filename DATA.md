@@ -57,6 +57,14 @@ One JSON per `/{exam}/{subject}/topics/{slug}` route:
 The preview references are resolved back into the bank at build time, so the topic page reuses the
 same question card component as a paper page.
 
+## Verbatim secondary pages — `src/data/secondary/`
+
+176 JSON files hold the exact main-content HTML of every news article, category, school, platform
+and legal page. Shape: `{ route, title, description, h1, content }`. `src/lib/secondary.ts` maps a
+route to its file. The news and static catch-all pages render `content` directly; when a capture is
+missing they fall back to generated summaries. `/papers-archive` is the one source 404 and uses the
+fallback.
+
 ## Generated catalogues — `src/data/generated/`
 
 - `papers.ts` — `PAPERS[exam][subject][year] = section[]`; 1,017 subject-years, 1,820 sections.
@@ -86,6 +94,7 @@ same question card component as a paper page.
 | `scripts/build-questions.mjs` | `src/data/bank/*` |
 | `scripts/scrape-topics.mjs` | `src/data/topics/**` |
 | `scripts/scrape-ijmb-sittings.mjs` | sitting variant papers |
+| `scripts/scrape-secondary.mjs` | `src/data/secondary/**` |
 | `scripts/build-pdf-index.mjs` | `src/data/pdf-index.json` |
 
 All scrapers are idempotent; the topic and paper scrapers support resume/skip-existing modes.

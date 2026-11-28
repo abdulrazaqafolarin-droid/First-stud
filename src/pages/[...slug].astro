@@ -5,6 +5,7 @@
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { ROUTES } from '@data/generated/routes';
+import { loadSecondary } from '@lib/secondary';
 
 export function getStaticPaths() {
   const EXAMS = ['jamb', 'waec', 'neco', 'jupeb', 'ijmb', 'waec-gce', 'neco-gce'];
@@ -37,6 +38,7 @@ interface Props {
 }
 
 const { route } = Astro.props;
+const secondary = loadSecondary(route);
 const parts = route.split('/').filter(Boolean);
 
 const TITLES: Record<string, string> = {
@@ -73,16 +75,15 @@ const TITLES: Record<string, string> = {
   '/videos': 'Videos',
 };
 
-const title =
-  TITLES[route] ??
+const title = secondary?.title ?? (TITLES[route] ??
   (parts[0] === 'questions'
     ? 'Question on StudentFirst'
     : parts.includes('exam-report')
       ? 'NECO GCE Exam Report'
       : parts[1] === 'wordlab'
         ? `${parts[0].toUpperCase()} WordLab`
-        : parts.map((p) => p.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())).join(' '));
-const description = `${title} — past questions, notes and exam preparation on StudentFirst.`;
+        : parts.map((p) => p.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())).join(' ')));
+const description = secondary?.description ?? `${title} — past questions, notes and exam preparation on StudentFirst.`;
 
 const sections = [
   { href: '/alevel', label: 'A-Level' },
@@ -95,6 +96,10 @@ const sections = [
 ---
 
 <BaseLayout title={title} description={description} path={route} track="all">
+  {
+    secondary ? (
+      <div class="prose-sf" set:html={secondary.content} />
+    ) : (
   <div class="mx-auto w-full px-5 sm:px-8 lg:px-12 max-w-7xl pb-14 pt-8 sm:pb-16 sm:pt-10">
     <p class="text-primary text-[11px] font-semibold tracking-[0.08em] uppercase">StudentFirst</p>
     <h1 class="text-foreground mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
@@ -144,4 +149,6 @@ const sections = [
       </div>
     </div>
   </div>
+    )
+  }
 </BaseLayout>

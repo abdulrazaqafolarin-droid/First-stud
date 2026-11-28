@@ -25,7 +25,8 @@ The output is in `dist/`. Every one of the 4,083 routes in the source sitemap ha
 
 Question bank: **57,914 questions / 209,267 choices** across **1,850 paper routes** (the extra 30
 routes are IJMB part-three A/B sittings that the sitemap omits but the subject cards link to).
-Notes: **4.0 MB** of SSR lesson HTML across 1,936 topics.
+Notes: **4.0 MB** of SSR lesson HTML across 1,936 topics. News articles and platform pages ship
+verbatim main-content captures for 176 routes.
 
 ## Fidelity notes
 
@@ -76,6 +77,7 @@ node scripts/scrape-static-locked.mjs
 node scripts/build-questions.mjs
 node scripts/scrape-topics.mjs --host-ip 104.21.19.98
 node scripts/scrape-ijmb-sittings.mjs
+node scripts/scrape-secondary.mjs
 node scripts/build-pdf-index.mjs
 ```
 
